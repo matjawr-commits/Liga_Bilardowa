@@ -29,13 +29,13 @@
               "p1": 2,
               "p2": 1,
               "breaker": 2,
-              "winner": "p1",
-              "locked": true,
-              "elapsedSec": 171,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
               "timerRunning": false,
               "timerStartedAt": null,
-              "w1": 1,
-              "w2": 3,
+              "w1": 0,
+              "w2": 0,
               "blackLoss": null
             },
             {
@@ -44,14 +44,14 @@
               "p1": 0,
               "p2": 3,
               "breaker": 3,
-              "winner": "p2",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "timerRunning": false,
               "timerStartedAt": null,
               "w1": 0,
               "w2": 0,
-              "blackLoss": "p1"
+              "blackLoss": null
             }
           ],
           "resting": []
@@ -80,8 +80,8 @@
               "p1": 1,
               "p2": 0,
               "breaker": 1,
-              "winner": "p2",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "timerRunning": false,
               "timerStartedAt": null,
@@ -101,8 +101,8 @@
               "p1": 2,
               "p2": 0,
               "breaker": 0,
-              "winner": "p2",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "timerRunning": false,
               "timerStartedAt": null,
@@ -116,14 +116,14 @@
               "p1": 3,
               "p2": 1,
               "breaker": 3,
-              "winner": "p1",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "timerRunning": false,
               "timerStartedAt": null,
-              "w1": 3,
-              "w2": 2,
-              "blackLoss": "p2"
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null
             }
           ],
           "resting": []
@@ -1157,238 +1157,9 @@
       ]
     }
   ],
-  "auditLog": [
-    {
-      "when": "14.12.2026, 12:53:14",
-      "session": "Zjazd #1",
-      "match": "Mateusz vs Marek",
-      "detail": "Zapisano: Mateusz (+1 pkt, rywal 0) [przegrana czarną bilą: Marek] | ⚪ 3:2 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 12:52:58",
-      "session": "Zjazd #1",
-      "match": "Grzegorz vs Rafał",
-      "detail": "Zapisano: Rafał (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 12:52:56",
-      "session": "Zjazd #1",
-      "match": "Marek vs Rafał",
-      "detail": "Zapisano: Rafał (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 12:44:20",
-      "session": "Zjazd #1",
-      "match": "Grzegorz vs Marek",
-      "detail": "Zapisano: Grzegorz (+3 pkt, rywal 0) | ⚪ 1:3 | czas: 02:51"
-    },
-    {
-      "when": "14.12.2026, 12:36:59",
-      "session": "Zjazd #1",
-      "match": "Grzegorz vs Marek",
-      "detail": "Odblokowano mecz (poprzednio: p2)"
-    },
-    {
-      "when": "14.12.2026, 12:28:47",
-      "session": "Zjazd #1",
-      "match": "Rafał vs Mateusz",
-      "detail": "Zapisano: Mateusz (+1 pkt, rywal 0) [przegrana czarną bilą: Rafał] | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 12:28:36",
-      "session": "Zjazd #1",
-      "match": "Grzegorz vs Marek",
-      "detail": "Zapisano: Marek (+1 pkt, rywal 0) [przegrana czarną bilą: Grzegorz] | ⚪ 1:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 12:22:37",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 4",
-      "detail": "Zapisano: Gracz 4 (+2 pkt, rywal 0) | ⚪ 1:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 12:15:32",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 4",
-      "detail": "Odblokowano mecz (poprzednio: p1)"
-    },
-    {
-      "when": "14.12.2026, 12:12:51",
-      "session": "Zjazd #1",
-      "match": "Gracz 4 vs Gracz 6",
-      "detail": "Zapisano: Gracz 6 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 12:12:11",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 5",
-      "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 12:10:22",
-      "session": "Zjazd #1",
-      "match": "Gracz 1 vs Gracz 3",
-      "detail": "Zapisano: Gracz 1 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 12:03:39",
-      "session": "Zjazd #1",
-      "match": "Gracz 1 vs Gracz 4",
-      "detail": "Odblokowano mecz (poprzednio: p2)"
-    },
-    {
-      "when": "14.12.2026, 12:03:37",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 3",
-      "detail": "Odblokowano mecz (poprzednio: p1)"
-    },
-    {
-      "when": "14.12.2026, 12:03:35",
-      "session": "Zjazd #1",
-      "match": "Gracz 1 vs Gracz 6",
-      "detail": "Odblokowano mecz (poprzednio: p1)"
-    },
-    {
-      "when": "14.12.2026, 12:03:32",
-      "session": "Zjazd #1",
-      "match": "Gracz 4 vs Gracz 6",
-      "detail": "Odblokowano mecz (poprzednio: p1)"
-    },
-    {
-      "when": "14.12.2026, 12:03:28",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 5",
-      "detail": "Odblokowano mecz (poprzednio: p2)"
-    },
-    {
-      "when": "14.12.2026, 12:03:26",
-      "session": "Zjazd #1",
-      "match": "Gracz 1 vs Gracz 3",
-      "detail": "Odblokowano mecz (poprzednio: p1)"
-    },
-    {
-      "when": "14.12.2026, 12:01:41",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 4",
-      "detail": "Zapisano: Gracz 2 (+1 pkt, rywal 0) [przegrana czarną bilą: Gracz 4] | ⚪ 1:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 12:01:34",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 4",
-      "detail": "Odblokowano mecz (poprzednio: p1)"
-    },
-    {
-      "when": "14.12.2026, 11:59:26",
-      "session": "Zjazd #1",
-      "match": "Gracz 1 vs Gracz 3",
-      "detail": "Zapisano: Gracz 1 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 11:59:09",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 4",
-      "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 11:56:40",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 5",
-      "detail": "Zapisano: Gracz 5 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 11:22:58",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 5",
-      "detail": "Odblokowano mecz (poprzednio: p1)"
-    },
-    {
-      "when": "14.12.2026, 11:22:07",
-      "session": "Zjazd #1",
-      "match": "Gracz 1 vs Gracz 3",
-      "detail": "Odblokowano mecz (poprzednio: p2)"
-    },
-    {
-      "when": "14.12.2026, 11:22:02",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 4",
-      "detail": "Odblokowano mecz (poprzednio: p1)"
-    },
-    {
-      "when": "14.12.2026, 11:20:04",
-      "session": "Zjazd #1",
-      "match": "Gracz 3 vs Gracz 4",
-      "detail": "Zapisano: Gracz 3 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 11:20:04",
-      "session": "Zjazd #1",
-      "match": "Gracz 3 vs Gracz 5",
-      "detail": "Zapisano: Gracz 5 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 11:20:03",
-      "session": "Zjazd #1",
-      "match": "Gracz 4 vs Gracz 5",
-      "detail": "Zapisano: Gracz 4 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 11:20:01",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 6",
-      "detail": "Zapisano: Gracz 6 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 11:20:01",
-      "session": "Zjazd #1",
-      "match": "Gracz 1 vs Gracz 4",
-      "detail": "Zapisano: Gracz 4 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 11:20:01",
-      "session": "Zjazd #1",
-      "match": "Gracz 1 vs Gracz 4",
-      "detail": "Zmiana rozbijającego: Gracz 1 → Gracz 4"
-    },
-    {
-      "when": "14.12.2026, 11:20:00",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 3",
-      "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 11:20:00",
-      "session": "Zjazd #1",
-      "match": "Gracz 1 vs Gracz 6",
-      "detail": "Zapisano: Gracz 1 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 11:19:59",
-      "session": "Zjazd #1",
-      "match": "Gracz 4 vs Gracz 6",
-      "detail": "Zapisano: Gracz 4 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 11:19:57",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 5",
-      "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 11:04:24",
-      "session": "Zjazd #1",
-      "match": "Gracz 1 vs Gracz 3",
-      "detail": "Zapisano: Gracz 3 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "14.12.2026, 11:04:22",
-      "session": "Zjazd #1",
-      "match": "Gracz 2 vs Gracz 4",
-      "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    }
-  ],
-  "lastSaved": "12:55:39",
-  "version": 63,
+  "auditLog": [],
+  "lastSaved": "12:55:48",
+  "version": 64,
   "clockRunning": true,
   "clockRemainingSec": 10434,
   "clockStartedAt": 1797248210468
