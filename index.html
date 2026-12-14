@@ -544,6 +544,7 @@ async function loadFromGitHubPublic() {
   const urls = [`wyniki.json?t=${Date.now()}`];
   if (owner && repo) {
     const rawHost = 'https://' + 'raw' + '.' + 'githubusercontent' + '.' + 'com';
+    urls.unshift(`${rawHost}/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/master/wyniki.json?t=${Date.now()}`);
     urls.unshift(`${rawHost}/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/main/wyniki.json?t=${Date.now()}`);
   }
 
@@ -553,10 +554,14 @@ async function loadFromGitHubPublic() {
       if (!res.ok) continue;
       const remoteState = await res.json();
       if (remoteState && Array.isArray(remoteState.sessions) && remoteState.sessions.length) {
-        if (!state.version || (remoteState.version || 0) >= state.version) {
+        if (isViewer || !state.version || (remoteState.version || 0) > state.version) {
+          const prevSel = document.getElementById('sessionSelect')?.value;
           state = { ...state, ...remoteState };
           syncConfigUI();
           populateSessionSelect();
+          if (prevSel && state.sessions[prevSel]) {
+            document.getElementById('sessionSelect').value = prevSel;
+          }
           updateSessionClockDisplay();
           renderGameTab();
           renderStandings();
@@ -569,6 +574,7 @@ async function loadFromGitHubPublic() {
   }
   return false;
 }
+
 /* === CZĘŚĆ 12/16 === */
 function toggleRoleMode() {
   isViewer = !isViewer;
