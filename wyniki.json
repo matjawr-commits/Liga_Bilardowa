@@ -6,10 +6,10 @@
   "blackWinPoints": 1,
   "playerCount": 6,
   "players": [
-    "Gracz 1",
-    "Gracz 2",
-    "Gracz 3",
-    "Gracz 4",
+    "Rafał",
+    "Marek",
+    "Grzegorz",
+    "Mateusz",
     "Gracz 5",
     "Gracz 6"
   ],
@@ -3257,8 +3257,8 @@
       "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "12:24:29",
-  "version": 40,
+  "lastSaved": "12:25:52",
+  "version": 41,
   "clockRunning": false,
   "clockRemainingSec": 10434,
   "clockStartedAt": null
