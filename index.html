@@ -535,42 +535,53 @@ async function pushToGitHub(manual = false) {
   }
 }
 
+
 async function loadFromGitHubPublic() {
   const cfg = getGitHubCfg();
   const pathParts = location.pathname.split('/').filter(Boolean);
   const owner = cfg.owner || (location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '');
   const repo = cfg.repo || (pathParts[0] || '');
 
-  const urls = [`wyniki.json?t=${Date.now()}`];
-  if (owner && repo) {
-    const rawHost = 'https://' + 'raw' + '.' + 'githubusercontent' + '.' + 'com';
-    urls.unshift(`${rawHost}/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/master/wyniki.json?t=${Date.now()}`);
-    urls.unshift(`${rawHost}/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/main/wyniki.json?t=${Date.now()}`);
-  }
+  let remoteState = null;
 
-  for (const url of urls) {
+  if (owner && repo) {
     try {
-      const res = await fetch(url, { cache: 'no-store' });
-      if (!res.ok) continue;
-      const remoteState = await res.json();
-      if (remoteState && Array.isArray(remoteState.sessions) && remoteState.sessions.length) {
-        if (isViewer || !state.version || (remoteState.version || 0) > state.version) {
-          const prevSel = document.getElementById('sessionSelect')?.value;
-          state = { ...state, ...remoteState };
-          syncConfigUI();
-          populateSessionSelect();
-          if (prevSel && state.sessions[prevSel]) {
-            document.getElementById('sessionSelect').value = prevSel;
-          }
-          updateSessionClockDisplay();
-          renderGameTab();
-          renderStandings();
-          renderDaySummary();
-          renderHistoryAndAudit();
+      const ghHost = 'https://' + 'api' + '.' + 'github' + '.' + 'com';
+      const apiUrl = `${ghHost}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/wyniki.json?t=${Date.now()}`;
+      const res = await fetch(apiUrl, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.content) {
+          const cleanB64 = data.content.replace(/\s/g, '');
+          remoteState = JSON.parse(decodeURIComponent(escape(atob(cleanB64))));
         }
-        return true;
       }
     } catch {}
+  }
+
+  if (!remoteState) {
+    try {
+      const res = await fetch(`wyniki.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (res.ok) remoteState = await res.json();
+    } catch {}
+  }
+
+  if (remoteState && Array.isArray(remoteState.sessions) && remoteState.sessions.length) {
+    if (isViewer || !state.version || (remoteState.version || 0) > state.version) {
+      const prevSel = document.getElementById('sessionSelect')?.value;
+      state = { ...state, ...remoteState };
+      syncConfigUI();
+      populateSessionSelect();
+      if (prevSel && state.sessions[prevSel]) {
+        document.getElementById('sessionSelect').value = prevSel;
+      }
+      updateSessionClockDisplay();
+      renderGameTab();
+      renderStandings();
+      renderDaySummary();
+      renderHistoryAndAudit();
+    }
+    return true;
   }
   return false;
 }
