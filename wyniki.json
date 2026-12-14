@@ -24,30 +24,30 @@
           "slotNo": 1,
           "matches": [
             {
-              "id": "mzt2qhj",
+              "id": "l91897z",
               "table": 1,
-              "p1": 0,
-              "p2": 3,
-              "breaker": 0,
-              "winner": "p1",
-              "locked": true,
+              "p1": 2,
+              "p2": 1,
+              "breaker": 1,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
               "blackLoss": null
             },
             {
-              "id": "at0umgy",
+              "id": "310zjcc",
               "table": 2,
-              "p1": 1,
-              "p2": 2,
-              "breaker": 1,
-              "winner": "p1",
-              "locked": true,
+              "p1": 0,
+              "p2": 3,
+              "breaker": 3,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
-              "blackLoss": "p2"
+              "blackLoss": null
             }
           ],
           "resting": []
@@ -56,30 +56,30 @@
           "slotNo": 2,
           "matches": [
             {
-              "id": "4qtjxgk",
+              "id": "wwjvjye",
               "table": 1,
-              "p1": 0,
-              "p2": 2,
+              "p1": 2,
+              "p2": 3,
               "breaker": 2,
-              "winner": "p1",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
-              "w1": 2,
+              "w1": 0,
               "w2": 0,
               "blackLoss": null
             },
             {
-              "id": "5c5vqmd",
+              "id": "jql0u0c",
               "table": 2,
-              "p1": 3,
-              "p2": 1,
-              "breaker": 3,
-              "winner": "p1",
-              "locked": true,
+              "p1": 1,
+              "p2": 0,
+              "breaker": 0,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
-              "blackLoss": "p2"
+              "blackLoss": null
             }
           ],
           "resting": []
@@ -88,23 +88,23 @@
           "slotNo": 3,
           "matches": [
             {
-              "id": "uh9ih7h",
+              "id": "5noi7wg",
               "table": 1,
-              "p1": 0,
-              "p2": 1,
-              "breaker": 1,
-              "winner": "p2",
-              "locked": true,
+              "p1": 2,
+              "p2": 0,
+              "breaker": 2,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
-              "blackLoss": "p1"
+              "blackLoss": null
             },
             {
-              "id": "061shga",
+              "id": "jy5md7o",
               "table": 2,
-              "p1": 2,
-              "p2": 3,
+              "p1": 3,
+              "p2": 1,
               "breaker": 3,
               "winner": null,
               "locked": false,
@@ -120,11 +120,11 @@
           "slotNo": 4,
           "matches": [
             {
-              "id": "sn1p4df",
+              "id": "hwerhoz",
               "table": 1,
-              "p1": 2,
-              "p2": 1,
-              "breaker": 2,
+              "p1": 1,
+              "p2": 0,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -133,9 +133,9 @@
               "blackLoss": null
             },
             {
-              "id": "qytfhe5",
+              "id": "ee7cxsp",
               "table": 2,
-              "p1": 0,
+              "p1": 2,
               "p2": 3,
               "breaker": 3,
               "winner": null,
@@ -152,11 +152,11 @@
           "slotNo": 5,
           "matches": [
             {
-              "id": "wusxiol",
+              "id": "gfx4im4",
               "table": 1,
-              "p1": 2,
-              "p2": 3,
-              "breaker": 2,
+              "p1": 3,
+              "p2": 1,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -165,9 +165,9 @@
               "blackLoss": null
             },
             {
-              "id": "8jr4wu9",
+              "id": "vowlhwq",
               "table": 2,
-              "p1": 1,
+              "p1": 2,
               "p2": 0,
               "breaker": 0,
               "winner": null,
@@ -184,11 +184,11 @@
           "slotNo": 6,
           "matches": [
             {
-              "id": "ct160mg",
+              "id": "pxz56t5",
               "table": 1,
-              "p1": 3,
-              "p2": 1,
-              "breaker": 1,
+              "p1": 0,
+              "p2": 3,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -197,11 +197,11 @@
               "blackLoss": null
             },
             {
-              "id": "amvhngd",
+              "id": "tr65aks",
               "table": 2,
               "p1": 2,
-              "p2": 0,
-              "breaker": 0,
+              "p2": 1,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -222,11 +222,11 @@
           "slotNo": 1,
           "matches": [
             {
-              "id": "cnihuy7",
+              "id": "v32vm4u",
               "table": 1,
-              "p1": 3,
-              "p2": 2,
-              "breaker": 2,
+              "p1": 0,
+              "p2": 1,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -235,11 +235,11 @@
               "blackLoss": null
             },
             {
-              "id": "cwd3qym",
+              "id": "9hgy2td",
               "table": 2,
-              "p1": 1,
-              "p2": 0,
-              "breaker": 0,
+              "p1": 3,
+              "p2": 2,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -254,11 +254,11 @@
           "slotNo": 2,
           "matches": [
             {
-              "id": "4460xx8",
+              "id": "90pwpuc",
               "table": 1,
-              "p1": 3,
-              "p2": 0,
-              "breaker": 3,
+              "p1": 0,
+              "p2": 2,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -267,10 +267,10 @@
               "blackLoss": null
             },
             {
-              "id": "4ohgfdy",
+              "id": "zgtf6rf",
               "table": 2,
-              "p1": 2,
-              "p2": 1,
+              "p1": 1,
+              "p2": 3,
               "breaker": 1,
               "winner": null,
               "locked": false,
@@ -286,10 +286,10 @@
           "slotNo": 3,
           "matches": [
             {
-              "id": "8w32n6v",
+              "id": "fnwlgyp",
               "table": 1,
-              "p1": 3,
-              "p2": 1,
+              "p1": 0,
+              "p2": 3,
               "breaker": 3,
               "winner": null,
               "locked": false,
@@ -299,11 +299,11 @@
               "blackLoss": null
             },
             {
-              "id": "mbaotwo",
+              "id": "b5ti80y",
               "table": 2,
-              "p1": 0,
-              "p2": 2,
-              "breaker": 0,
+              "p1": 2,
+              "p2": 1,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -318,7 +318,7 @@
           "slotNo": 4,
           "matches": [
             {
-              "id": "s7k8oja",
+              "id": "1ji1p53",
               "table": 1,
               "p1": 1,
               "p2": 2,
@@ -331,7 +331,7 @@
               "blackLoss": null
             },
             {
-              "id": "m58k4on",
+              "id": "b83p3i3",
               "table": 2,
               "p1": 0,
               "p2": 3,
@@ -350,11 +350,11 @@
           "slotNo": 5,
           "matches": [
             {
-              "id": "hpt12am",
+              "id": "1ho5p9m",
               "table": 1,
-              "p1": 2,
-              "p2": 0,
-              "breaker": 2,
+              "p1": 3,
+              "p2": 1,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -363,11 +363,11 @@
               "blackLoss": null
             },
             {
-              "id": "xp3q4tt",
+              "id": "r629u3d",
               "table": 2,
-              "p1": 1,
-              "p2": 3,
-              "breaker": 1,
+              "p1": 0,
+              "p2": 2,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -382,11 +382,11 @@
           "slotNo": 6,
           "matches": [
             {
-              "id": "rigd639",
+              "id": "0j9kr6e",
               "table": 1,
-              "p1": 1,
-              "p2": 0,
-              "breaker": 1,
+              "p1": 2,
+              "p2": 3,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -395,11 +395,11 @@
               "blackLoss": null
             },
             {
-              "id": "aprz74h",
+              "id": "f84b5t3",
               "table": 2,
-              "p1": 3,
-              "p2": 2,
-              "breaker": 3,
+              "p1": 0,
+              "p2": 1,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -420,103 +420,7 @@
           "slotNo": 1,
           "matches": [
             {
-              "id": "9eupbbm",
-              "table": 1,
-              "p1": 3,
-              "p2": 1,
-              "breaker": 3,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
-              "w1": 0,
-              "w2": 0,
-              "blackLoss": null
-            },
-            {
-              "id": "romnrry",
-              "table": 2,
-              "p1": 0,
-              "p2": 2,
-              "breaker": 0,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
-              "w1": 0,
-              "w2": 0,
-              "blackLoss": null
-            }
-          ],
-          "resting": []
-        },
-        {
-          "slotNo": 2,
-          "matches": [
-            {
-              "id": "irwfgxh",
-              "table": 1,
-              "p1": 3,
-              "p2": 2,
-              "breaker": 2,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
-              "w1": 0,
-              "w2": 0,
-              "blackLoss": null
-            },
-            {
-              "id": "udszj1k",
-              "table": 2,
-              "p1": 1,
-              "p2": 0,
-              "breaker": 1,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
-              "w1": 0,
-              "w2": 0,
-              "blackLoss": null
-            }
-          ],
-          "resting": []
-        },
-        {
-          "slotNo": 3,
-          "matches": [
-            {
-              "id": "vlamtlj",
-              "table": 1,
-              "p1": 3,
-              "p2": 0,
-              "breaker": 0,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
-              "w1": 0,
-              "w2": 0,
-              "blackLoss": null
-            },
-            {
-              "id": "pns070k",
-              "table": 2,
-              "p1": 2,
-              "p2": 1,
-              "breaker": 1,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
-              "w1": 0,
-              "w2": 0,
-              "blackLoss": null
-            }
-          ],
-          "resting": []
-        },
-        {
-          "slotNo": 4,
-          "matches": [
-            {
-              "id": "lkyg9qc",
+              "id": "yh8kzkg",
               "table": 1,
               "p1": 1,
               "p2": 2,
@@ -529,7 +433,7 @@
               "blackLoss": null
             },
             {
-              "id": "7er5oxu",
+              "id": "bvugymf",
               "table": 2,
               "p1": 0,
               "p2": 3,
@@ -545,14 +449,14 @@
           "resting": []
         },
         {
-          "slotNo": 5,
+          "slotNo": 2,
           "matches": [
             {
-              "id": "e8cb412",
+              "id": "p91v6rb",
               "table": 1,
-              "p1": 0,
-              "p2": 2,
-              "breaker": 2,
+              "p1": 1,
+              "p2": 3,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -561,9 +465,105 @@
               "blackLoss": null
             },
             {
-              "id": "cqa0j8w",
+              "id": "msz2wsy",
+              "table": 2,
+              "p1": 2,
+              "p2": 0,
+              "breaker": 0,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null
+            }
+          ],
+          "resting": []
+        },
+        {
+          "slotNo": 3,
+          "matches": [
+            {
+              "id": "14lxsk0",
+              "table": 1,
+              "p1": 1,
+              "p2": 0,
+              "breaker": 0,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null
+            },
+            {
+              "id": "wi2wl84",
               "table": 2,
               "p1": 3,
+              "p2": 2,
+              "breaker": 2,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null
+            }
+          ],
+          "resting": []
+        },
+        {
+          "slotNo": 4,
+          "matches": [
+            {
+              "id": "csc5yak",
+              "table": 1,
+              "p1": 3,
+              "p2": 0,
+              "breaker": 0,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null
+            },
+            {
+              "id": "cwaao5m",
+              "table": 2,
+              "p1": 1,
+              "p2": 2,
+              "breaker": 1,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null
+            }
+          ],
+          "resting": []
+        },
+        {
+          "slotNo": 5,
+          "matches": [
+            {
+              "id": "dvhtys1",
+              "table": 1,
+              "p1": 3,
+              "p2": 2,
+              "breaker": 3,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null
+            },
+            {
+              "id": "2yws7dg",
+              "table": 2,
+              "p1": 0,
               "p2": 1,
               "breaker": 1,
               "winner": null,
@@ -580,11 +580,11 @@
           "slotNo": 6,
           "matches": [
             {
-              "id": "zg3jgbv",
+              "id": "hqdcof1",
               "table": 1,
-              "p1": 0,
-              "p2": 1,
-              "breaker": 0,
+              "p1": 2,
+              "p2": 0,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -593,10 +593,10 @@
               "blackLoss": null
             },
             {
-              "id": "ckc51xq",
+              "id": "qpxt091",
               "table": 2,
-              "p1": 2,
-              "p2": 3,
+              "p1": 3,
+              "p2": 1,
               "breaker": 3,
               "winner": null,
               "locked": false,
@@ -618,9 +618,9 @@
           "slotNo": 1,
           "matches": [
             {
-              "id": "jxzpu1u",
+              "id": "pjrwvcu",
               "table": 1,
-              "p1": 2,
+              "p1": 1,
               "p2": 3,
               "breaker": 3,
               "winner": null,
@@ -631,11 +631,11 @@
               "blackLoss": null
             },
             {
-              "id": "uvaky7l",
+              "id": "zh2jj28",
               "table": 2,
-              "p1": 1,
-              "p2": 0,
-              "breaker": 0,
+              "p1": 0,
+              "p2": 2,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -650,11 +650,11 @@
           "slotNo": 2,
           "matches": [
             {
-              "id": "f8ulu3a",
+              "id": "9gdqvat",
               "table": 1,
-              "p1": 2,
-              "p2": 0,
-              "breaker": 2,
+              "p1": 1,
+              "p2": 2,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -663,11 +663,11 @@
               "blackLoss": null
             },
             {
-              "id": "pgw2ad6",
+              "id": "9xokw69",
               "table": 2,
               "p1": 3,
-              "p2": 1,
-              "breaker": 1,
+              "p2": 0,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -682,10 +682,10 @@
           "slotNo": 3,
           "matches": [
             {
-              "id": "qnjva31",
+              "id": "0puo6o8",
               "table": 1,
-              "p1": 2,
-              "p2": 1,
+              "p1": 1,
+              "p2": 0,
               "breaker": 1,
               "winner": null,
               "locked": false,
@@ -695,11 +695,11 @@
               "blackLoss": null
             },
             {
-              "id": "ki2e4ew",
+              "id": "6ylbv4s",
               "table": 2,
-              "p1": 0,
+              "p1": 2,
               "p2": 3,
-              "breaker": 0,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -714,11 +714,11 @@
           "slotNo": 4,
           "matches": [
             {
-              "id": "yejnunk",
+              "id": "7q0byxi",
               "table": 1,
-              "p1": 3,
+              "p1": 2,
               "p2": 0,
-              "breaker": 3,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -727,11 +727,11 @@
               "blackLoss": null
             },
             {
-              "id": "u2mih9a",
+              "id": "542noby",
               "table": 2,
               "p1": 1,
-              "p2": 2,
-              "breaker": 2,
+              "p2": 3,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -746,11 +746,11 @@
           "slotNo": 5,
           "matches": [
             {
-              "id": "3pynam9",
+              "id": "wuvqxc5",
               "table": 1,
-              "p1": 0,
-              "p2": 1,
-              "breaker": 1,
+              "p1": 2,
+              "p2": 3,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -759,11 +759,11 @@
               "blackLoss": null
             },
             {
-              "id": "n4a1j73",
+              "id": "tw07s7t",
               "table": 2,
-              "p1": 3,
-              "p2": 2,
-              "breaker": 2,
+              "p1": 0,
+              "p2": 1,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -778,10 +778,10 @@
           "slotNo": 6,
           "matches": [
             {
-              "id": "fhgfvsu",
+              "id": "sf850sr",
               "table": 1,
               "p1": 3,
-              "p2": 1,
+              "p2": 0,
               "breaker": 3,
               "winner": null,
               "locked": false,
@@ -791,11 +791,11 @@
               "blackLoss": null
             },
             {
-              "id": "lbndi1i",
+              "id": "oigzpxp",
               "table": 2,
               "p1": 2,
-              "p2": 0,
-              "breaker": 0,
+              "p2": 1,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -816,11 +816,11 @@
           "slotNo": 1,
           "matches": [
             {
-              "id": "lu9asuw",
+              "id": "t1q49ee",
               "table": 1,
-              "p1": 3,
-              "p2": 1,
-              "breaker": 3,
+              "p1": 2,
+              "p2": 0,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -829,11 +829,11 @@
               "blackLoss": null
             },
             {
-              "id": "4gx4kqo",
+              "id": "c0kbc08",
               "table": 2,
-              "p1": 0,
-              "p2": 2,
-              "breaker": 2,
+              "p1": 3,
+              "p2": 1,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -848,10 +848,10 @@
           "slotNo": 2,
           "matches": [
             {
-              "id": "dfrv5fm",
+              "id": "0ak0uwu",
               "table": 1,
-              "p1": 3,
-              "p2": 2,
+              "p1": 2,
+              "p2": 1,
               "breaker": 2,
               "winner": null,
               "locked": false,
@@ -861,11 +861,11 @@
               "blackLoss": null
             },
             {
-              "id": "dibxwja",
+              "id": "wdiitya",
               "table": 2,
-              "p1": 1,
-              "p2": 0,
-              "breaker": 1,
+              "p1": 0,
+              "p2": 3,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -880,11 +880,11 @@
           "slotNo": 3,
           "matches": [
             {
-              "id": "q8lsrg7",
+              "id": "6vb1jkh",
               "table": 1,
-              "p1": 3,
-              "p2": 0,
-              "breaker": 0,
+              "p1": 2,
+              "p2": 3,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -893,11 +893,11 @@
               "blackLoss": null
             },
             {
-              "id": "g77wd9j",
+              "id": "opbkjxy",
               "table": 2,
-              "p1": 2,
-              "p2": 1,
-              "breaker": 1,
+              "p1": 1,
+              "p2": 0,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -912,11 +912,11 @@
           "slotNo": 4,
           "matches": [
             {
-              "id": "tnowtkf",
+              "id": "aq6n2ok",
               "table": 1,
               "p1": 0,
-              "p2": 2,
-              "breaker": 0,
+              "p2": 1,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -925,11 +925,11 @@
               "blackLoss": null
             },
             {
-              "id": "kqbr5cg",
+              "id": "5cm1sho",
               "table": 2,
-              "p1": 3,
-              "p2": 1,
-              "breaker": 1,
+              "p1": 2,
+              "p2": 3,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -944,10 +944,10 @@
           "slotNo": 5,
           "matches": [
             {
-              "id": "zufqs4w",
+              "id": "q6spwmm",
               "table": 1,
               "p1": 0,
-              "p2": 1,
+              "p2": 3,
               "breaker": 0,
               "winner": null,
               "locked": false,
@@ -957,11 +957,11 @@
               "blackLoss": null
             },
             {
-              "id": "b6i8sks",
+              "id": "v2m408b",
               "table": 2,
-              "p1": 2,
-              "p2": 3,
-              "breaker": 3,
+              "p1": 1,
+              "p2": 2,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -976,11 +976,11 @@
           "slotNo": 6,
           "matches": [
             {
-              "id": "vk2lued",
+              "id": "5qty261",
               "table": 1,
-              "p1": 1,
-              "p2": 2,
-              "breaker": 2,
+              "p1": 3,
+              "p2": 1,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -989,11 +989,11 @@
               "blackLoss": null
             },
             {
-              "id": "4h2zvyx",
+              "id": "qulnpie",
               "table": 2,
               "p1": 0,
-              "p2": 3,
-              "breaker": 3,
+              "p2": 2,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1014,11 +1014,11 @@
           "slotNo": 1,
           "matches": [
             {
-              "id": "4vzdvu6",
+              "id": "epj6rlm",
               "table": 1,
-              "p1": 3,
-              "p2": 0,
-              "breaker": 3,
+              "p1": 0,
+              "p2": 1,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1027,9 +1027,9 @@
               "blackLoss": null
             },
             {
-              "id": "ipluuxm",
+              "id": "xyrvtjy",
               "table": 2,
-              "p1": 1,
+              "p1": 3,
               "p2": 2,
               "breaker": 2,
               "winner": null,
@@ -1046,11 +1046,11 @@
           "slotNo": 2,
           "matches": [
             {
-              "id": "6kw47h5",
+              "id": "fqfgey0",
               "table": 1,
-              "p1": 3,
+              "p1": 0,
               "p2": 2,
-              "breaker": 3,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1059,11 +1059,11 @@
               "blackLoss": null
             },
             {
-              "id": "o1dmttl",
+              "id": "m17sv6n",
               "table": 2,
-              "p1": 0,
-              "p2": 1,
-              "breaker": 0,
+              "p1": 1,
+              "p2": 3,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1078,11 +1078,11 @@
           "slotNo": 3,
           "matches": [
             {
-              "id": "scewy6v",
+              "id": "yaqmhz9",
               "table": 1,
-              "p1": 3,
-              "p2": 1,
-              "breaker": 1,
+              "p1": 0,
+              "p2": 3,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1091,11 +1091,11 @@
               "blackLoss": null
             },
             {
-              "id": "ot41fse",
+              "id": "fpoirev",
               "table": 2,
               "p1": 2,
-              "p2": 0,
-              "breaker": 2,
+              "p2": 1,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1110,11 +1110,11 @@
           "slotNo": 4,
           "matches": [
             {
-              "id": "cz0wexp",
+              "id": "19gnyqx",
               "table": 1,
-              "p1": 2,
-              "p2": 1,
-              "breaker": 1,
+              "p1": 1,
+              "p2": 3,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1123,9 +1123,9 @@
               "blackLoss": null
             },
             {
-              "id": "dsurv61",
+              "id": "xfza717",
               "table": 2,
-              "p1": 3,
+              "p1": 2,
               "p2": 0,
               "breaker": 0,
               "winner": null,
@@ -1142,11 +1142,11 @@
           "slotNo": 5,
           "matches": [
             {
-              "id": "9lz13r8",
+              "id": "6jtdv52",
               "table": 1,
               "p1": 2,
-              "p2": 0,
-              "breaker": 0,
+              "p2": 3,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1155,11 +1155,11 @@
               "blackLoss": null
             },
             {
-              "id": "w1hg5kk",
+              "id": "qmlhfo7",
               "table": 2,
-              "p1": 1,
-              "p2": 3,
-              "breaker": 3,
+              "p1": 0,
+              "p2": 1,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1174,11 +1174,11 @@
           "slotNo": 6,
           "matches": [
             {
-              "id": "p6isjme",
+              "id": "8cnliqz",
               "table": 1,
-              "p1": 0,
+              "p1": 2,
               "p2": 1,
-              "breaker": 1,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1187,11 +1187,11 @@
               "blackLoss": null
             },
             {
-              "id": "ocw21ud",
+              "id": "vmdno2i",
               "table": 2,
-              "p1": 2,
-              "p2": 3,
-              "breaker": 2,
+              "p1": 3,
+              "p2": 0,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1212,11 +1212,11 @@
           "slotNo": 1,
           "matches": [
             {
-              "id": "88h7qmu",
+              "id": "n01ygo2",
               "table": 1,
-              "p1": 0,
-              "p2": 2,
-              "breaker": 2,
+              "p1": 2,
+              "p2": 3,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1225,11 +1225,11 @@
               "blackLoss": null
             },
             {
-              "id": "w4nphtj",
+              "id": "fo0d9ck",
               "table": 2,
-              "p1": 3,
+              "p1": 0,
               "p2": 1,
-              "breaker": 1,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1244,11 +1244,11 @@
           "slotNo": 2,
           "matches": [
             {
-              "id": "kpk3r84",
+              "id": "78o1ox9",
               "table": 1,
-              "p1": 0,
+              "p1": 2,
               "p2": 1,
-              "breaker": 0,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1257,11 +1257,11 @@
               "blackLoss": null
             },
             {
-              "id": "sudkzu5",
+              "id": "nlf7ak5",
               "table": 2,
-              "p1": 2,
-              "p2": 3,
-              "breaker": 3,
+              "p1": 3,
+              "p2": 0,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1276,11 +1276,11 @@
           "slotNo": 3,
           "matches": [
             {
-              "id": "jspz62y",
+              "id": "t6f2hqb",
               "table": 1,
-              "p1": 0,
-              "p2": 3,
-              "breaker": 0,
+              "p1": 2,
+              "p2": 0,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1289,10 +1289,10 @@
               "blackLoss": null
             },
             {
-              "id": "dzgqlft",
+              "id": "td6i3c7",
               "table": 2,
               "p1": 1,
-              "p2": 2,
+              "p2": 3,
               "breaker": 1,
               "winner": null,
               "locked": false,
@@ -1308,11 +1308,11 @@
           "slotNo": 4,
           "matches": [
             {
-              "id": "eta2mzp",
+              "id": "n7yvt1r",
               "table": 1,
-              "p1": 2,
-              "p2": 3,
-              "breaker": 2,
+              "p1": 3,
+              "p2": 0,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1321,10 +1321,10 @@
               "blackLoss": null
             },
             {
-              "id": "06qagmq",
+              "id": "o7ae6d6",
               "table": 2,
-              "p1": 1,
-              "p2": 0,
+              "p1": 2,
+              "p2": 1,
               "breaker": 1,
               "winner": null,
               "locked": false,
@@ -1340,10 +1340,10 @@
           "slotNo": 5,
           "matches": [
             {
-              "id": "yd58yxi",
+              "id": "9dgbc4w",
               "table": 1,
-              "p1": 3,
-              "p2": 1,
+              "p1": 1,
+              "p2": 3,
               "breaker": 3,
               "winner": null,
               "locked": false,
@@ -1353,7 +1353,7 @@
               "blackLoss": null
             },
             {
-              "id": "tssxqzo",
+              "id": "ipb5ecv",
               "table": 2,
               "p1": 2,
               "p2": 0,
@@ -1372,11 +1372,11 @@
           "slotNo": 6,
           "matches": [
             {
-              "id": "vkb69x4",
+              "id": "330l4fr",
               "table": 1,
-              "p1": 2,
+              "p1": 0,
               "p2": 1,
-              "breaker": 2,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1385,11 +1385,11 @@
               "blackLoss": null
             },
             {
-              "id": "0zpq6cg",
+              "id": "ja840ot",
               "table": 2,
-              "p1": 0,
+              "p1": 2,
               "p2": 3,
-              "breaker": 3,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1410,11 +1410,11 @@
           "slotNo": 1,
           "matches": [
             {
-              "id": "mnp9zkn",
+              "id": "gygpbxs",
               "table": 1,
-              "p1": 0,
-              "p2": 2,
-              "breaker": 2,
+              "p1": 3,
+              "p2": 0,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1423,10 +1423,10 @@
               "blackLoss": null
             },
             {
-              "id": "c3cshie",
+              "id": "cnfjp44",
               "table": 2,
-              "p1": 3,
-              "p2": 1,
+              "p1": 1,
+              "p2": 2,
               "breaker": 1,
               "winner": null,
               "locked": false,
@@ -1442,11 +1442,11 @@
           "slotNo": 2,
           "matches": [
             {
-              "id": "947wdv0",
+              "id": "vanvhje",
               "table": 1,
-              "p1": 0,
-              "p2": 1,
-              "breaker": 0,
+              "p1": 3,
+              "p2": 2,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1455,11 +1455,11 @@
               "blackLoss": null
             },
             {
-              "id": "u9jvbsd",
+              "id": "mccnx9k",
               "table": 2,
-              "p1": 2,
-              "p2": 3,
-              "breaker": 3,
+              "p1": 0,
+              "p2": 1,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1474,11 +1474,11 @@
           "slotNo": 3,
           "matches": [
             {
-              "id": "s2y135l",
+              "id": "s538i0h",
               "table": 1,
-              "p1": 0,
-              "p2": 3,
-              "breaker": 3,
+              "p1": 3,
+              "p2": 1,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1487,11 +1487,11 @@
               "blackLoss": null
             },
             {
-              "id": "fnrzsdm",
+              "id": "r1cbc5s",
               "table": 2,
-              "p1": 1,
-              "p2": 2,
-              "breaker": 1,
+              "p1": 2,
+              "p2": 0,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1506,11 +1506,11 @@
           "slotNo": 4,
           "matches": [
             {
-              "id": "swxfjkp",
+              "id": "zf80q8v",
               "table": 1,
-              "p1": 2,
-              "p2": 3,
-              "breaker": 2,
+              "p1": 0,
+              "p2": 1,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1519,11 +1519,11 @@
               "blackLoss": null
             },
             {
-              "id": "3dtbnpt",
+              "id": "x1vlfz4",
               "table": 2,
-              "p1": 1,
-              "p2": 0,
-              "breaker": 1,
+              "p1": 2,
+              "p2": 3,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1538,11 +1538,11 @@
           "slotNo": 5,
           "matches": [
             {
-              "id": "h0whhbs",
+              "id": "fefhmec",
               "table": 1,
-              "p1": 3,
-              "p2": 1,
-              "breaker": 3,
+              "p1": 1,
+              "p2": 2,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1551,10 +1551,10 @@
               "blackLoss": null
             },
             {
-              "id": "dteg2ll",
+              "id": "l9lyvyu",
               "table": 2,
-              "p1": 2,
-              "p2": 0,
+              "p1": 0,
+              "p2": 3,
               "breaker": 0,
               "winner": null,
               "locked": false,
@@ -1570,11 +1570,11 @@
           "slotNo": 6,
           "matches": [
             {
-              "id": "znahpkq",
+              "id": "4dxj3sh",
               "table": 1,
-              "p1": 2,
-              "p2": 1,
-              "breaker": 2,
+              "p1": 0,
+              "p2": 2,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1583,11 +1583,11 @@
               "blackLoss": null
             },
             {
-              "id": "nazcxem",
+              "id": "wwzyggj",
               "table": 2,
-              "p1": 0,
-              "p2": 3,
-              "breaker": 0,
+              "p1": 3,
+              "p2": 1,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1608,11 +1608,11 @@
           "slotNo": 1,
           "matches": [
             {
-              "id": "xm24ayb",
+              "id": "qgsjbtg",
               "table": 1,
-              "p1": 2,
-              "p2": 3,
-              "breaker": 2,
+              "p1": 1,
+              "p2": 0,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1621,11 +1621,11 @@
               "blackLoss": null
             },
             {
-              "id": "y4kiuwp",
+              "id": "grlwnjt",
               "table": 2,
-              "p1": 0,
-              "p2": 1,
-              "breaker": 0,
+              "p1": 3,
+              "p2": 2,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1640,11 +1640,11 @@
           "slotNo": 2,
           "matches": [
             {
-              "id": "ecifmvx",
+              "id": "2dx3yji",
               "table": 1,
-              "p1": 2,
-              "p2": 1,
-              "breaker": 1,
+              "p1": 1,
+              "p2": 2,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1653,10 +1653,10 @@
               "blackLoss": null
             },
             {
-              "id": "kjshnk8",
+              "id": "i2cz1e8",
               "table": 2,
-              "p1": 3,
-              "p2": 0,
+              "p1": 0,
+              "p2": 3,
               "breaker": 3,
               "winner": null,
               "locked": false,
@@ -1672,11 +1672,11 @@
           "slotNo": 3,
           "matches": [
             {
-              "id": "r8lkt64",
+              "id": "5he2jyh",
               "table": 1,
-              "p1": 2,
-              "p2": 0,
-              "breaker": 0,
+              "p1": 1,
+              "p2": 3,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1685,11 +1685,11 @@
               "blackLoss": null
             },
             {
-              "id": "ox3gadm",
+              "id": "4w9dqvu",
               "table": 2,
-              "p1": 1,
-              "p2": 3,
-              "breaker": 1,
+              "p1": 2,
+              "p2": 0,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1704,11 +1704,11 @@
           "slotNo": 4,
           "matches": [
             {
-              "id": "jnmym07",
+              "id": "6i42tpo",
               "table": 1,
-              "p1": 1,
-              "p2": 3,
-              "breaker": 3,
+              "p1": 3,
+              "p2": 0,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1717,11 +1717,11 @@
               "blackLoss": null
             },
             {
-              "id": "ph4j4o6",
+              "id": "oea0388",
               "table": 2,
               "p1": 2,
-              "p2": 0,
-              "breaker": 2,
+              "p2": 1,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1736,11 +1736,11 @@
           "slotNo": 5,
           "matches": [
             {
-              "id": "uppxxjj",
+              "id": "mvba41c",
               "table": 1,
               "p1": 0,
-              "p2": 1,
-              "breaker": 1,
+              "p2": 2,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1749,11 +1749,11 @@
               "blackLoss": null
             },
             {
-              "id": "vmug89k",
+              "id": "igh6ibj",
               "table": 2,
-              "p1": 2,
-              "p2": 3,
-              "breaker": 3,
+              "p1": 3,
+              "p2": 1,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1768,11 +1768,11 @@
           "slotNo": 6,
           "matches": [
             {
-              "id": "xve5h4x",
+              "id": "maut6au",
               "table": 1,
               "p1": 3,
-              "p2": 0,
-              "breaker": 0,
+              "p2": 2,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1781,11 +1781,11 @@
               "blackLoss": null
             },
             {
-              "id": "c99bpvv",
+              "id": "8lc8vb2",
               "table": 2,
-              "p1": 2,
-              "p2": 1,
-              "breaker": 2,
+              "p1": 1,
+              "p2": 0,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1806,11 +1806,11 @@
           "slotNo": 1,
           "matches": [
             {
-              "id": "bvicdeb",
+              "id": "sbjcf8b",
               "table": 1,
-              "p1": 3,
+              "p1": 1,
               "p2": 2,
-              "breaker": 3,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1819,11 +1819,11 @@
               "blackLoss": null
             },
             {
-              "id": "xunvn9s",
+              "id": "w7lsx89",
               "table": 2,
-              "p1": 1,
-              "p2": 0,
-              "breaker": 1,
+              "p1": 0,
+              "p2": 3,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1838,11 +1838,11 @@
           "slotNo": 2,
           "matches": [
             {
-              "id": "iac31w4",
+              "id": "ca1syu9",
               "table": 1,
-              "p1": 3,
-              "p2": 0,
-              "breaker": 0,
+              "p1": 1,
+              "p2": 3,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1851,11 +1851,11 @@
               "blackLoss": null
             },
             {
-              "id": "3dr8obf",
+              "id": "v7vhwtz",
               "table": 2,
               "p1": 2,
-              "p2": 1,
-              "breaker": 2,
+              "p2": 0,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1870,11 +1870,11 @@
           "slotNo": 3,
           "matches": [
             {
-              "id": "kgzyehe",
+              "id": "7h32oki",
               "table": 1,
-              "p1": 3,
-              "p2": 1,
-              "breaker": 1,
+              "p1": 1,
+              "p2": 0,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1883,11 +1883,11 @@
               "blackLoss": null
             },
             {
-              "id": "zkzi0l4",
+              "id": "wj13r2v",
               "table": 2,
-              "p1": 0,
+              "p1": 3,
               "p2": 2,
-              "breaker": 0,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1902,11 +1902,11 @@
           "slotNo": 4,
           "matches": [
             {
-              "id": "c3pe0yh",
+              "id": "8rjkrxa",
               "table": 1,
-              "p1": 2,
-              "p2": 1,
-              "breaker": 1,
+              "p1": 0,
+              "p2": 3,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1915,11 +1915,11 @@
               "blackLoss": null
             },
             {
-              "id": "xdoutoh",
+              "id": "myzunmt",
               "table": 2,
-              "p1": 0,
-              "p2": 3,
-              "breaker": 3,
+              "p1": 1,
+              "p2": 2,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1934,11 +1934,11 @@
           "slotNo": 5,
           "matches": [
             {
-              "id": "tsulbzi",
+              "id": "yxxhkvl",
               "table": 1,
               "p1": 0,
-              "p2": 1,
-              "breaker": 0,
+              "p2": 2,
+              "breaker": 2,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1947,11 +1947,11 @@
               "blackLoss": null
             },
             {
-              "id": "bcf8vks",
+              "id": "e3twiir",
               "table": 2,
               "p1": 3,
-              "p2": 2,
-              "breaker": 2,
+              "p2": 1,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1966,11 +1966,11 @@
           "slotNo": 6,
           "matches": [
             {
-              "id": "n11faoe",
+              "id": "jcqe0wc",
               "table": 1,
-              "p1": 0,
-              "p2": 2,
-              "breaker": 2,
+              "p1": 2,
+              "p2": 3,
+              "breaker": 3,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1979,11 +1979,11 @@
               "blackLoss": null
             },
             {
-              "id": "oi9ogn5",
+              "id": "5yvkf4g",
               "table": 2,
-              "p1": 1,
-              "p2": 3,
-              "breaker": 3,
+              "p1": 0,
+              "p2": 1,
+              "breaker": 1,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -2083,8 +2083,8 @@
       "detail": "Zmiana rozbijającego: Mateusz → Rafał"
     }
   ],
-  "lastSaved": "13:58:55",
-  "version": 30,
+  "lastSaved": "13:58:57",
+  "version": 31,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
