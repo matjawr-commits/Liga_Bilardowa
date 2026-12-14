@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Liga Bilardowa — 2 Stoły (100% Offline)</title>
+<title>Liga Bilardowa — 2 Stoły</title>
 <style>
   :root {
     --bg: #0b1220; --panel: #162033; --panel-2: #1f2d46;
@@ -68,6 +68,7 @@
   .status-open { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.5); }
   .status-done { background: rgba(148,163,184,0.2); color: #cbd5e1; border: 1px solid #4b5563; }
 
+
 <!-- === CZĘŚĆ 3/16 === -->
   .break-line, .timer-strip {
     display: flex; justify-content: space-between; align-items: center; gap: 6px;
@@ -104,8 +105,6 @@
   .toast.show { opacity: 1; }
 </style>
 </head>
-
-
 <!-- === CZĘŚĆ 4/16 === -->
 <body>
 <div class="wrap">
@@ -113,7 +112,7 @@
     <div>
       <h1 id="headerTitle">🎱 Liga Bilardowa — 2 Stoły</h1>
       <div class="save-meta">
-        <span id="roleBadge">👑 Tryb: Administrator</span> • <span>🔒 Tryb 100% lokalny (Offline)</span>
+        <span id="roleBadge">👑 Tryb: Administrator</span> • <span id="liveNetBadge">🔄 Auto-odświeżanie: co 15s</span>
       </div>
     </div>
     <div class="toolbar">
@@ -126,7 +125,7 @@
   </header>
 
   <div class="viewer-banner" id="viewerBanner">
-    👁️ <strong>Podgląd (Gracz):</strong> Tryb tylko do odczytu. Edycja wyników i ustawień jest zablokowana.
+    👁️ <strong>Podgląd (Gracz):</strong> Wyniki oraz zegary aktualizują się automatycznie co 15 sekund. Edycja jest zablokowana.
   </div>
 
   <div class="tabs">
@@ -164,8 +163,6 @@
       <div id="slotsContainer"></div>
     </div>
   </div>
-
-
 <!-- === CZĘŚĆ 5/16 === -->
   <div id="tab-table" class="tab-pane">
     <div class="card">
@@ -224,16 +221,15 @@
       </div>
     </div>
   </div>
-
 <!-- === CZĘŚĆ 6/16 === -->
   <div id="tab-live" class="tab-pane">
     <div class="card">
-      <h2>📤 Udostępnianie tabeli i wyników graczom (100% Offline)</h2>
+      <h2>📤 Udostępnianie tabeli i wyników graczom</h2>
       <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
-        Aplikacja działa całkowicie lokalnie bez łączenia się z internetem. Aby przekazać aktualną tabelę i wyniki pozostałym graczom, skopiuj gotowy link podglądu (tylko do odczytu) lub zapisz plik kopii:
+        Gracze wchodzą na główny adres strony, gdzie wyniki aktualizują się automatycznie co 15 sekund. Możesz też pobrać kopię zapasową lub tabelę do Excela:
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button class="btn-green" onclick="copyShareLinkOffline()">📋 Kopiuj link z wynikami (dla gracza)</button>
+        <button class="btn-green" onclick="copyShareLinkOffline()">📋 Kopiuj link z wynikami (offline)</button>
         <button class="btn-amber" onclick="saveFileJSON()">💾 Pobierz plik kopii (.json)</button>
         <button class="btn-gray" onclick="exportCSV()">📊 Pobierz tabelę (.csv)</button>
       </div>
@@ -292,18 +288,15 @@
         <div class="grid-2" id="playerInputsBox"></div>
         <button class="btn-gray" style="margin-top:8px;" onclick="updateNamesOnly()">✏️ Zapisz same imiona</button>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
-        <button class="btn-green" onclick="regenerateSeason()">🎲 Wylosuj nowy terminarz (stoły + rozbijanie)</button>
-        <button class="btn-red" onclick="clearScoresOnly()">🗑️ Wyzeruj tylko wyniki</button>
-        <button class="btn-red" onclick="clearHistoryAndStartFresh()">🧹 Wyczyść całą historię i zacznij od nowa</button>
+
       <div style="background:#0d1526; border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:12px;">
         <h3 style="font-size:0.95rem; color:var(--gold); margin-bottom:6px;">☁️ Automatyczna publikacja wyników na GitHub (dla wszystkich graczy)</h3>
         <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">
-          Token zapisuje się wyłącznie w pamięci Twojego telefonu (nie trafia na GitHub). Gdy wpiszesz te dane, każde kliknięcie wyniku automatycznie zaktualizuje plik <strong>wyniki.json</strong> dla wszystkich oglądających.
+          Token zapisuje się wyłącznie w pamięci Twojego telefonu (nie trafia na GitHub). Gdy wpiszesz te dane, każde kliknięcie wyniku lub zegara automatycznie zaktualizuje plik <strong>wyniki.json</strong> dla wszystkich oglądających.
         </p>
         <div class="grid-2">
-          <div class="form-group"><label>Twój login GitHub (np. jan-kowalski)</label><input type="text" id="ghOwner" placeholder="np. twoj-login"></div>
-          <div class="form-group"><label>Nazwa repozytorium (np. liga-bilardowa)</label><input type="text" id="ghRepo" placeholder="np. liga-bilardowa"></div>
+          <div class="form-group"><label>Twój login GitHub</label><input type="text" id="ghOwner" placeholder="np. twoj-login"></div>
+          <div class="form-group"><label>Nazwa repozytorium</label><input type="text" id="ghRepo" placeholder="np. liga-bilardowa"></div>
         </div>
         <div class="form-group"><label>Token GitHub (github_pat_... — zapisywany tylko na tym telefonie)</label><input type="password" id="ghToken" placeholder="Wklej token z GitHuba"></div>
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
@@ -312,11 +305,16 @@
         </div>
       </div>
 
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+        <button class="btn-green" onclick="regenerateSeason()">🎲 Wylosuj nowy terminarz (stoły + rozbijanie)</button>
+        <button class="btn-red" onclick="clearScoresOnly()">🗑️ Wyzeruj tylko wyniki</button>
+        <button class="btn-red" onclick="clearHistoryAndStartFresh()">🧹 Wyczyść całą historię i zacznij od nowa</button>
       </div>
     </div>
   </div>
 </div>
 <div class="toast" id="toast">Zapisano</div>
+
 <!-- === CZĘŚĆ 8/16 === -->
 <script>
 const STORAGE_KEY = 'liga_bilardowa_offline_v2';
@@ -329,12 +327,9 @@ let state = {
   playerCount: 6, players: ['Gracz 1', 'Gracz 2', 'Gracz 3', 'Gracz 4', 'Gracz 5', 'Gracz 6'],
   cyclesPerSession: 1, sessionsCount: 10,
   startDate: new Date().toISOString().split('T')[0], intervalDays: 7,
-  sessions: [], auditLog: [], lastSaved: null, version: 1
+  sessions: [], auditLog: [], lastSaved: null, version: 1,
+  clockRunning: false, clockRemainingSec: SESSION_DURATION_SEC, clockStartedAt: null
 };
-
-let sessionClockRunning = false;
-let sessionRemainingSec = SESSION_DURATION_SEC;
-let activeMatchTimers = {};
 
 function uid() { return Math.random().toString(36).slice(2, 9); }
 function shuffle(arr) {
@@ -361,7 +356,6 @@ function roundRobinCycle(n, perm) {
   }
   return rounds;
 }
-
 /* === CZĘŚĆ 9/16 === */
 function pickFairBreaker(p1, p2, usage) {
   if (usage.breaks[p2] < usage.breaks[p1]) return p2;
@@ -375,7 +369,7 @@ function assignTwoTables(items, usage) {
     const t = (usage.t1[it.p1] + usage.t1[it.p2]) <= (usage.t2[it.p1] + usage.t2[it.p2]) ? 1 : 2;
     if (t === 1) { usage.t1[it.p1]++; usage.t1[it.p2]++; } else { usage.t2[it.p1]++; usage.t2[it.p2]++; }
     usage.breaks[it.breaker]++;
-    return [{ id: uid(), table: t, p1: it.p1, p2: it.p2, breaker: it.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null }];
+    return [{ id: uid(), table: t, p1: it.p1, p2: it.p2, breaker: it.breaker, winner: null, locked: false, elapsedSec: 0, timerRunning: false, timerStartedAt: null, w1: 0, w2: 0, blackLoss: null }];
   }
   const [a, b] = items;
   const imbA = Math.abs((usage.t1[a.p1]+1)-usage.t2[a.p1]) + Math.abs((usage.t1[a.p2]+1)-usage.t2[a.p2]) +
@@ -387,8 +381,8 @@ function assignTwoTables(items, usage) {
   usage.t2[t2Item.p1]++; usage.t2[t2Item.p2]++;
   usage.breaks[t1Item.breaker]++; usage.breaks[t2Item.breaker]++;
   return [
-    { id: uid(), table: 1, p1: t1Item.p1, p2: t1Item.p2, breaker: t1Item.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null },
-    { id: uid(), table: 2, p1: t2Item.p1, p2: t2Item.p2, breaker: t2Item.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null }
+    { id: uid(), table: 1, p1: t1Item.p1, p2: t1Item.p2, breaker: t1Item.breaker, winner: null, locked: false, elapsedSec: 0, timerRunning: false, timerStartedAt: null, w1: 0, w2: 0, blackLoss: null },
+    { id: uid(), table: 2, p1: t2Item.p1, p2: t2Item.p2, breaker: t2Item.breaker, winner: null, locked: false, elapsedSec: 0, timerRunning: false, timerStartedAt: null, w1: 0, w2: 0, blackLoss: null }
   ];
 }
 
@@ -417,8 +411,6 @@ function buildSlotsForCycle(n, cyclePairs, usage) {
   }
   return slots;
 }
-
-
 /* === CZĘŚĆ 10/16 === */
 function getCurrentUsage() {
   const n = state.playerCount;
@@ -464,8 +456,6 @@ function saveState(msg = '✓ Zapisano') {
   if (msg) showToast(msg);
   if (!isViewer) pushToGitHub();
 }
-
-
 /* === CZĘŚĆ 11/16 === */
 function copyShareLinkOffline() {
   const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
@@ -507,11 +497,9 @@ async function pushToGitHub(manual = false) {
   if (!cfg.owner || !cfg.repo || !cfg.token) return;
   const statusEl = document.getElementById('ghSyncStatus');
   if (statusEl) statusEl.textContent = '⏳ Wysyłanie na GitHub...';
+
   const ghHost = 'https://' + 'api' + '.' + 'github' + '.' + 'com';
   const apiUrl = `${ghHost}/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/wyniki.json`;
-
-
-
 
   const headers = {
     'Authorization': `Bearer ${cfg.token}`,
@@ -548,25 +536,39 @@ async function pushToGitHub(manual = false) {
 }
 
 async function loadFromGitHubPublic() {
-  try {
-    const res = await fetch(`wyniki.json?t=${Date.now()}`, { cache: 'no-store' });
-    if (!res.ok) return false;
-    const remoteState = await res.json();
-    if (remoteState && Array.isArray(remoteState.sessions) && remoteState.sessions.length) {
-      state = { ...state, ...remoteState };
-      syncConfigUI();
-      populateSessionSelect();
-      renderGameTab();
-      renderStandings();
-      renderDaySummary();
-      renderHistoryAndAudit();
-      return true;
-    }
-  } catch {}
+  const cfg = getGitHubCfg();
+  const pathParts = location.pathname.split('/').filter(Boolean);
+  const owner = cfg.owner || (location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '');
+  const repo = cfg.repo || (pathParts[0] || '');
+
+  const urls = [`wyniki.json?t=${Date.now()}`];
+  if (owner && repo) {
+    const rawHost = 'https://' + 'raw' + '.' + 'githubusercontent' + '.' + 'com';
+    urls.unshift(`${rawHost}/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/main/wyniki.json?t=${Date.now()}`);
+  }
+
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) continue;
+      const remoteState = await res.json();
+      if (remoteState && Array.isArray(remoteState.sessions) && remoteState.sessions.length) {
+        if (!state.version || (remoteState.version || 0) >= state.version) {
+          state = { ...state, ...remoteState };
+          syncConfigUI();
+          populateSessionSelect();
+          updateSessionClockDisplay();
+          renderGameTab();
+          renderStandings();
+          renderDaySummary();
+          renderHistoryAndAudit();
+        }
+        return true;
+      }
+    } catch {}
+  }
   return false;
 }
-
-
 /* === CZĘŚĆ 12/16 === */
 function toggleRoleMode() {
   isViewer = !isViewer;
@@ -593,59 +595,82 @@ function fmtSec(sec) {
                 : `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
 }
 
+function getLiveSessionRemaining() {
+  const rem = state.clockRemainingSec ?? SESSION_DURATION_SEC;
+  if (!state.clockRunning || !state.clockStartedAt) return rem;
+  const diff = Math.floor((Date.now() - state.clockStartedAt) / 1000);
+  return Math.max(0, rem - diff);
+}
+
+function getLiveMatchElapsed(m) {
+  const base = m.elapsedSec || 0;
+  if (!m.timerRunning || !m.timerStartedAt || m.locked) return base;
+  return base + Math.max(0, Math.floor((Date.now() - m.timerStartedAt) / 1000));
+}
+
 function updateSessionClockDisplay() {
-  const s = Math.max(0, sessionRemainingSec);
+  const s = getLiveSessionRemaining();
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
   document.getElementById('sessionClockDisplay').textContent =
     `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+  const btn = document.getElementById('sessionClockBtn');
+  if (btn) btn.textContent = state.clockRunning ? '⏸ Pauza' : '▶ Start';
 }
 
 function toggleSessionClock() {
   if (isViewer) return;
-  sessionClockRunning = !sessionClockRunning;
-  document.getElementById('sessionClockBtn').textContent = sessionClockRunning ? '⏸ Pauza' : '▶ Start';
+  if (state.clockRunning) {
+    state.clockRemainingSec = getLiveSessionRemaining();
+    state.clockRunning = false;
+    state.clockStartedAt = null;
+    saveState('⏸ Zegar zjazdu wstrzymany');
+  } else {
+    state.clockRemainingSec = getLiveSessionRemaining();
+    state.clockRunning = true;
+    state.clockStartedAt = Date.now();
+    saveState('▶ Zegar zjazdu uruchomiony');
+  }
+  updateSessionClockDisplay();
 }
 
 function resetSessionClock() {
   if (isViewer) return;
-  sessionClockRunning = false;
-  sessionRemainingSec = SESSION_DURATION_SEC;
-  document.getElementById('sessionClockBtn').textContent = '▶ Start';
+  state.clockRunning = false;
+  state.clockStartedAt = null;
+  state.clockRemainingSec = SESSION_DURATION_SEC;
+  saveState('↺ Zegar zjazdu zresetowany (3h)');
   updateSessionClockDisplay();
 }
 
 setInterval(() => {
-  if (sessionClockRunning && sessionRemainingSec > 0) {
-    sessionRemainingSec--;
-    updateSessionClockDisplay();
-  }
-  Object.keys(activeMatchTimers).forEach(key => {
-    const [sIdx, slIdx, mIdx] = key.split('-').map(Number);
-    const m = state.sessions[sIdx]?.slots[slIdx]?.matches[mIdx];
-    if (m && !m.locked) {
-      m.elapsedSec = (m.elapsedSec || 0) + 1;
-      const el = document.getElementById(`mtimer-${key}`);
-      if (el) el.textContent = fmtSec(m.elapsedSec);
+  updateSessionClockDisplay();
+  const sIdx = parseInt(document.getElementById('sessionSelect')?.value || '0', 10);
+  const s = state.sessions[sIdx];
+  if (!s) return;
+  s.slots.forEach((sl, slIdx) => sl.matches.forEach((m, mIdx) => {
+    if (m.timerRunning && !m.locked) {
+      const el = document.getElementById(`mtimer-${sIdx}-${slIdx}-${mIdx}`);
+      if (el) el.textContent = fmtSec(getLiveMatchElapsed(m));
     }
-  });
+  }));
 }, 1000);
 
 function toggleMatchTimer(sIdx, slIdx, mIdx) {
   if (isViewer) return;
   const m = state.sessions[sIdx].slots[slIdx].matches[mIdx];
   if (m.locked) return;
-  const key = `${sIdx}-${slIdx}-${mIdx}`;
-  if (activeMatchTimers[key]) {
-    delete activeMatchTimers[key];
-    saveState('⏸ Stoper wstrzymany');
+  if (m.timerRunning) {
+    m.elapsedSec = getLiveMatchElapsed(m);
+    m.timerRunning = false;
+    m.timerStartedAt = null;
+    saveState('⏸ Stoper meczu wstrzymany');
   } else {
-    activeMatchTimers[key] = true;
-    showToast('▶ Stoper meczu uruchomiony');
+    m.timerRunning = true;
+    m.timerStartedAt = Date.now();
+    saveState('▶ Stoper meczu uruchomiony');
   }
   renderGameTab();
 }
-
-
 /* === CZĘŚĆ 13/16 === */
 function rerollBreaker(sIdx, slIdx, mIdx) {
   if (isViewer) return;
@@ -723,14 +748,12 @@ function renderGameTab() {
       const dots2 = '⚪'.repeat(Math.min(w2, 8)) + (w2 > 8 ? ` +${w2-8}` : '');
       const winPtsAwarded = m.blackLoss ? getBlackWinPts() : Number(state.winPoints);
 
-
       const p1Pts = m.winner === 'p1' ? `+${winPtsAwarded} pkt 🏆` : (m.blackLoss === 'p1' ? '🎱8 przegrana (0)' : '0 pkt');
       const p2Pts = m.winner === 'p2' ? `+${winPtsAwarded} pkt 🏆` : (m.blackLoss === 'p2' ? '🎱8 przegrana (0)' : '0 pkt');
 
       html += `<div class="match-tile ${m.locked ? 'locked' : ''}">
         <div class="tile-top">
           <span class="table-badge">🎱 ${tLabel}${m.carriedFrom ? ` <span style="background:rgba(245,158,11,0.25); color:#fde68a; padding:1px 6px; border-radius:6px; font-size:0.7rem; margin-left:4px;">↪️ Zaległy (Zjazd #${m.carriedFrom})</span>` : ''}</span>
-
           ${m.locked
             ? `<span class="status-pill status-done">🔒 ZAKOŃCZONY</span>
                ${!isViewer ? `<button class="btn-gray" style="padding:3px 7px; font-size:0.72rem;" onclick="unlockMatch(${sIdx},${slIdx},${mIdx})">🔓 Odblokuj</button>` : ''}`
@@ -741,8 +764,8 @@ function renderGameTab() {
           ${!isViewer ? `<button class="btn-gray" style="padding:2px 6px; font-size:0.7rem;" ${dis} onclick="rerollBreaker(${sIdx},${slIdx},${mIdx})">🎲 Losuj</button>` : ''}
         </div>
         <div class="timer-strip">
-          <span>⏱️ <span class="timer-val" id="mtimer-${key}">${fmtSec(m.elapsedSec || 0)}</span></span>
-          ${!isViewer ? `<button class="btn-gray" style="padding:3px 7px; font-size:0.72rem;" ${dis} onclick="toggleMatchTimer(${sIdx},${slIdx},${mIdx})">${activeMatchTimers[key] ? '⏸ Pauza' : '▶ Start'}</button>` : ''}
+          <span>⏱️ <span class="timer-val" id="mtimer-${key}">${fmtSec(getLiveMatchElapsed(m))}</span></span>
+          ${!isViewer ? `<button class="btn-gray" style="padding:3px 7px; font-size:0.72rem;" ${dis} onclick="toggleMatchTimer(${sIdx},${slIdx},${mIdx})">${m.timerRunning ? '⏸ Pauza' : '▶ Start'}</button>` : ''}
         </div>
         <div class="pick-row">
           <button class="pick-btn ${m.winner === 'p1' ? 'winner-picked' : ''}" ${dis} onclick="pickWinner(${sIdx},${slIdx},${mIdx},'p1',null)">
@@ -775,7 +798,6 @@ function renderGameTab() {
     box.innerHTML += html + `</div></div>`;
   });
 }
-
 /* === CZĘŚĆ 14/16 === */
 function addWhiteBall(sIdx, slIdx, mIdx, playerNum, delta) {
   if (isViewer) return;
@@ -820,8 +842,12 @@ function pickWinner(sIdx, slIdx, mIdx, outcome, blackLossPlayer) {
     if (!ok) return;
   }
 
-  const key = `${sIdx}-${slIdx}-${mIdx}`;
-  if (activeMatchTimers[key]) { delete activeMatchTimers[key]; }
+  if (m.timerRunning) {
+    m.elapsedSec = getLiveMatchElapsed(m);
+    m.timerRunning = false;
+    m.timerStartedAt = null;
+  }
+
   m.winner = outcome;
   m.blackLoss = blackLossPlayer || null;
   m.locked = true;
@@ -863,8 +889,7 @@ function carryUnfinishedToNextSession() {
   const unfinished = [];
   s.slots.forEach(sl => {
     sl.matches = sl.matches.filter(m => {
-      if (!m.winner) { unfinished.push({ ...m, id: uid(), locked: false, elapsedSec: 0, carriedFrom: m.carriedFrom || s.id }); return false; }
-
+      if (!m.winner) { unfinished.push({ ...m, id: uid(), locked: false, elapsedSec: 0, timerRunning: false, timerStartedAt: null, carriedFrom: m.carriedFrom || s.id }); return false; }
       return true;
     });
   });
@@ -888,7 +913,6 @@ function carryUnfinishedToNextSession() {
   saveState(`➡️ Przeniesiono ${unfinished.length} mecz(y)`);
   renderGameTab();
 }
-
 /* === CZĘŚĆ 15/16 === */
 function computeStandings() {
   const n = state.playerCount, winP = Number(state.winPoints) || 2;
@@ -1008,9 +1032,6 @@ function renderDaySummary() {
     <table><thead><tr><th>#</th><th>Zawodnik</th><th class="num">W</th><th class="num">P</th><th class="num">⚪ Białe</th><th class="num">🎱8 Czarna</th><th class="num">Czas przy stole</th><th class="num">Pkt</th></tr></thead><tbody>
     ${dayP.map((p,i)=>`<tr><td>${i+1}</td><td class="bold">${p.name}</td><td class="num">${p.w}</td><td class="num">${p.l}</td><td class="num">${p.wb}</td><td class="num">${p.bl}</td><td class="num">${p.sec ? fmtSec(p.sec) : '—'}</td><td class="num bold">${p.pts}</td></tr>`).join('')}</tbody></table>`;
 }
-
-
-
 /* === CZĘŚĆ 16/16 === */
 function runDrawWithOverlay(label, callback) {
   let ov = document.getElementById('drawOverlay');
@@ -1033,7 +1054,7 @@ function renderHistoryAndAudit() {
   state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
     if (!m.winner) return;
     const wName = m.winner === 'p1' ? state.players[m.p1] : state.players[m.p2];
-    const bTag = m.blackLoss ? ' 🎱8' : '';
+    const bTag = m.blackLoss ? ' 🏆 (rywal 🎱8)' : '';
     rows.push(`<tr><td>#${s.id} (${s.date})</td><td>${m.table===1?state.t1Name:state.t2Name}</td><td class="bold">${state.players[m.p1]} vs ${state.players[m.p2]}</td><td>${state.players[m.breaker]}</td><td class="bold" style="color:var(--accent);">${wName}${bTag}</td><td class="num">⚪ ${m.w1||0}:${m.w2||0}</td><td class="num">${fmtSec(m.elapsedSec||0)}</td></tr>`);
   })));
   document.querySelector('#historyMatchesTable tbody').innerHTML = rows.join('') || `<tr><td colspan="7" style="text-align:center;color:var(--muted);">Brak meczów.</td></tr>`;
@@ -1043,13 +1064,16 @@ function renderHistoryAndAudit() {
 function clearHistoryAndStartFresh() {
   if (isViewer) return;
   if (!confirm('Wyczyścić całą historię, wszystkie wyniki, białe/czarne bile i wylosować sezon całkowicie od nowa?')) return;
-  activeMatchTimers = {};
   state.auditLog = [];
   state.version = 1;
+  state.clockRunning = false;
+  state.clockStartedAt = null;
+  state.clockRemainingSec = SESSION_DURATION_SEC;
   runDrawWithOverlay('Trwa losowanie nowego sezonu od zera...', () => {
     state.sessions = createSeasonData();
     saveState('🆕 Rozpoczęto nową ligę od zera');
     populateSessionSelect();
+    updateSessionClockDisplay();
     renderGameTab();
     renderStandings();
     renderHistoryAndAudit();
@@ -1119,9 +1143,8 @@ function regenerateSeason() {
 
 function clearScoresOnly() {
   if (!confirm('Wyzerować wszystkie wyniki, białe i czarne bile oraz historię zmian?')) return;
-  activeMatchTimers = {};
   state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
-    m.winner = null; m.locked = false; m.elapsedSec = 0; m.w1 = 0; m.w2 = 0; m.blackLoss = null;
+    m.winner = null; m.locked = false; m.elapsedSec = 0; m.timerRunning = false; m.timerStartedAt = null; m.w1 = 0; m.w2 = 0; m.blackLoss = null;
   })));
   state.auditLog = [];
   saveState('🗑️ Wyzerowano wyniki i historię');
@@ -1143,7 +1166,7 @@ function loadFileJSON(ev) {
     try {
       state = JSON.parse(e.target.result);
       saveState('📂 Wczytano');
-      syncConfigUI(); populateSessionSelect(); renderGameTab();
+      syncConfigUI(); populateSessionSelect(); updateSessionClockDisplay(); renderGameTab();
     } catch { alert('Błędny plik'); }
   };
   r.readAsText(f);
@@ -1208,13 +1231,12 @@ function showToast(msg) {
   }
 })();
 
+setInterval(async () => {
+  if (isViewer && location.protocol.startsWith('http')) {
+    await loadFromGitHubPublic();
+  }
+}, 15000);
 </script>
 </body>
 </html>
-
-
-
-
-
-
 
