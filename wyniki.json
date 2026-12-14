@@ -29,14 +29,14 @@
               "p1": 2,
               "p2": 1,
               "breaker": 2,
-              "winner": null,
-              "locked": false,
+              "winner": "p2",
+              "locked": true,
               "elapsedSec": 0,
               "timerRunning": false,
               "timerStartedAt": null,
               "w1": 1,
               "w2": 0,
-              "blackLoss": null
+              "blackLoss": "p1"
             },
             {
               "id": "6ybggt1",
@@ -44,14 +44,14 @@
               "p1": 0,
               "p2": 3,
               "breaker": 3,
-              "winner": null,
-              "locked": false,
+              "winner": "p2",
+              "locked": true,
               "elapsedSec": 0,
               "timerRunning": false,
               "timerStartedAt": null,
               "w1": 0,
               "w2": 0,
-              "blackLoss": null
+              "blackLoss": "p1"
             }
           ],
           "resting": []
@@ -1159,6 +1159,18 @@
   ],
   "auditLog": [
     {
+      "when": "14.12.2026, 12:28:47",
+      "session": "Zjazd #1",
+      "match": "Rafał vs Mateusz",
+      "detail": "Zapisano: Mateusz (+1 pkt, rywal 0) [przegrana czarną bilą: Rafał] | ⚪ 0:0 | czas: 00:00"
+    },
+    {
+      "when": "14.12.2026, 12:28:36",
+      "session": "Zjazd #1",
+      "match": "Grzegorz vs Marek",
+      "detail": "Zapisano: Marek (+1 pkt, rywal 0) [przegrana czarną bilą: Grzegorz] | ⚪ 1:0 | czas: 00:00"
+    },
+    {
       "when": "14.12.2026, 12:22:37",
       "session": "Zjazd #1",
       "match": "Gracz 2 vs Gracz 4",
@@ -1345,8 +1357,8 @@
       "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "12:28:34",
-  "version": 45,
+  "lastSaved": "12:28:47",
+  "version": 47,
   "clockRunning": false,
   "clockRemainingSec": 10434,
   "clockStartedAt": null
