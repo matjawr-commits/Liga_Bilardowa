@@ -80,8 +80,8 @@
               "p1": 1,
               "p2": 0,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
+              "winner": "p2",
+              "locked": true,
               "elapsedSec": 0,
               "timerRunning": false,
               "timerStartedAt": null,
@@ -1159,6 +1159,12 @@
   ],
   "auditLog": [
     {
+      "when": "14.12.2026, 12:52:56",
+      "session": "Zjazd #1",
+      "match": "Marek vs Rafał",
+      "detail": "Zapisano: Rafał (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
+    },
+    {
       "when": "14.12.2026, 12:44:20",
       "session": "Zjazd #1",
       "match": "Grzegorz vs Marek",
@@ -1369,8 +1375,8 @@
       "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "12:44:20",
-  "version": 54,
+  "lastSaved": "12:52:56",
+  "version": 55,
   "clockRunning": true,
   "clockRemainingSec": 10434,
   "clockStartedAt": 1797248210468
