@@ -29,14 +29,14 @@
               "p1": 2,
               "p2": 1,
               "breaker": 2,
-              "winner": "p2",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "timerRunning": false,
               "timerStartedAt": null,
               "w1": 1,
               "w2": 0,
-              "blackLoss": "p1"
+              "blackLoss": null
             },
             {
               "id": "6ybggt1",
@@ -1159,6 +1159,12 @@
   ],
   "auditLog": [
     {
+      "when": "14.12.2026, 12:36:59",
+      "session": "Zjazd #1",
+      "match": "Grzegorz vs Marek",
+      "detail": "Odblokowano mecz (poprzednio: p2)"
+    },
+    {
       "when": "14.12.2026, 12:28:47",
       "session": "Zjazd #1",
       "match": "Rafał vs Mateusz",
@@ -1357,8 +1363,8 @@
       "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "12:36:50",
-  "version": 48,
+  "lastSaved": "12:36:59",
+  "version": 49,
   "clockRunning": true,
   "clockRemainingSec": 10434,
   "clockStartedAt": 1797248210468
