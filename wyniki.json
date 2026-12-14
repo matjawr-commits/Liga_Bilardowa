@@ -121,7 +121,7 @@
               "elapsedSec": 0,
               "timerRunning": false,
               "timerStartedAt": null,
-              "w1": 1,
+              "w1": 3,
               "w2": 0,
               "blackLoss": null
             }
@@ -1381,8 +1381,8 @@
       "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "12:53:03",
-  "version": 57,
+  "lastSaved": "12:53:06",
+  "version": 59,
   "clockRunning": true,
   "clockRemainingSec": 10434,
   "clockStartedAt": 1797248210468
