@@ -169,7 +169,8 @@
           <thead>
             <tr>
               <th class="num">#</th><th>Zawodnik</th><th class="num">M</th><th class="num">W</th><th class="num">P</th>
-              <th class="num">Pkt</th><th class="num">⚪ Białe</th><th class="num">🎱8 Czarna</th><th class="num">Rozbicia</th><th class="num">Stół 1/2</th><th class="num">Czas przy stole</th>
+              <th class="num">Pkt</th><th class="num">⚪ Białe</th><th class="num">🎱8 Wbita (0)</th><th class="num">🏆🎱8 Od rywala</th><th class="num">Rozbicia</th><th class="num">Stół 1/2</th><th class="num">Czas przy stole</th>
+
             </tr>
           </thead>
           <tbody></tbody>
@@ -982,8 +983,11 @@ function computeStandings() {
   const rows = [...Array(n).keys()].map(i => ({
     id: i, name: state.players[i] || `Gracz ${i+1}`,
     played: 0, w: 0, l: 0, pts: 0,
-    breaks: 0, t1: 0, t2: 0, whiteBalls: 0, blackLosses: 0,
+
+     breaks: 0, t1: 0, t2: 0, whiteBalls: 0, blackLosses: 0, blackWins: 0, blackWinPtsTotal: 0,
     estTotalSec: 0, untimedCount: 0
+
+
   }));
   const matrix = Array.from({ length: n }, () => Array(n).fill(0));
 
@@ -1004,10 +1008,12 @@ function computeStandings() {
       rows[m.p2].estTotalSec += usedSec;
       if (!hasTime) { rows[m.p1].untimedCount++; rows[m.p2].untimedCount++; }
 
-      if (m.blackLoss === 'p1') rows[m.p1].blackLosses++;
-      if (m.blackLoss === 'p2') rows[m.p2].blackLosses++;
+       const earnedPts = (typeof m.awardedPts === 'number') ? m.awardedPts : (m.blackLoss ? getBlackWinPts() : winP);
+      if (m.blackLoss === 'p1') { rows[m.p1].blackLosses++; rows[m.p2].blackWins++; rows[m.p2].blackWinPtsTotal += earnedPts; }
+      if (m.blackLoss === 'p2') { rows[m.p2].blackLosses++; rows[m.p1].blackWins++; rows[m.p1].blackWinPtsTotal += earnedPts; }
 
-      const earnedPts = (typeof m.awardedPts === 'number') ? m.awardedPts : (m.blackLoss ? getBlackWinPts() : winP);
+
+
       if (m.winner === 'p1') { rows[m.p1].w++; rows[m.p1].pts += earnedPts; rows[m.p2].l++; }
       else if (m.winner === 'p2') { rows[m.p2].w++; rows[m.p2].pts += earnedPts; rows[m.p1].l++; }
     }
@@ -1026,9 +1032,13 @@ function renderStandings() {
       <td class="num">${r.w}</td>
       <td class="num">${r.l}</td>
       <td class="num bold" style="color:var(--accent);">${r.pts}</td>
+
       <td class="num">${r.whiteBalls}</td>
       <td class="num">${r.blackLosses}</td>
+      <td class="num">${r.blackWins} (${r.blackWinPtsTotal} pkt)</td>
       <td class="num">${r.breaks}</td>
+
+
       <td class="num">${r.t1}/${r.t2}</td>
       <td class="num">${r.estTotalSec ? fmtSec(r.estTotalSec) : '—'}${r.untimedCount && fallbackAvgSec ? ' *' : ''}</td>
     </tr>`).join('');
