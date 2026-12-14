@@ -31,12 +31,12 @@
               "p1": 1,
               "p2": 3,
               "breaker": 1,
-              "winner": "p1",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "w1": 1,
               "w2": 0,
-              "blackLoss": "p2"
+              "blackLoss": null
             },
             {
               "id": "76yhtug",
@@ -2797,6 +2797,12 @@
   ],
   "auditLog": [
     {
+      "when": "14.12.2026, 12:15:32",
+      "session": "Zjazd #1",
+      "match": "Gracz 2 vs Gracz 4",
+      "detail": "Odblokowano mecz (poprzednio: p1)"
+    },
+    {
       "when": "14.12.2026, 12:12:51",
       "session": "Zjazd #1",
       "match": "Gracz 4 vs Gracz 6",
@@ -2971,8 +2977,8 @@
       "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "12:12:51",
-  "version": 33,
+  "lastSaved": "12:15:32",
+  "version": 34,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797246669992
