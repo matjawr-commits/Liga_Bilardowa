@@ -44,8 +44,8 @@
               "p1": 0,
               "p2": 2,
               "breaker": 0,
-              "winner": null,
-              "locked": false,
+              "winner": "p1",
+              "locked": true,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
@@ -2797,6 +2797,12 @@
   ],
   "auditLog": [
     {
+      "when": "14.12.2026, 11:59:26",
+      "session": "Zjazd #1",
+      "match": "Gracz 1 vs Gracz 3",
+      "detail": "Zapisano: Gracz 1 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
+    },
+    {
       "when": "14.12.2026, 11:59:09",
       "session": "Zjazd #1",
       "match": "Gracz 2 vs Gracz 4",
@@ -2899,6 +2905,6 @@
       "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "11:59:09",
-  "version": 19
+  "lastSaved": "11:59:26",
+  "version": 20
 }
