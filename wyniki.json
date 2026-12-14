@@ -61,8 +61,8 @@
               "p1": 3,
               "p2": 2,
               "breaker": 3,
-              "winner": null,
-              "locked": false,
+              "winner": "p2",
+              "locked": true,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
@@ -77,7 +77,7 @@
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
-              "w1": 0,
+              "w1": 1,
               "w2": 0,
               "blackLoss": null
             }
@@ -1999,6 +1999,12 @@
   ],
   "auditLog": [
     {
+      "when": "14.12.2026, 13:40:00",
+      "session": "Zjazd #1",
+      "match": "Mateusz vs Grzegorz",
+      "detail": "Zapisano: Grzegorz (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
+    },
+    {
       "when": "14.12.2026, 13:39:59",
       "session": "Zjazd #1",
       "match": "Rafał vs Grzegorz",
@@ -2035,8 +2041,8 @@
       "detail": "Zmiana rozbijającego: Mateusz → Rafał"
     }
   ],
-  "lastSaved": "13:39:59",
-  "version": 10,
+  "lastSaved": "13:40:02",
+  "version": 12,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
