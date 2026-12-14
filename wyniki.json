@@ -92,7 +92,7 @@
               "table": 1,
               "p1": 3,
               "p2": 0,
-              "breaker": 3,
+              "breaker": 0,
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
@@ -1999,6 +1999,12 @@
   ],
   "auditLog": [
     {
+      "when": "14.12.2026, 13:39:46",
+      "session": "Zjazd #1",
+      "match": "Mateusz vs Rafał",
+      "detail": "Zmiana rozbijającego: Mateusz → Rafał"
+    },
+    {
       "when": "14.12.2026, 13:39:44",
       "session": "Zjazd #1",
       "match": "Mateusz vs Rafał",
@@ -2011,8 +2017,8 @@
       "detail": "Zmiana rozbijającego: Mateusz → Rafał"
     }
   ],
-  "lastSaved": "13:39:44",
-  "version": 6,
+  "lastSaved": "13:39:46",
+  "version": 7,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
