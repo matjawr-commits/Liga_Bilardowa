@@ -1094,7 +1094,7 @@ function renderDaySummary() {
       else if (m.winner === 'p2') { dayP[m.p2].w++; dayP[m.p2].pts += earnedPts; dayP[m.p1].l++; }
     }
   }));
-  dayP.sort((a, b) => b.pts - a.pts || b.w - a.w);
+  dayP.sort((a, b) => b.pts - a.pts || b.w - a.w || a.name.localeCompare(b.name));
 
   document.getElementById('daySummaryBox').innerHTML = `
     <div class="summary-cards">
@@ -1105,6 +1105,7 @@ function renderDaySummary() {
     <table><thead><tr><th>#</th><th>Zawodnik</th><th class="num">W</th><th class="num">P</th><th class="num">⚪ Białe</th><th class="num">🎱8 Czarna</th><th class="num">Czas przy stole</th><th class="num">Pkt</th></tr></thead><tbody>
     ${dayP.map((p,i)=>`<tr><td>${i+1}</td><td class="bold">${p.name}</td><td class="num">${p.w}</td><td class="num">${p.l}</td><td class="num">${p.wb}</td><td class="num">${p.bl}</td><td class="num">${p.sec ? fmtSec(p.sec) : '—'}</td><td class="num bold">${p.pts}</td></tr>`).join('')}</tbody></table>`;
 }
+
 /* === CZĘŚĆ 16/16 === */
 function runDrawWithOverlay(label, callback) {
   let ov = document.getElementById('drawOverlay');
