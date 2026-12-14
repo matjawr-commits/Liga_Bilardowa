@@ -508,9 +508,13 @@ function copyShareLinkOffline() {
 
 function getBlackWinPts() {
   const winP = Number(state.winPoints) || 2;
-  if (state.blackWinPoints === 'full') return winP;
-  const parsed = Number(state.blackWinPoints);
-  return parsed > 0 ? parsed : 1;
+  const sel = document.getElementById('cfgBlackPoints');
+  const rawVal = (state.blackWinPoints !== undefined && state.blackWinPoints !== null)
+    ? state.blackWinPoints
+    : (sel ? sel.value : 1);
+  if (rawVal === 'full') return winP;
+  const parsed = Number(rawVal);
+  return !isNaN(parsed) && parsed > 0 ? parsed : 1;
 }
 
 const GH_CFG_KEY = 'liga_bilardowa_gh_secret_v1';
@@ -923,6 +927,7 @@ function pickWinner(sIdx, slIdx, mIdx, outcome, blackLossPlayer) {
 
   m.winner = outcome;
   m.blackLoss = blackLossPlayer || null;
+  m.awardedPts = awardedPts;
   m.locked = true;
 
   const extra = blackLossPlayer
@@ -1024,9 +1029,12 @@ function computeStandings() {
       if (m.blackLoss === 'p1') rows[m.p1].blackLosses++;
       if (m.blackLoss === 'p2') rows[m.p2].blackLosses++;
 
-      const earnedPts = m.blackLoss ? getBlackWinPts() : winP;
+       const earnedPts = (typeof m.awardedPts === 'number')
+        ? m.awardedPts
+        : (m.blackLoss ? getBlackWinPts() : winP);
       if (m.winner === 'p1') { rows[m.p1].w++; rows[m.p1].pts += earnedPts; rows[m.p2].l++; }
       else if (m.winner === 'p2') { rows[m.p2].w++; rows[m.p2].pts += earnedPts; rows[m.p1].l++; }
+
     }
   })));
   rows.sort((a, b) => b.pts - a.pts || b.w - a.w || a.name.localeCompare(b.name));
