@@ -66,7 +66,7 @@
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
-              "w1": 0,
+              "w1": 1,
               "w2": 0,
               "blackLoss": null,
               "awardedPts": null
@@ -2239,8 +2239,8 @@
       "detail": "Zmiana rozbijającego: Mateusz → Rafał"
     }
   ],
-  "lastSaved": "14:12:47",
-  "version": 41,
+  "lastSaved": "14:12:50",
+  "version": 42,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
