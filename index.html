@@ -62,6 +62,8 @@
   .tile-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.78rem; margin-bottom: 8px; }
   .table-badge { font-weight: 800; color: #6ee7b7; }
   .match-tile.locked .table-badge { color: var(--muted); }
+
+
   .status-pill { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; }
   .status-open { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.5); }
   .status-done { background: rgba(148,163,184,0.2); color: #cbd5e1; border: 1px solid #4b5563; }
@@ -93,6 +95,7 @@
   th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
   th { background: #0d1526; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
   .num { text-align: center; } .bold { font-weight: 700; }
+
   .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
   .stat-box { background: #0d1526; border: 1px solid var(--border); border-radius: 8px; padding: 9px; }
   .stat-box .k { font-size: 0.74rem; color: var(--muted); } .stat-box .v { font-size: 1rem; font-weight: 800; color: var(--accent); margin-top: 2px; }
@@ -161,6 +164,7 @@
       <div id="slotsContainer"></div>
     </div>
   </div>
+
   <div id="tab-table" class="tab-pane">
     <div class="card">
       <h2>🏆 Tabela Główna Ligi</h2>
@@ -169,14 +173,16 @@
           <thead>
             <tr>
               <th class="num">#</th><th>Zawodnik</th><th class="num">M</th><th class="num">W</th><th class="num">P</th>
-              <th class="num">Pkt</th><th class="num">⚪ Białe</th><th class="num">🎱8 Wbita (0)</th><th class="num">🏆🎱8 Od rywala</th><th class="num">Rozbicia</th><th class="num">Stół 1/2</th><th class="num">Czas przy stole</th>
-
+              <th class="num">Pkt</th><th class="num">⚪ Białe</th><th class="num" title="Porażki przez czarną bilę / Wygrane po błędzie czarnej bili rywala">🎱8 (P / W)</th><th class="num">Rozbicia</th><th class="num">Stół 1/2</th><th class="num">Czas</th>
             </tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
-      <div style="font-size:0.75rem; color:var(--muted); margin-top:6px;">* Jeśli w którymś meczu pominięto stoper, system dolicza średni czas z pozostałych rozegranych partii.</div>
+      <div style="font-size:0.75rem; color:var(--muted); margin-top:6px; line-height:1.5;">
+        • <strong>🎱8 (P / W):</strong> <span style="color:#fca5a5;">P</span> = przegrane przez wbicie 8-ki (0 pkt) / <span style="color:#6ee7b7;">W</span> = wygrane po 8-ce rywala.<br>
+        • <strong>*</strong> Jeśli w meczu pominięto stoper, system dolicza średni czas z pozostałych partii.
+      </div>
     </div>
     <div class="card">
       <h2>🤝 Bilans bezpośredni (liczba meczów)</h2>
@@ -200,6 +206,8 @@
       </div>
       <div id="daySummaryBox"></div>
     </div>
+
+
     <div class="card">
       <h2>🕒 Historia rozegranych meczów</h2>
       <div style="overflow-x:auto;">
@@ -232,6 +240,8 @@
       </div>
     </div>
   </div>
+
+
   <div id="tab-config" class="tab-pane">
     <div class="card">
       <h2>⚙️ Konfiguracja Ligi</h2>
@@ -279,6 +289,7 @@
           <div class="form-group"><label>Odstęp (dni)</label><input type="number" id="cfgInterval" min="1" max="90" value="7"></div>
         </div>
       </div>
+
       <div class="form-group">
         <label>Imiona uczestników</label>
         <div class="grid-2" id="playerInputsBox"></div>
@@ -467,7 +478,6 @@ function createSeasonData() {
   }
   return sessions;
 }
-
 function saveState(msg = '✓ Zapisano') {
   state.version = (state.version || 1) + 1;
   state.lastSaved = new Date().toLocaleTimeString('pl-PL');
@@ -557,6 +567,9 @@ async function pushToGitHub(manual = false) {
     if (statusEl) statusEl.textContent = '🔴 Brak połączenia z internetem';
   }
 }
+
+
+
 
 async function loadFromGitHubPublic() {
   const cfg = getGitHubCfg();
@@ -777,6 +790,7 @@ function changeSessionDate() {
   document.getElementById('sessionSelect').value = String(idx);
 }
 
+
 function renderGameTab() {
   const sIdx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
   const s = state.sessions[sIdx];
@@ -837,7 +851,7 @@ function renderGameTab() {
             <div style="display:flex; gap:4px; justify-content:center;">
               <button class="btn-gray" style="padding:3px 6px; font-size:0.7rem;" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},1,1)">+⚪</button>
               ${w1 > 0 ? `<button class="btn-gray" style="padding:3px 6px; font-size:0.7rem;" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},1,-1)">-⚪</button>` : ''}
-              <button class="btn-red" style="padding:3px 6px; font-size:0.7rem;" ${dis} title="Przegrana czarną bilą" onclick="pickWinner(${sIdx},${slIdx},${mIdx},'p2','p1')">🎱8</button>
+              <button class="btn-red" style="padding:3px 6px; font-size:0.7rem;" ${dis} title="Gracz wbił czarną bilę i przegrywa" onclick="pickWinner(${sIdx},${slIdx},${mIdx},'p2','p1')">🎱8 Błąd</button>
             </div>
           </div>
           <div style="background:rgba(0,0,0,0.22); padding:5px; border-radius:6px; text-align:center;">
@@ -845,7 +859,7 @@ function renderGameTab() {
             <div style="display:flex; gap:4px; justify-content:center;">
               <button class="btn-gray" style="padding:3px 6px; font-size:0.7rem;" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},2,1)">+⚪</button>
               ${w2 > 0 ? `<button class="btn-gray" style="padding:3px 6px; font-size:0.7rem;" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},2,-1)">-⚪</button>` : ''}
-              <button class="btn-red" style="padding:3px 6px; font-size:0.7rem;" ${dis} title="Przegrana czarną bilą" onclick="pickWinner(${sIdx},${slIdx},${mIdx},'p1','p2')">🎱8</button>
+              <button class="btn-red" style="padding:3px 6px; font-size:0.7rem;" ${dis} title="Gracz wbił czarną bilę i przegrywa" onclick="pickWinner(${sIdx},${slIdx},${mIdx},'p1','p2')">🎱8 Błąd</button>
             </div>
           </div>
         </div>
@@ -946,7 +960,7 @@ function carryUnfinishedToNextSession() {
   const unfinished = [];
   s.slots.forEach(sl => {
     sl.matches = sl.matches.filter(m => {
-      if (!m.winner) { unfinished.push({ ...m, id: uid(), locked: false, elapsedSec: 0, timerRunning: false, timerStartedAt: null, carriedFrom: m.carriedFrom || s.id }); return false; }
+      if (!m.winner) { unfinished.push({ ...m, id: uid(), locked: false, elapsedSec: getLiveMatchElapsed(m), timerRunning: false, timerStartedAt: null, carriedFrom: m.carriedFrom || s.id }); return false; }
       return true;
     });
   });
@@ -983,11 +997,8 @@ function computeStandings() {
   const rows = [...Array(n).keys()].map(i => ({
     id: i, name: state.players[i] || `Gracz ${i+1}`,
     played: 0, w: 0, l: 0, pts: 0,
-
-     breaks: 0, t1: 0, t2: 0, whiteBalls: 0, blackLosses: 0, blackWins: 0, blackWinPtsTotal: 0,
+    breaks: 0, t1: 0, t2: 0, whiteBalls: 0, blackLosses: 0, blackWins: 0, blackWinPtsTotal: 0,
     estTotalSec: 0, untimedCount: 0
-
-
   }));
   const matrix = Array.from({ length: n }, () => Array(n).fill(0));
 
@@ -1008,11 +1019,9 @@ function computeStandings() {
       rows[m.p2].estTotalSec += usedSec;
       if (!hasTime) { rows[m.p1].untimedCount++; rows[m.p2].untimedCount++; }
 
-       const earnedPts = (typeof m.awardedPts === 'number') ? m.awardedPts : (m.blackLoss ? getBlackWinPts() : winP);
+      const earnedPts = (typeof m.awardedPts === 'number') ? m.awardedPts : (m.blackLoss ? getBlackWinPts() : winP);
       if (m.blackLoss === 'p1') { rows[m.p1].blackLosses++; rows[m.p2].blackWins++; rows[m.p2].blackWinPtsTotal += earnedPts; }
       if (m.blackLoss === 'p2') { rows[m.p2].blackLosses++; rows[m.p1].blackWins++; rows[m.p1].blackWinPtsTotal += earnedPts; }
-
-
 
       if (m.winner === 'p1') { rows[m.p1].w++; rows[m.p1].pts += earnedPts; rows[m.p2].l++; }
       else if (m.winner === 'p2') { rows[m.p2].w++; rows[m.p2].pts += earnedPts; rows[m.p1].l++; }
@@ -1032,13 +1041,9 @@ function renderStandings() {
       <td class="num">${r.w}</td>
       <td class="num">${r.l}</td>
       <td class="num bold" style="color:var(--accent);">${r.pts}</td>
-
       <td class="num">${r.whiteBalls}</td>
-      <td class="num">${r.blackLosses}</td>
-      <td class="num">${r.blackWins} (${r.blackWinPtsTotal} pkt)</td>
+      <td class="num"><span style="color:#fca5a5;">${r.blackLosses}</span> / <span style="color:#6ee7b7;">${r.blackWins}</span> <span style="font-size:0.75rem; color:var(--muted);">(${r.blackWinPtsTotal}p)</span></td>
       <td class="num">${r.breaks}</td>
-
-
       <td class="num">${r.t1}/${r.t2}</td>
       <td class="num">${r.estTotalSec ? fmtSec(r.estTotalSec) : '—'}${r.untimedCount && fallbackAvgSec ? ' *' : ''}</td>
     </tr>`).join('');
@@ -1070,7 +1075,7 @@ function renderDaySummary() {
   s.slots.forEach(sl => sl.matches.forEach(m => { if (m.winner && (m.elapsedSec||0) > 0) { dayTimedSum += m.elapsedSec; dayTimedCnt++; } }));
   const dayAvg = dayTimedCnt ? Math.round(dayTimedSum / dayTimedCnt) : 0;
 
-  const dayP = [...Array(n).keys()].map(i => ({ name: state.players[i], w: 0, l: 0, pts: 0, wb: 0, bl: 0, sec: 0 }));
+  const dayP = [...Array(n).keys()].map(i => ({ name: state.players[i], w: 0, l: 0, pts: 0, wb: 0, bl: 0, bw: 0, sec: 0 }));
   let total = 0, done = 0;
 
   s.slots.forEach(sl => sl.matches.forEach(m => {
@@ -1080,8 +1085,8 @@ function renderDaySummary() {
       done++;
       const used = (m.elapsedSec || 0) > 0 ? m.elapsedSec : dayAvg;
       dayP[m.p1].sec += used; dayP[m.p2].sec += used;
-      if (m.blackLoss === 'p1') dayP[m.p1].bl++;
-      if (m.blackLoss === 'p2') dayP[m.p2].bl++;
+      if (m.blackLoss === 'p1') { dayP[m.p1].bl++; dayP[m.p2].bw++; }
+      if (m.blackLoss === 'p2') { dayP[m.p2].bl++; dayP[m.p1].bw++; }
       const earnedPts = (typeof m.awardedPts === 'number') ? m.awardedPts : (m.blackLoss ? getBlackWinPts() : winP);
       if (m.winner === 'p1') { dayP[m.p1].w++; dayP[m.p1].pts += earnedPts; dayP[m.p2].l++; }
       else if (m.winner === 'p2') { dayP[m.p2].w++; dayP[m.p2].pts += earnedPts; dayP[m.p1].l++; }
@@ -1095,8 +1100,8 @@ function renderDaySummary() {
       <div class="stat-box"><div class="k">Lider dnia</div><div class="v">${done ? `${dayP[0].name} (${dayP[0].pts} pkt)` : '—'}</div></div>
       <div class="stat-box"><div class="k">Śr. czas meczu dnia</div><div class="v">${dayAvg ? fmtSec(dayAvg) : '—'}</div></div>
     </div>
-    <table><thead><tr><th>#</th><th>Zawodnik</th><th class="num">W</th><th class="num">P</th><th class="num">⚪ Białe</th><th class="num">🎱8 Czarna</th><th class="num">Czas przy stole</th><th class="num">Pkt</th></tr></thead><tbody>
-    ${dayP.map((p,i)=>`<tr><td>${i+1}</td><td class="bold">${p.name}</td><td class="num">${p.w}</td><td class="num">${p.l}</td><td class="num">${p.wb}</td><td class="num">${p.bl}</td><td class="num">${p.sec ? fmtSec(p.sec) : '—'}</td><td class="num bold">${p.pts}</td></tr>`).join('')}</tbody></table>`;
+    <table><thead><tr><th>#</th><th>Zawodnik</th><th class="num">W</th><th class="num">P</th><th class="num">⚪ Białe</th><th class="num">🎱8 (P / W)</th><th class="num">Czas</th><th class="num">Pkt</th></tr></thead><tbody>
+    ${dayP.map((p,i)=>`<tr><td>${i+1}</td><td class="bold">${p.name}</td><td class="num">${p.w}</td><td class="num">${p.l}</td><td class="num">${p.wb}</td><td class="num"><span style="color:#fca5a5;">${p.bl}</span> / <span style="color:#6ee7b7;">${p.bw}</span></td><td class="num">${p.sec ? fmtSec(p.sec) : '—'}</td><td class="num bold">${p.pts}</td></tr>`).join('')}</tbody></table>`;
 }
 
 function runDrawWithOverlay(label, callback) {
@@ -1241,8 +1246,8 @@ function loadFileJSON(ev) {
 
 function exportCSV() {
   const { rows } = computeStandings();
-  let csv = '\uFEFFPoz;Zawodnik;M;W;P;Pkt;Biale;Czarna8;Rozbicia;Stol1;Stol2;CzasSek\n' +
-    rows.map((r, i) => `${i + 1};"${r.name}";${r.played};${r.w};${r.l};${r.pts};${r.whiteBalls};${r.blackLosses};${r.breaks};${r.t1};${r.t2};${r.estTotalSec}`).join('\n');
+  let csv = '\uFEFFPoz;Zawodnik;M;W;P;Pkt;Biale;Czarna8_Wbita;Czarna8_OdRywala;Rozbicia;Stol1;Stol2;CzasSek\n' +
+    rows.map((r, i) => `${i + 1};"${r.name}";${r.played};${r.w};${r.l};${r.pts};${r.whiteBalls};${r.blackLosses};${r.blackWins};${r.breaks};${r.t1};${r.t2};${r.estTotalSec}`).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
   a.download = 'tabela_liga.csv';
@@ -1305,6 +1310,13 @@ setInterval(async () => {
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
 
 
 
