@@ -31,12 +31,12 @@
               "p1": 1,
               "p2": 3,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
+              "winner": "p1",
+              "locked": true,
               "elapsedSec": 0,
               "w1": 1,
               "w2": 0,
-              "blackLoss": null
+              "blackLoss": "p2"
             },
             {
               "id": "76yhtug",
@@ -2797,6 +2797,12 @@
   ],
   "auditLog": [
     {
+      "when": "14.12.2026, 12:01:41",
+      "session": "Zjazd #1",
+      "match": "Gracz 2 vs Gracz 4",
+      "detail": "Zapisano: Gracz 2 (+1 pkt, rywal 0) [przegrana czarną bilą: Gracz 4] | ⚪ 1:0 | czas: 00:00"
+    },
+    {
       "when": "14.12.2026, 12:01:34",
       "session": "Zjazd #1",
       "match": "Gracz 2 vs Gracz 4",
@@ -2911,6 +2917,6 @@
       "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "12:01:39",
-  "version": 22
+  "lastSaved": "12:01:41",
+  "version": 23
 }
