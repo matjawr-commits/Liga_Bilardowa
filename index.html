@@ -296,6 +296,22 @@
         <button class="btn-green" onclick="regenerateSeason()">🎲 Wylosuj nowy terminarz (stoły + rozbijanie)</button>
         <button class="btn-red" onclick="clearScoresOnly()">🗑️ Wyzeruj tylko wyniki</button>
         <button class="btn-red" onclick="clearHistoryAndStartFresh()">🧹 Wyczyść całą historię i zacznij od nowa</button>
+      <div style="background:#0d1526; border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:12px;">
+        <h3 style="font-size:0.95rem; color:var(--gold); margin-bottom:6px;">☁️ Automatyczna publikacja wyników na GitHub (dla wszystkich graczy)</h3>
+        <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">
+          Token zapisuje się wyłącznie w pamięci Twojego telefonu (nie trafia na GitHub). Gdy wpiszesz te dane, każde kliknięcie wyniku automatycznie zaktualizuje plik <strong>wyniki.json</strong> dla wszystkich oglądających.
+        </p>
+        <div class="grid-2">
+          <div class="form-group"><label>Twój login GitHub (np. jan-kowalski)</label><input type="text" id="ghOwner" placeholder="np. twoj-login"></div>
+          <div class="form-group"><label>Nazwa repozytorium (np. liga-bilardowa)</label><input type="text" id="ghRepo" placeholder="np. liga-bilardowa"></div>
+        </div>
+        <div class="form-group"><label>Token GitHub (github_pat_... — zapisywany tylko na tym telefonie)</label><input type="password" id="ghToken" placeholder="Wklej token z GitHuba"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button class="btn-green" onclick="saveGitHubConfig()">💾 Zapisz dane GitHub i wyślij wyniki</button>
+          <span id="ghSyncStatus" style="font-size:0.8rem; color:#6ee7b7;"></span>
+        </div>
+      </div>
+
       </div>
     </div>
   </div>
@@ -446,7 +462,9 @@ function saveState(msg = '✓ Zapisano') {
   state.lastSaved = new Date().toLocaleTimeString('pl-PL');
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
   if (msg) showToast(msg);
+  if (!isViewer) pushToGitHub();
 }
+
 
 /* === CZĘŚĆ 11/16 === */
 function copyShareLinkOffline() {
@@ -466,6 +484,87 @@ function getBlackWinPts() {
   const parsed = Number(state.blackWinPoints);
   return parsed > 0 ? parsed : 1;
 }
+
+const GH_CFG_KEY = 'liga_bilardowa_gh_secret_v1';
+
+function getGitHubCfg() {
+  try { return JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}'); } catch { return {}; }
+}
+
+function saveGitHubConfig() {
+  const cfg = {
+    owner: (document.getElementById('ghOwner').value || '').trim(),
+    repo: (document.getElementById('ghRepo').value || '').trim(),
+    token: (document.getElementById('ghToken').value || '').trim()
+  };
+  localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
+  showToast('✓ Zapisano konfigurację GitHub lokalnie');
+  pushToGitHub(true);
+}
+
+async function pushToGitHub(manual = false) {
+  const cfg = getGitHubCfg();
+  if (!cfg.owner || !cfg.repo || !cfg.token) return;
+  const statusEl = document.getElementById('ghSyncStatus');
+  if (statusEl) statusEl.textContent = '⏳ Wysyłanie na GitHub...';
+  const ghHost = 'https://' + 'https://github.com';
+  const apiUrl = `${ghHost}/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/wyniki.json`;
+
+
+  const headers = {
+    'Authorization': `Bearer ${cfg.token}`,
+    'Accept': 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+
+  try {
+    let sha = null;
+    const checkRes = await fetch(apiUrl, { headers, cache: 'no-store' });
+    if (checkRes.ok) {
+      const info = await checkRes.json();
+      sha = info.sha;
+    }
+
+    const contentBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(state, null, 2))));
+    const body = {
+      message: `Aktualizacja wyników (${new Date().toLocaleString('pl-PL')})`,
+      content: contentBase64
+    };
+    if (sha) body.sha = sha;
+
+    const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+    if (putRes.ok) {
+      if (statusEl) statusEl.textContent = `🟢 Opublikowano (${new Date().toLocaleTimeString('pl-PL')})`;
+      if (manual) showToast('🟢 Wyniki opublikowane na GitHub!');
+    } else {
+      const err = await putRes.json().catch(() => ({}));
+      if (statusEl) statusEl.textContent = `🔴 Błąd zapisu (${putRes.status}): ${err.message || 'Sprawdź token/nazwę repo'}`;
+    }
+  } catch (e) {
+    if (statusEl) statusEl.textContent = '🔴 Brak połączenia z internetem';
+  }
+}
+
+async function loadFromGitHubPublic() {
+  try {
+    const res = await fetch(`wyniki.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return false;
+    const remoteState = await res.json();
+    if (remoteState && Array.isArray(remoteState.sessions) && remoteState.sessions.length) {
+      state = { ...state, ...remoteState };
+      syncConfigUI();
+      populateSessionSelect();
+      renderGameTab();
+      renderStandings();
+      renderDaySummary();
+      renderHistoryAndAudit();
+      return true;
+    }
+  } catch {}
+  return false;
+}
+
+
 /* === CZĘŚĆ 12/16 === */
 function toggleRoleMode() {
   isViewer = !isViewer;
@@ -1067,26 +1166,46 @@ function showToast(msg) {
   window._tt = setTimeout(() => el.classList.remove('show'), 1800);
 }
 
-(function init() {
+(async function init() {
+  const ghCfg = getGitHubCfg();
+  const isAdminDevice = Boolean(ghCfg.token);
+
+  if (ghCfg.owner && document.getElementById('ghOwner')) document.getElementById('ghOwner').value = ghCfg.owner;
+  if (ghCfg.repo && document.getElementById('ghRepo')) document.getElementById('ghRepo').value = ghCfg.repo;
+  if (ghCfg.token && document.getElementById('ghToken')) document.getElementById('ghToken').value = ghCfg.token;
+
   const hash = location.hash;
   if (hash.startsWith('#data=')) {
     try {
       state = JSON.parse(decodeURIComponent(escape(atob(hash.slice(6)))));
       isViewer = true;
-      document.body.classList.add('viewer-mode');
-      document.getElementById('roleBadge').textContent = '👁️ Tryb: Gracz (Tylko podgląd)';
-      document.getElementById('roleToggleBtn').textContent = '👑 Przełącz na Administratora';
     } catch {}
   } else {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) { try { state = { ...state, ...JSON.parse(raw) }; } catch {} }
+    if (!isAdminDevice && location.protocol.startsWith('http')) {
+      isViewer = true;
+    }
   }
-  if (!state.sessions || !state.sessions.length) { state.sessions = createSeasonData(); saveState(null, false); }
+
+  if (isViewer) {
+    document.body.classList.add('viewer-mode');
+    document.getElementById('roleBadge').textContent = '👁️ Tryb: Gracz (Tylko podgląd)';
+    document.getElementById('roleToggleBtn').textContent = '👑 Tryb Administratora';
+  }
+
+  if (!state.sessions || !state.sessions.length) { state.sessions = createSeasonData(); saveState(null); }
   syncConfigUI();
   populateSessionSelect();
   updateSessionClockDisplay();
   renderGameTab();
+
+  if (location.protocol.startsWith('http')) {
+    const loaded = await loadFromGitHubPublic();
+    if (loaded && isViewer) showToast('🔄 Pobrano najnowsze wyniki');
+  }
 })();
+
 </script>
 </body>
 </html>
