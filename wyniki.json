@@ -93,12 +93,12 @@
               "p1": 0,
               "p2": 1,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
+              "winner": "p2",
+              "locked": true,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
-              "blackLoss": null
+              "blackLoss": "p1"
             },
             {
               "id": "061shga",
@@ -1999,6 +1999,12 @@
   ],
   "auditLog": [
     {
+      "when": "14.12.2026, 13:51:29",
+      "session": "Zjazd #1",
+      "match": "Rafał vs Marek",
+      "detail": "Zapisano: Marek (+1 pkt, rywal 0) [przegrana czarną bilą: Rafał] | ⚪ 0:0 | czas: 00:00"
+    },
+    {
       "when": "14.12.2026, 13:51:19",
       "session": "Zjazd #1",
       "match": "Mateusz vs Marek",
@@ -2077,8 +2083,8 @@
       "detail": "Zmiana rozbijającego: Mateusz → Rafał"
     }
   ],
-  "lastSaved": "13:51:19",
-  "version": 28,
+  "lastSaved": "13:51:29",
+  "version": 29,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
