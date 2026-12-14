@@ -110,13 +110,15 @@
 <div class="wrap">
   <header>
     <div>
-      <h1 id="headerTitle">🎱 Liga Bilardowa — 2 Stoły</h1>
+      <h1 id="headerTitle" onclick="secretAdminTap()" style="cursor:pointer; user-select:none;">🎱 Liga Bilardowa — 2 Stoły</h1>
       <div class="save-meta">
         <span id="roleBadge">👑 Tryb: Administrator</span> • <span id="liveNetBadge">🔄 Auto-odświeżanie: co 15s</span>
       </div>
     </div>
     <div class="toolbar">
-      <button class="btn-gray" id="roleToggleBtn" onclick="toggleRoleMode()">👁️ Tryb Gracza</button>
+      <button class="btn-green" onclick="loadFromGitHubPublic().then(ok => ok && showToast('🔄 Zaktualizowano wyniki'))">🔄 Odśwież</button>
+      <button class="btn-gray admin-only" id="roleToggleBtn" onclick="toggleRoleMode()">👁️ Tryb Gracza</button>
+
       <button class="btn-amber admin-only" onclick="saveFileJSON()">💾 Zapisz .json</button>
       <button class="btn-gray admin-only" onclick="document.getElementById('fileInput').click()">📂 Wczytaj .json</button>
       <input type="file" id="fileInput" accept=".json" style="display:none" onchange="loadFileJSON(event)">
@@ -585,6 +587,24 @@ async function loadFromGitHubPublic() {
   }
   return false;
 }
+let _tapCount = 0, _tapTimer = null;
+function secretAdminTap() {
+  _tapCount++;
+  clearTimeout(_tapTimer);
+  _tapTimer = setTimeout(() => { _tapCount = 0; }, 1500);
+  if (_tapCount >= 5) {
+    _tapCount = 0;
+    isViewer = false;
+    document.body.classList.remove('viewer-mode');
+    document.getElementById('roleBadge').textContent = '👑 Tryb: Administrator';
+    document.getElementById('roleToggleBtn').textContent = '👁️ Tryb Gracza';
+    renderGameTab();
+    showToast('🔓 Odblokowano tryb Administratora');
+  }
+}
+
+
+
 
 /* === CZĘŚĆ 12/16 === */
 function toggleRoleMode() {
