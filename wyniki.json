@@ -11,7 +11,7 @@
     "Grzegorz",
     "Mateusz"
   ],
-  "cyclesPerSession": 1,
+  "cyclesPerSession": 3,
   "sessionsCount": 10,
   "startDate": "2026-12-14",
   "intervalDays": 7,
@@ -1158,8 +1158,8 @@
     }
   ],
   "auditLog": [],
-  "lastSaved": "12:56:42",
-  "version": 65,
+  "lastSaved": "12:56:51",
+  "version": 66,
   "clockRunning": true,
   "clockRemainingSec": 10434,
   "clockStartedAt": 1797248210468
