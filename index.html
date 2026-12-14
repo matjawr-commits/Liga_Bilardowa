@@ -1,0 +1,1099 @@
+﻿<!-- === CZĘŚĆ 1/16 === -->
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Liga Bilardowa — 2 Stoły (100% Offline)</title>
+<style>
+  :root {
+    --bg: #0b1220; --panel: #162033; --panel-2: #1f2d46;
+    --felt: #065f46; --felt-dark: #043f2e; --accent: #10b981;
+    --amber: #f59e0b; --gold: #fbbf24; --text: #f8fafc;
+    --muted: #94a3b8; --danger: #ef4444; --border: #2c3e5c;
+    --locked-bg: #1b2230; --locked-border: #374151;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 10px; line-height: 1.4; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, var(--felt-dark), var(--panel));
+    border: 1px solid var(--accent); border-radius: 12px;
+    padding: 14px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  header h1 { font-size: 1.2rem; }
+  .save-meta { font-size: 0.78rem; color: #6ee7b7; margin-top: 3px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+  button {
+    cursor: pointer; border: none; border-radius: 8px; padding: 9px 12px;
+    font-weight: 700; font-size: 0.85rem; transition: 0.15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    touch-action: manipulation;
+  }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-green { background: var(--accent); color: #022c22; }
+  .btn-amber { background: var(--amber); color: #1c1917; }
+  .btn-gray { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-red { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid var(--danger); }
+<!-- === CZĘŚĆ 2/16 === -->
+  .tabs { display: flex; overflow-x: auto; gap: 6px; margin-bottom: 12px; padding-bottom: 4px; }
+  .tab-btn { background: var(--panel); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
+  .tab-btn.active { background: var(--felt); color: #fff; border-color: var(--accent); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .card h2 { font-size: 1.05rem; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .session-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    background: #0d1526; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 12px;
+  }
+  .session-clock {
+    background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.5);
+    border-radius: 10px; padding: 6px 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .clock-digits { font-family: monospace; font-size: 1.05rem; font-weight: 800; color: var(--gold); }
+  .slot-box { background: #0d1526; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  .slot-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; font-weight: 700; color: var(--gold); font-size: 0.85rem; }
+  .rest-pill { background: rgba(148,163,184,0.15); color: #cbd5e1; padding: 3px 8px; border-radius: 999px; font-size: 0.76rem; }
+  .tables-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+
+  .match-tile { background: linear-gradient(150deg, #064e3b, #082f27); border: 2px solid var(--accent); border-radius: 10px; padding: 11px; }
+  .match-tile.locked { background: var(--locked-bg); border-color: var(--locked-border); opacity: 0.74; }
+  .tile-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.78rem; margin-bottom: 8px; }
+  .table-badge { font-weight: 800; color: #6ee7b7; }
+  .match-tile.locked .table-badge { color: var(--muted); }
+  .status-pill { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; }
+  .status-open { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.5); }
+  .status-done { background: rgba(148,163,184,0.2); color: #cbd5e1; border: 1px solid #4b5563; }
+
+<!-- === CZĘŚĆ 3/16 === -->
+  .break-line, .timer-strip {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    background: rgba(0,0,0,0.26); padding: 5px 8px; border-radius: 6px; margin-bottom: 8px; font-size: 0.78rem;
+  }
+  .break-line { color: #fde68a; }
+  .match-tile.locked .break-line { color: var(--muted); }
+  .timer-val { font-family: monospace; font-weight: 700; color: #a7f3d0; }
+
+  .pick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: stretch; }
+  .pick-btn {
+    background: rgba(16,185,129,0.18); color: #fff; border: 1px solid #34d399;
+    padding: 11px 6px; border-radius: 8px; flex-direction: column; gap: 3px; font-size: 0.9rem;
+  }
+  .pick-btn.winner-picked { background: var(--accent); color: #022c22; border-color: #fff; }
+  .match-tile.locked .pick-btn { background: #272f3f; color: #9ca3af; border-color: #4b5563; }
+  .match-tile.locked .pick-btn.winner-picked { background: #374151; color: #f3f4f6; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .form-group { margin-bottom: 10px; }
+  label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  input, select { width: 100%; padding: 9px; border-radius: 8px; border: 1px solid var(--border); background: #0b1220; color: var(--text); font-size: 0.9rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #0d1526; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+  .num { text-align: center; } .bold { font-weight: 700; }
+  .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .stat-box { background: #0d1526; border: 1px solid var(--border); border-radius: 8px; padding: 9px; }
+  .stat-box .k { font-size: 0.74rem; color: var(--muted); } .stat-box .v { font-size: 1rem; font-weight: 800; color: var(--accent); margin-top: 2px; }
+  .viewer-banner { background: rgba(245,158,11,0.15); border: 1px solid var(--amber); color: #fde68a; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; font-size: 0.84rem; display: none; }
+  body.viewer-mode .admin-only { display: none !important; }
+  body.viewer-mode .viewer-banner { display: block; }
+  .toast { position: fixed; bottom: 16px; right: 16px; z-index: 999; background: var(--accent); color: #022c22; font-weight: 800; padding: 9px 14px; border-radius: 8px; opacity: 0; transition: 0.2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+
+
+<!-- === CZĘŚĆ 4/16 === -->
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="headerTitle">🎱 Liga Bilardowa — 2 Stoły</h1>
+      <div class="save-meta">
+        <span id="roleBadge">👑 Tryb: Administrator</span> • <span>🔒 Tryb 100% lokalny (Offline)</span>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn-gray" id="roleToggleBtn" onclick="toggleRoleMode()">👁️ Tryb Gracza</button>
+      <button class="btn-amber admin-only" onclick="saveFileJSON()">💾 Zapisz .json</button>
+      <button class="btn-gray admin-only" onclick="document.getElementById('fileInput').click()">📂 Wczytaj .json</button>
+      <input type="file" id="fileInput" accept=".json" style="display:none" onchange="loadFileJSON(event)">
+      <button class="btn-gray" onclick="exportCSV()">📊 Tabela .csv</button>
+    </div>
+  </header>
+
+  <div class="viewer-banner" id="viewerBanner">
+    👁️ <strong>Podgląd (Gracz):</strong> Tryb tylko do odczytu. Edycja wyników i ustawień jest zablokowana.
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-game', this)">🎱 Zjazd</button>
+    <button class="tab-btn" onclick="switchTab('tab-table', this)">🏆 Tabela</button>
+    <button class="tab-btn" onclick="switchTab('tab-schedule', this)">📋 Sezon</button>
+    <button class="tab-btn" onclick="switchTab('tab-history', this)">🕒 Historia</button>
+    <button class="tab-btn" onclick="switchTab('tab-live', this)">📤 Udostępnij</button>
+    <button class="tab-btn admin-only" onclick="switchTab('tab-config', this)">⚙️ Ustawienia</button>
+  </div>
+
+  <div id="tab-game" class="tab-pane active">
+    <div class="card">
+      <div class="session-bar">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end;">
+          <div><label>Zjazd</label><select id="sessionSelect" onchange="renderGameTab()"></select></div>
+          <div><label>Data</label><input type="date" id="sessionDate" onchange="changeSessionDate()"></div>
+          <button class="btn-gray" onclick="stepSession(-1)">◀</button>
+          <button class="btn-gray" onclick="stepSession(1)">▶</button>
+        </div>
+        <div class="session-clock">
+          <div>
+            <div style="font-size:0.7rem; color:#fcd34d; font-weight:700;">CZAS ZJAZDU (3h)</div>
+            <div class="clock-digits" id="sessionClockDisplay">03:00:00</div>
+          </div>
+          <button class="btn-amber admin-only" id="sessionClockBtn" onclick="toggleSessionClock()">▶ Start</button>
+          <button class="btn-gray admin-only" onclick="resetSessionClock()">↺ 3h</button>
+        </div>
+      </div>
+
+      <div class="admin-only" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <button class="btn-green" onclick="addFullRoundToCurrentSession()">➕ Dodaj pełną rundę (każdy z każdym)</button>
+        <button class="btn-amber" onclick="carryUnfinishedToNextSession()">➡️ Przenieś nierozegrane na kolejny zjazd</button>
+      </div>
+      <div id="slotsContainer"></div>
+    </div>
+  </div>
+
+
+<!-- === CZĘŚĆ 5/16 === -->
+  <div id="tab-table" class="tab-pane">
+    <div class="card">
+      <h2>🏆 Tabela Główna Ligi</h2>
+      <div style="overflow-x:auto;">
+        <table id="standingsTable">
+          <thead>
+            <tr>
+              <th class="num">#</th><th>Zawodnik</th><th class="num">M</th><th class="num">W</th><th class="num">P</th>
+              <th class="num">Pkt</th><th class="num">⚪ Białe</th><th class="num">🎱8 Czarna</th><th class="num">Rozbicia</th><th class="num">Stół 1/2</th><th class="num">Czas przy stole</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div style="font-size:0.75rem; color:var(--muted); margin-top:6px;">* Jeśli w którymś meczu pominięto stoper, system dolicza średni czas z pozostałych rozegranych partii.</div>
+    </div>
+    <div class="card">
+      <h2>🤝 Bilans bezpośredni (liczba meczów)</h2>
+      <div style="overflow-x:auto;" id="matrixBox"></div>
+    </div>
+  </div>
+
+  <div id="tab-schedule" class="tab-pane">
+    <div class="card">
+      <h2>📋 Cały Harmonogram Sezonu</h2>
+      <div id="fullScheduleBox"></div>
+    </div>
+  </div>
+
+  <div id="tab-history" class="tab-pane">
+    <div class="card">
+      <h2>📊 Podsumowanie dnia</h2>
+      <div class="form-group" style="max-width:260px;">
+        <label>Wybierz zjazd</label>
+        <select id="summarySessionSelect" onchange="renderDaySummary()"></select>
+      </div>
+      <div id="daySummaryBox"></div>
+    </div>
+    <div class="card">
+      <h2>🕒 Historia rozegranych meczów</h2>
+      <div style="overflow-x:auto;">
+        <table id="historyMatchesTable">
+          <thead><tr><th>Zjazd</th><th>Stół</th><th>Mecz</th><th>Rozbijał</th><th>Zwycięzca</th><th class="num">⚪ Białe</th><th class="num">Czas</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📝 Rejestr zmian i odblokowań</h2>
+      <div style="overflow-x:auto;">
+        <table id="auditLogTable">
+          <thead><tr><th>Kiedy</th><th>Zjazd</th><th>Mecz</th><th>Zmiana</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+<!-- === CZĘŚĆ 6/16 === -->
+  <div id="tab-live" class="tab-pane">
+    <div class="card">
+      <h2>📤 Udostępnianie tabeli i wyników graczom (100% Offline)</h2>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
+        Aplikacja działa całkowicie lokalnie bez łączenia się z internetem. Aby przekazać aktualną tabelę i wyniki pozostałym graczom, skopiuj gotowy link podglądu (tylko do odczytu) lub zapisz plik kopii:
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn-green" onclick="copyShareLinkOffline()">📋 Kopiuj link z wynikami (dla gracza)</button>
+        <button class="btn-amber" onclick="saveFileJSON()">💾 Pobierz plik kopii (.json)</button>
+        <button class="btn-gray" onclick="exportCSV()">📊 Pobierz tabelę (.csv)</button>
+      </div>
+    </div>
+  </div>
+<!-- === CZĘŚĆ 7/16 === -->
+  <div id="tab-config" class="tab-pane">
+    <div class="card">
+      <h2>⚙️ Konfiguracja Ligi</h2>
+      <div class="grid-2">
+        <div>
+          <div class="form-group"><label>Nazwa ligi</label><input type="text" id="cfgLeagueName" onchange="saveMeta()"></div>
+          <div class="form-group"><label>Nazwa Stołu 1</label><input type="text" id="cfgT1" onchange="saveMeta()"></div>
+          <div class="form-group"><label>Nazwa Stołu 2</label><input type="text" id="cfgT2" onchange="saveMeta()"></div>
+          <div class="form-group">
+            <label>Punkty za zwykłą wygraną (przegrany ma 0)</label>
+            <select id="cfgPoints" onchange="saveMeta()">
+              <option value="2">2 pkt za wygraną (0 przegrany)</option>
+              <option value="3">3 pkt za wygraną (0 przegrany)</option>
+              <option value="1">1 pkt za wygraną (0 przegrany)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Punkty za wygraną przez czarną bilę rywala (🎱8)</label>
+            <select id="cfgBlackPoints" onchange="saveMeta()">
+              <option value="1" selected>1 pkt (domyślnie — przegrany 0 pkt)</option>
+              <option value="2">2 pkt (przegrany 0 pkt)</option>
+              <option value="full">Pełna pula jak za zwykłą wygraną</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div class="form-group">
+            <label>Liczba uczestników</label>
+            <select id="cfgPlayersCount" onchange="renderPlayerInputs()">
+              <option value="4">4 uczestników</option>
+              <option value="5">5 uczestników</option>
+              <option value="6">6 uczestników</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cykle „każdy z każdym” na 1 zjazd (3h gry)</label>
+            <select id="cfgCyclesPerSession">
+              <option value="1">1 pełny cykl na zjazd</option>
+              <option value="2">2 pełne cykle na zjazd</option>
+              <option value="3">3 pełne cykle na zjazd</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Liczba zjazdów</label><input type="number" id="cfgSessions" min="1" max="40" value="10"></div>
+          <div class="form-group"><label>Data 1. zjazdu</label><input type="date" id="cfgStartDate"></div>
+          <div class="form-group"><label>Odstęp (dni)</label><input type="number" id="cfgInterval" min="1" max="90" value="7"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Imiona uczestników</label>
+        <div class="grid-2" id="playerInputsBox"></div>
+        <button class="btn-gray" style="margin-top:8px;" onclick="updateNamesOnly()">✏️ Zapisz same imiona</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+        <button class="btn-green" onclick="regenerateSeason()">🎲 Wylosuj nowy terminarz (stoły + rozbijanie)</button>
+        <button class="btn-red" onclick="clearScoresOnly()">🗑️ Wyzeruj tylko wyniki</button>
+        <button class="btn-red" onclick="clearHistoryAndStartFresh()">🧹 Wyczyść całą historię i zacznij od nowa</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">Zapisano</div>
+<!-- === CZĘŚĆ 8/16 === -->
+<script>
+const STORAGE_KEY = 'liga_bilardowa_offline_v2';
+const SESSION_DURATION_SEC = 3 * 3600;
+let isViewer = false;
+
+let state = {
+  leagueName: 'Liga Bilardowa — 2 Stoły',
+  t1Name: 'Stół 1', t2Name: 'Stół 2', winPoints: 2, blackWinPoints: 1,
+  playerCount: 6, players: ['Gracz 1', 'Gracz 2', 'Gracz 3', 'Gracz 4', 'Gracz 5', 'Gracz 6'],
+  cyclesPerSession: 1, sessionsCount: 10,
+  startDate: new Date().toISOString().split('T')[0], intervalDays: 7,
+  sessions: [], auditLog: [], lastSaved: null, version: 1
+};
+
+let sessionClockRunning = false;
+let sessionRemainingSec = SESSION_DURATION_SEC;
+let activeMatchTimers = {};
+
+function uid() { return Math.random().toString(36).slice(2, 9); }
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function roundRobinCycle(n, perm) {
+  const list = perm.slice();
+  if (n % 2 === 1) list.push(-1);
+  const m = list.length, rounds = [];
+  for (let r = 0; r < m - 1; r++) {
+    const pairs = [];
+    for (let i = 0; i < m / 2; i++) {
+      const a = list[i], b = list[m - 1 - i];
+      if (a !== -1 && b !== -1) pairs.push([a, b]);
+    }
+    rounds.push(pairs);
+    list.splice(1, 0, list.pop());
+  }
+  return rounds;
+}
+
+/* === CZĘŚĆ 9/16 === */
+function pickFairBreaker(p1, p2, usage) {
+  if (usage.breaks[p2] < usage.breaks[p1]) return p2;
+  if (usage.breaks[p1] < usage.breaks[p2]) return p1;
+  return Math.random() < 0.5 ? p1 : p2;
+}
+
+function assignTwoTables(items, usage) {
+  if (items.length === 1) {
+    const it = items[0];
+    const t = (usage.t1[it.p1] + usage.t1[it.p2]) <= (usage.t2[it.p1] + usage.t2[it.p2]) ? 1 : 2;
+    if (t === 1) { usage.t1[it.p1]++; usage.t1[it.p2]++; } else { usage.t2[it.p1]++; usage.t2[it.p2]++; }
+    usage.breaks[it.breaker]++;
+    return [{ id: uid(), table: t, p1: it.p1, p2: it.p2, breaker: it.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null }];
+  }
+  const [a, b] = items;
+  const imbA = Math.abs((usage.t1[a.p1]+1)-usage.t2[a.p1]) + Math.abs((usage.t1[a.p2]+1)-usage.t2[a.p2]) +
+               Math.abs(usage.t1[b.p1]-(usage.t2[b.p1]+1)) + Math.abs(usage.t1[b.p2]-(usage.t2[b.p2]+1));
+  const imbB = Math.abs(usage.t1[a.p1]-(usage.t2[a.p1]+1)) + Math.abs(usage.t1[a.p2]-(usage.t2[a.p2]+1)) +
+               Math.abs((usage.t1[b.p1]+1)-usage.t2[b.p1]) + Math.abs((usage.t1[b.p2]+1)-usage.t2[b.p2]);
+  const [t1Item, t2Item] = imbA <= imbB ? [a, b] : [b, a];
+  usage.t1[t1Item.p1]++; usage.t1[t1Item.p2]++;
+  usage.t2[t2Item.p1]++; usage.t2[t2Item.p2]++;
+  usage.breaks[t1Item.breaker]++; usage.breaks[t2Item.breaker]++;
+  return [
+    { id: uid(), table: 1, p1: t1Item.p1, p2: t1Item.p2, breaker: t1Item.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null },
+    { id: uid(), table: 2, p1: t2Item.p1, p2: t2Item.p2, breaker: t2Item.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null }
+  ];
+}
+
+function buildSlotsForCycle(n, cyclePairs, usage) {
+  const slots = [];
+  let slotNo = 1;
+  if (n === 4 || n === 5) {
+    const rounds = roundRobinCycle(n, shuffle([...Array(n).keys()]));
+    rounds.forEach(pairs => {
+      const matches = assignTwoTables(pairs.map(([a, b]) => ({ p1: a, p2: b, breaker: pickFairBreaker(a, b, usage) })), usage);
+      const playing = new Set(matches.flatMap(m => [m.p1, m.p2]));
+      slots.push({ slotNo: slotNo++, matches, resting: [...Array(n).keys()].filter(p => !playing.has(p)) });
+    });
+  } else {
+    const rem = shuffle(cyclePairs).map(([p1, p2]) => ({ p1, p2, breaker: pickFairBreaker(p1, p2, usage) }));
+    while (rem.length > 0) {
+      const first = rem.shift();
+      const busy = new Set([first.p1, first.p2]);
+      const idx2 = rem.findIndex(x => !busy.has(x.p1) && !busy.has(x.p2));
+      const chosen = [first];
+      if (idx2 !== -1) chosen.push(rem.splice(idx2, 1)[0]);
+      const matches = assignTwoTables(chosen, usage);
+      const playing = new Set(matches.flatMap(m => [m.p1, m.p2]));
+      slots.push({ slotNo: slotNo++, matches, resting: [...Array(n).keys()].filter(p => !playing.has(p)) });
+    }
+  }
+  return slots;
+}
+
+
+/* === CZĘŚĆ 10/16 === */
+function getCurrentUsage() {
+  const n = state.playerCount;
+  const usage = { t1: Array(n).fill(0), t2: Array(n).fill(0), breaks: Array(n).fill(0) };
+  state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
+    if (m.p1 < n && m.p2 < n) {
+      if (m.table === 1) { usage.t1[m.p1]++; usage.t1[m.p2]++; } else { usage.t2[m.p1]++; usage.t2[m.p2]++; }
+      if (m.breaker !== undefined && m.breaker < n) usage.breaks[m.breaker]++;
+    }
+  })));
+  return usage;
+}
+
+function makeCyclePairs(n) {
+  const pairs = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pairs.push([i, j]);
+  return pairs;
+}
+
+function createSeasonData() {
+  const n = state.playerCount, cycles = Math.max(1, parseInt(state.cyclesPerSession, 10) || 1);
+  const sessionsCount = Math.max(1, parseInt(state.sessionsCount, 10) || 10);
+  const interval = Math.max(1, parseInt(state.intervalDays, 10) || 7);
+  const baseDate = new Date((state.startDate || new Date().toISOString().split('T')[0]) + 'T12:00:00');
+  const usage = { t1: Array(n).fill(0), t2: Array(n).fill(0), breaks: Array(n).fill(0) };
+  const sessions = [];
+
+  for (let s = 0; s < sessionsCount; s++) {
+    const d = new Date(baseDate); d.setDate(d.getDate() + s * interval);
+    const slots = []; let slotNo = 1;
+    for (let c = 0; c < cycles; c++) {
+      buildSlotsForCycle(n, makeCyclePairs(n), usage).forEach(sl => { sl.slotNo = slotNo++; slots.push(sl); });
+    }
+    sessions.push({ id: s + 1, date: d.toISOString().split('T')[0], slots });
+  }
+  return sessions;
+}
+
+function saveState(msg = '✓ Zapisano') {
+  state.version = (state.version || 1) + 1;
+  state.lastSaved = new Date().toLocaleTimeString('pl-PL');
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  if (msg) showToast(msg);
+}
+
+/* === CZĘŚĆ 11/16 === */
+function copyShareLinkOffline() {
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  const baseUrl = location.href.split('#')[0].split('?')[0];
+  const link = `${baseUrl}#data=${encoded}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(() => showToast('📋 Skopiowano link z wynikami'));
+  } else {
+    prompt('Skopiuj poniższy link i wyślij graczom:', link);
+  }
+}
+
+function getBlackWinPts() {
+  const winP = Number(state.winPoints) || 2;
+  if (state.blackWinPoints === 'full') return winP;
+  const parsed = Number(state.blackWinPoints);
+  return parsed > 0 ? parsed : 1;
+}
+/* === CZĘŚĆ 12/16 === */
+function toggleRoleMode() {
+  isViewer = !isViewer;
+  document.body.classList.toggle('viewer-mode', isViewer);
+  document.getElementById('roleBadge').textContent = isViewer ? '👁️ Tryb: Gracz (Tylko podgląd)' : '👑 Tryb: Administrator';
+  document.getElementById('roleToggleBtn').textContent = isViewer ? '👑 Przełącz na Administratora' : '👁️ Tryb Gracza';
+  renderGameTab();
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (tabId === 'tab-table') renderStandings();
+  if (tabId === 'tab-schedule') renderFullSchedule();
+  if (tabId === 'tab-history') { populateSummarySelect(); renderDaySummary(); renderHistoryAndAudit(); }
+}
+
+function fmtSec(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  return h > 0 ? `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`
+                : `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+}
+
+function updateSessionClockDisplay() {
+  const s = Math.max(0, sessionRemainingSec);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  document.getElementById('sessionClockDisplay').textContent =
+    `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+}
+
+function toggleSessionClock() {
+  if (isViewer) return;
+  sessionClockRunning = !sessionClockRunning;
+  document.getElementById('sessionClockBtn').textContent = sessionClockRunning ? '⏸ Pauza' : '▶ Start';
+}
+
+function resetSessionClock() {
+  if (isViewer) return;
+  sessionClockRunning = false;
+  sessionRemainingSec = SESSION_DURATION_SEC;
+  document.getElementById('sessionClockBtn').textContent = '▶ Start';
+  updateSessionClockDisplay();
+}
+
+setInterval(() => {
+  if (sessionClockRunning && sessionRemainingSec > 0) {
+    sessionRemainingSec--;
+    updateSessionClockDisplay();
+  }
+  Object.keys(activeMatchTimers).forEach(key => {
+    const [sIdx, slIdx, mIdx] = key.split('-').map(Number);
+    const m = state.sessions[sIdx]?.slots[slIdx]?.matches[mIdx];
+    if (m && !m.locked) {
+      m.elapsedSec = (m.elapsedSec || 0) + 1;
+      const el = document.getElementById(`mtimer-${key}`);
+      if (el) el.textContent = fmtSec(m.elapsedSec);
+    }
+  });
+}, 1000);
+
+function toggleMatchTimer(sIdx, slIdx, mIdx) {
+  if (isViewer) return;
+  const m = state.sessions[sIdx].slots[slIdx].matches[mIdx];
+  if (m.locked) return;
+  const key = `${sIdx}-${slIdx}-${mIdx}`;
+  if (activeMatchTimers[key]) {
+    delete activeMatchTimers[key];
+    saveState('⏸ Stoper wstrzymany');
+  } else {
+    activeMatchTimers[key] = true;
+    showToast('▶ Stoper meczu uruchomiony');
+  }
+  renderGameTab();
+}
+
+
+/* === CZĘŚĆ 13/16 === */
+function rerollBreaker(sIdx, slIdx, mIdx) {
+  if (isViewer) return;
+  const m = state.sessions[sIdx].slots[slIdx].matches[mIdx];
+  if (m.locked) return;
+  const prev = m.breaker;
+  m.breaker = m.breaker === m.p1 ? m.p2 : m.p1;
+  state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${state.sessions[sIdx].id}`, match: `${state.players[m.p1]} vs ${state.players[m.p2]}`, detail: `Zmiana rozbijającego: ${state.players[prev]} → ${state.players[m.breaker]}` });
+  saveState('🎲 Zmieniono rozbijającego');
+  renderGameTab();
+}
+
+function unlockMatch(sIdx, slIdx, mIdx) {
+  if (isViewer) return;
+  const m = state.sessions[sIdx].slots[slIdx].matches[mIdx];
+  if (!confirm('Odblokować wynik tego meczu do poprawy?')) return;
+  const prevW = m.winner;
+  m.locked = false; m.winner = null; m.blackLoss = null;
+  state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${state.sessions[sIdx].id}`, match: `${state.players[m.p1]} vs ${state.players[m.p2]}`, detail: `Odblokowano mecz (poprzednio: ${prevW || 'brak'})` });
+  saveState('🔓 Odblokowano mecz');
+  renderGameTab();
+}
+
+function populateSessionSelect() {
+  const sel = document.getElementById('sessionSelect');
+  const prev = sel.value || '0';
+  sel.innerHTML = state.sessions.map((s, i) => `<option value="${i}">Zjazd #${s.id} (${s.date})</option>`).join('');
+  sel.value = state.sessions[prev] ? prev : '0';
+}
+
+function populateSummarySelect() {
+  const sel = document.getElementById('summarySessionSelect');
+  const prev = document.getElementById('sessionSelect').value || sel.value || '0';
+  sel.innerHTML = state.sessions.map((s, i) => `<option value="${i}">Zjazd #${s.id} (${s.date})</option>`).join('');
+  sel.value = state.sessions[prev] ? prev : '0';
+}
+
+function stepSession(d) {
+  const sel = document.getElementById('sessionSelect');
+  const next = Math.max(0, Math.min(state.sessions.length - 1, parseInt(sel.value || '0', 10) + d));
+  sel.value = String(next); renderGameTab();
+}
+
+function changeSessionDate() {
+  if (isViewer) return;
+  const idx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
+  state.sessions[idx].date = document.getElementById('sessionDate').value;
+  saveState('📅 Zmieniono datę zjazdu');
+  populateSessionSelect();
+  document.getElementById('sessionSelect').value = String(idx);
+}
+
+function renderGameTab() {
+  const sIdx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
+  const s = state.sessions[sIdx];
+  if (!s) return;
+  document.getElementById('sessionDate').value = s.date;
+  document.getElementById('sessionDate').disabled = isViewer;
+  const box = document.getElementById('slotsContainer'); box.innerHTML = '';
+
+  s.slots.forEach((sl, slIdx) => {
+    const restNames = (sl.resting || []).map(p => state.players[p]);
+    let html = `<div class="slot-box"><div class="slot-head"><span>Kolejka #${sl.slotNo}</span>
+      <span class="rest-pill">${restNames.length ? '⏸️ Pauza: ' + restNames.join(', ') : '🔥 Wszyscy grają'}</span></div><div class="tables-grid">`;
+
+    sl.matches.forEach((m, mIdx) => {
+      const tLabel = m.table === 1 ? state.t1Name : state.t2Name;
+      const p1Name = state.players[m.p1] || `Gracz ${m.p1+1}`;
+      const p2Name = state.players[m.p2] || `Gracz ${m.p2+1}`;
+      const brName = state.players[m.breaker] || p1Name;
+      const key = `${sIdx}-${slIdx}-${mIdx}`;
+      const dis = (m.locked || isViewer) ? 'disabled' : '';
+      const w1 = m.w1 || 0, w2 = m.w2 || 0;
+      const dots1 = '⚪'.repeat(Math.min(w1, 8)) + (w1 > 8 ? ` +${w1-8}` : '');
+      const dots2 = '⚪'.repeat(Math.min(w2, 8)) + (w2 > 8 ? ` +${w2-8}` : '');
+      const winPtsAwarded = m.blackLoss ? getBlackWinPts() : Number(state.winPoints);
+
+
+      const p1Pts = m.winner === 'p1' ? `+${winPtsAwarded} pkt 🏆` : (m.blackLoss === 'p1' ? '🎱8 przegrana (0)' : '0 pkt');
+      const p2Pts = m.winner === 'p2' ? `+${winPtsAwarded} pkt 🏆` : (m.blackLoss === 'p2' ? '🎱8 przegrana (0)' : '0 pkt');
+
+      html += `<div class="match-tile ${m.locked ? 'locked' : ''}">
+        <div class="tile-top">
+          <span class="table-badge">🎱 ${tLabel}${m.carriedFrom ? ` <span style="background:rgba(245,158,11,0.25); color:#fde68a; padding:1px 6px; border-radius:6px; font-size:0.7rem; margin-left:4px;">↪️ Zaległy (Zjazd #${m.carriedFrom})</span>` : ''}</span>
+
+          ${m.locked
+            ? `<span class="status-pill status-done">🔒 ZAKOŃCZONY</span>
+               ${!isViewer ? `<button class="btn-gray" style="padding:3px 7px; font-size:0.72rem;" onclick="unlockMatch(${sIdx},${slIdx},${mIdx})">🔓 Odblokuj</button>` : ''}`
+            : `<span class="status-pill status-open">● DO ROZEGRANIA</span>`}
+        </div>
+        <div class="break-line">
+          <span>🎯 Rozbija: <strong>${brName}</strong></span>
+          ${!isViewer ? `<button class="btn-gray" style="padding:2px 6px; font-size:0.7rem;" ${dis} onclick="rerollBreaker(${sIdx},${slIdx},${mIdx})">🎲 Losuj</button>` : ''}
+        </div>
+        <div class="timer-strip">
+          <span>⏱️ <span class="timer-val" id="mtimer-${key}">${fmtSec(m.elapsedSec || 0)}</span></span>
+          ${!isViewer ? `<button class="btn-gray" style="padding:3px 7px; font-size:0.72rem;" ${dis} onclick="toggleMatchTimer(${sIdx},${slIdx},${mIdx})">${activeMatchTimers[key] ? '⏸ Pauza' : '▶ Start'}</button>` : ''}
+        </div>
+        <div class="pick-row">
+          <button class="pick-btn ${m.winner === 'p1' ? 'winner-picked' : ''}" ${dis} onclick="pickWinner(${sIdx},${slIdx},${mIdx},'p1',null)">
+            <span>${p1Name}</span><span style="font-size:0.72rem;">${m.winner ? p1Pts : 'Wygrana'}</span>
+          </button>
+          <button class="pick-btn ${m.winner === 'p2' ? 'winner-picked' : ''}" ${dis} onclick="pickWinner(${sIdx},${slIdx},${mIdx},'p2',null)">
+            <span>${p2Name}</span><span style="font-size:0.72rem;">${m.winner ? p2Pts : 'Wygrana'}</span>
+          </button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px;">
+          <div style="background:rgba(0,0,0,0.22); padding:5px; border-radius:6px; text-align:center;">
+            ${w1 > 0 ? `<div style="font-size:0.76rem; margin-bottom:4px;">${dots1}</div>` : ''}
+            <div style="display:flex; gap:4px; justify-content:center;">
+              <button class="btn-gray" style="padding:3px 6px; font-size:0.7rem;" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},1,1)">+⚪</button>
+              ${w1 > 0 ? `<button class="btn-gray" style="padding:3px 6px; font-size:0.7rem;" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},1,-1)">-⚪</button>` : ''}
+              <button class="btn-red" style="padding:3px 6px; font-size:0.7rem;" ${dis} title="Przegrana czarną bilą" onclick="pickWinner(${sIdx},${slIdx},${mIdx},'p2','p1')">🎱8</button>
+            </div>
+          </div>
+          <div style="background:rgba(0,0,0,0.22); padding:5px; border-radius:6px; text-align:center;">
+            ${w2 > 0 ? `<div style="font-size:0.76rem; margin-bottom:4px;">${dots2}</div>` : ''}
+            <div style="display:flex; gap:4px; justify-content:center;">
+              <button class="btn-gray" style="padding:3px 6px; font-size:0.7rem;" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},2,1)">+⚪</button>
+              ${w2 > 0 ? `<button class="btn-gray" style="padding:3px 6px; font-size:0.7rem;" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},2,-1)">-⚪</button>` : ''}
+              <button class="btn-red" style="padding:3px 6px; font-size:0.7rem;" ${dis} title="Przegrana czarną bilą" onclick="pickWinner(${sIdx},${slIdx},${mIdx},'p1','p2')">🎱8</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    });
+    box.innerHTML += html + `</div></div>`;
+  });
+}
+
+/* === CZĘŚĆ 14/16 === */
+function addWhiteBall(sIdx, slIdx, mIdx, playerNum, delta) {
+  if (isViewer) return;
+  const m = state.sessions[sIdx].slots[slIdx].matches[mIdx];
+  if (m.locked) return;
+
+  const currentCount = playerNum === 1 ? (m.w1 || 0) : (m.w2 || 0);
+  if (delta < 0 && currentCount <= 0) return;
+
+  const playerName = state.players[playerNum === 1 ? m.p1 : m.p2];
+  const nextCount = Math.max(0, currentCount + delta);
+  const actionText = delta > 0
+    ? `dodać białą bilę (⚪) dla gracza ${playerName}`
+    : `odjąć białą bilę (⚪) graczowi ${playerName}`;
+
+  const ok = confirm(`⚪ BIAŁA BILA\n\nCzy na pewno chcesz ${actionText}?\n(Liczba białych bil w tym meczu: ${currentCount} → ${nextCount})`);
+  if (!ok) return;
+
+  if (playerNum === 1) m.w1 = nextCount;
+  else m.w2 = nextCount;
+
+  saveState(delta > 0 ? '⚪ Dodano białą bilę' : '⚪ Cofnięto białą bilę');
+  renderGameTab();
+}
+
+function pickWinner(sIdx, slIdx, mIdx, outcome, blackLossPlayer) {
+  if (isViewer) return;
+  const m = state.sessions[sIdx].slots[slIdx].matches[mIdx];
+  if (m.locked) return;
+
+  const winP = Number(state.winPoints) || 2;
+  const awardedPts = blackLossPlayer ? getBlackWinPts() : winP;
+
+  if (blackLossPlayer) {
+    const loserName = state.players[blackLossPlayer === 'p1' ? m.p1 : m.p2];
+    const winnerName = state.players[outcome === 'p1' ? m.p1 : m.p2];
+    const ok = confirm(
+      `🎱 PRZEGRANA CZARNĄ BILĄ!\n\n` +
+      `Czy na pewno ${loserName} wbił czarną bilę i przegrywa (0 pkt),\n` +
+      `a ${winnerName} wygrywa mecz (+${awardedPts} pkt)?`
+    );
+    if (!ok) return;
+  }
+
+  const key = `${sIdx}-${slIdx}-${mIdx}`;
+  if (activeMatchTimers[key]) { delete activeMatchTimers[key]; }
+  m.winner = outcome;
+  m.blackLoss = blackLossPlayer || null;
+  m.locked = true;
+
+  const extra = blackLossPlayer
+    ? ` [przegrana czarną bilą: ${state.players[blackLossPlayer === 'p1' ? m.p1 : m.p2]}]`
+    : '';
+  const wLabel = outcome === 'p1' ? `${state.players[m.p1]} (+${awardedPts} pkt, rywal 0)${extra}`
+               : `${state.players[m.p2]} (+${awardedPts} pkt, rywal 0)${extra}`;
+
+  state.auditLog.unshift({
+    when: new Date().toLocaleString('pl-PL'),
+    session: `Zjazd #${state.sessions[sIdx].id}`,
+    match: `${state.players[m.p1]} vs ${state.players[m.p2]}`,
+    detail: `Zapisano: ${wLabel} | ⚪ ${m.w1||0}:${m.w2||0} | czas: ${fmtSec(m.elapsedSec || 0)}`
+  });
+  saveState('✓ Wynik zapisany i zablokowany');
+  renderGameTab();
+}
+
+function addFullRoundToCurrentSession() {
+  if (isViewer) return;
+  const sIdx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
+  const s = state.sessions[sIdx];
+  runDrawWithOverlay('Losowanie kolejnej rundy każdy z każdym...', () => {
+    const newSlots = buildSlotsForCycle(state.playerCount, makeCyclePairs(state.playerCount), getCurrentUsage());
+    newSlots.forEach(sl => { sl.slotNo = s.slots.length + 1; s.slots.push(sl); });
+    state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${s.id}`, match: 'Zjazd', detail: `Dodano rundę (+${newSlots.length} kolejek)` });
+    saveState('➕ Dodano rundę');
+    renderGameTab();
+  });
+}
+
+function carryUnfinishedToNextSession() {
+  if (isViewer) return;
+  const sIdx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
+  const s = state.sessions[sIdx], nextS = state.sessions[sIdx + 1];
+  if (!nextS) return alert('Brak kolejnego zjazdu w sezonie.');
+  const unfinished = [];
+  s.slots.forEach(sl => {
+    sl.matches = sl.matches.filter(m => {
+      if (!m.winner) { unfinished.push({ ...m, id: uid(), locked: false, elapsedSec: 0, carriedFrom: m.carriedFrom || s.id }); return false; }
+
+      return true;
+    });
+  });
+  s.slots = s.slots.filter(sl => sl.matches.length > 0);
+  s.slots.forEach((sl, i) => sl.slotNo = i + 1);
+  if (!unfinished.length) return showToast('Brak nierozegranych meczów');
+
+  const added = [], rem = [...unfinished];
+  while (rem.length > 0) {
+    const first = rem.shift(); first.table = 1;
+    const busy = new Set([first.p1, first.p2]);
+    const idx2 = rem.findIndex(x => !busy.has(x.p1) && !busy.has(x.p2));
+    const ms = [first];
+    if (idx2 !== -1) { const sec = rem.splice(idx2, 1)[0]; sec.table = 2; ms.push(sec); }
+    const pl = new Set(ms.flatMap(x => [x.p1, x.p2]));
+    added.push({ slotNo: 1, matches: ms, resting: [...Array(state.playerCount).keys()].filter(p => !pl.has(p)) });
+  }
+  nextS.slots = [...added, ...nextS.slots];
+  nextS.slots.forEach((sl, i) => sl.slotNo = i + 1);
+  state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${s.id} → #${nextS.id}`, match: `${unfinished.length} mecz(y)`, detail: `Przeniesiono na Zjazd #${nextS.id}` });
+  saveState(`➡️ Przeniesiono ${unfinished.length} mecz(y)`);
+  renderGameTab();
+}
+
+/* === CZĘŚĆ 15/16 === */
+function computeStandings() {
+  const n = state.playerCount, winP = Number(state.winPoints) || 2;
+
+  let timedSum = 0, timedCount = 0;
+  state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
+    if (m.winner && (m.elapsedSec || 0) > 0) { timedSum += m.elapsedSec; timedCount++; }
+  })));
+  const fallbackAvgSec = timedCount > 0 ? Math.round(timedSum / timedCount) : 0;
+
+  const rows = [...Array(n).keys()].map(i => ({
+    id: i, name: state.players[i] || `Gracz ${i+1}`,
+    played: 0, w: 0, l: 0, pts: 0,
+    breaks: 0, t1: 0, t2: 0, whiteBalls: 0, blackLosses: 0,
+    estTotalSec: 0, untimedCount: 0
+  }));
+  const matrix = Array.from({ length: n }, () => Array(n).fill(0));
+
+  state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
+    if (m.p1 >= n || m.p2 >= n) return;
+    matrix[m.p1][m.p2]++; matrix[m.p2][m.p1]++;
+    if (m.table === 1) { rows[m.p1].t1++; rows[m.p2].t1++; } else { rows[m.p1].t2++; rows[m.p2].t2++; }
+    if (m.breaker !== undefined && m.breaker < n) rows[m.breaker].breaks++;
+
+    rows[m.p1].whiteBalls += (m.w1 || 0);
+    rows[m.p2].whiteBalls += (m.w2 || 0);
+
+    if (m.winner) {
+      rows[m.p1].played++; rows[m.p2].played++;
+      const hasTime = (m.elapsedSec || 0) > 0;
+      const usedSec = hasTime ? m.elapsedSec : fallbackAvgSec;
+      rows[m.p1].estTotalSec += usedSec;
+      rows[m.p2].estTotalSec += usedSec;
+      if (!hasTime) { rows[m.p1].untimedCount++; rows[m.p2].untimedCount++; }
+
+      if (m.blackLoss === 'p1') rows[m.p1].blackLosses++;
+      if (m.blackLoss === 'p2') rows[m.p2].blackLosses++;
+
+      const earnedPts = m.blackLoss ? getBlackWinPts() : winP;
+      if (m.winner === 'p1') { rows[m.p1].w++; rows[m.p1].pts += earnedPts; rows[m.p2].l++; }
+      else if (m.winner === 'p2') { rows[m.p2].w++; rows[m.p2].pts += earnedPts; rows[m.p1].l++; }
+    }
+  })));
+  rows.sort((a, b) => b.pts - a.pts || b.w - a.w || a.name.localeCompare(b.name));
+  return { rows, matrix, fallbackAvgSec };
+}
+
+function renderStandings() {
+  const { rows, matrix, fallbackAvgSec } = computeStandings();
+  document.querySelector('#standingsTable tbody').innerHTML = rows.map((r, i) => `
+    <tr>
+      <td class="num bold">${i+1}</td>
+      <td class="bold">${r.name}</td>
+      <td class="num">${r.played}</td>
+      <td class="num">${r.w}</td>
+      <td class="num">${r.l}</td>
+      <td class="num bold" style="color:var(--accent);">${r.pts}</td>
+      <td class="num">${r.whiteBalls}</td>
+      <td class="num">${r.blackLosses}</td>
+      <td class="num">${r.breaks}</td>
+      <td class="num">${r.t1}/${r.t2}</td>
+      <td class="num">${r.estTotalSec ? fmtSec(r.estTotalSec) : '—'}${r.untimedCount && fallbackAvgSec ? ' *' : ''}</td>
+    </tr>`).join('');
+
+  const n = state.playerCount;
+  let mHtml = `<table><thead><tr><th>Gracz</th>${[...Array(n).keys()].map(j => `<th class="num">${state.players[j]}</th>`).join('')}</tr></thead><tbody>`;
+  for (let i = 0; i < n; i++) {
+    mHtml += `<tr><td class="bold">${state.players[i]}</td>${[...Array(n).keys()].map(j => `<td class="num">${i===j ? '—' : matrix[i][j]}</td>`).join('')}</tr>`;
+  }
+  document.getElementById('matrixBox').innerHTML = mHtml + `</tbody></table>`;
+}
+
+function renderFullSchedule() {
+  document.getElementById('fullScheduleBox').innerHTML = state.sessions.map(s => {
+    const done = s.slots.reduce((a, sl) => a + sl.matches.filter(m => m.winner).length, 0);
+    const tot = s.slots.reduce((a, sl) => a + sl.matches.length, 0);
+    return `<div class="slot-box"><div class="slot-head"><span>Zjazd #${s.id} — ${s.date}</span><span class="rest-pill">${done}/${tot} rozegranych</span></div>` +
+      s.slots.map(sl => `<div style="font-size:0.8rem; margin-bottom:4px;"><strong>Kolejka #${sl.slotNo}:</strong> ` +
+        sl.matches.map(m => `[${m.table===1?state.t1Name:state.t2Name}] ${state.players[m.p1]} vs ${state.players[m.p2]} (🎯${state.players[m.breaker]})${m.winner ? ' ✓' : ''}`).join(' • ') + `</div>`).join('') + `</div>`;
+  }).join('');
+}
+
+function renderDaySummary() {
+  const idx = parseInt(document.getElementById('summarySessionSelect').value || '0', 10), s = state.sessions[idx];
+  if (!s) return;
+  const n = state.playerCount, winP = Number(state.winPoints) || 2;
+
+  let dayTimedSum = 0, dayTimedCnt = 0;
+  s.slots.forEach(sl => sl.matches.forEach(m => { if (m.winner && (m.elapsedSec||0) > 0) { dayTimedSum += m.elapsedSec; dayTimedCnt++; } }));
+  const dayAvg = dayTimedCnt ? Math.round(dayTimedSum / dayTimedCnt) : 0;
+
+  const dayP = [...Array(n).keys()].map(i => ({ name: state.players[i], w: 0, l: 0, pts: 0, wb: 0, bl: 0, sec: 0 }));
+  let total = 0, done = 0;
+
+  s.slots.forEach(sl => sl.matches.forEach(m => {
+    total++;
+    dayP[m.p1].wb += (m.w1 || 0); dayP[m.p2].wb += (m.w2 || 0);
+    if (m.winner) {
+      done++;
+      const used = (m.elapsedSec || 0) > 0 ? m.elapsedSec : dayAvg;
+      dayP[m.p1].sec += used; dayP[m.p2].sec += used;
+      if (m.blackLoss === 'p1') dayP[m.p1].bl++;
+      if (m.blackLoss === 'p2') dayP[m.p2].bl++;
+      const earnedPts = m.blackLoss ? getBlackWinPts() : winP;
+      if (m.winner === 'p1') { dayP[m.p1].w++; dayP[m.p1].pts += earnedPts; dayP[m.p2].l++; }
+      else if (m.winner === 'p2') { dayP[m.p2].w++; dayP[m.p2].pts += earnedPts; dayP[m.p1].l++; }
+    }
+  }));
+  dayP.sort((a, b) => b.pts - a.pts || b.w - a.w);
+
+  document.getElementById('daySummaryBox').innerHTML = `
+    <div class="summary-cards">
+      <div class="stat-box"><div class="k">Rozegrano</div><div class="v">${done} / ${total}</div></div>
+      <div class="stat-box"><div class="k">Lider dnia</div><div class="v">${done ? `${dayP[0].name} (${dayP[0].pts} pkt)` : '—'}</div></div>
+      <div class="stat-box"><div class="k">Śr. czas meczu dnia</div><div class="v">${dayAvg ? fmtSec(dayAvg) : '—'}</div></div>
+    </div>
+    <table><thead><tr><th>#</th><th>Zawodnik</th><th class="num">W</th><th class="num">P</th><th class="num">⚪ Białe</th><th class="num">🎱8 Czarna</th><th class="num">Czas przy stole</th><th class="num">Pkt</th></tr></thead><tbody>
+    ${dayP.map((p,i)=>`<tr><td>${i+1}</td><td class="bold">${p.name}</td><td class="num">${p.w}</td><td class="num">${p.l}</td><td class="num">${p.wb}</td><td class="num">${p.bl}</td><td class="num">${p.sec ? fmtSec(p.sec) : '—'}</td><td class="num bold">${p.pts}</td></tr>`).join('')}</tbody></table>`;
+}
+
+
+
+/* === CZĘŚĆ 16/16 === */
+function runDrawWithOverlay(label, callback) {
+  let ov = document.getElementById('drawOverlay');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'drawOverlay';
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(11,18,32,0.9);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:1.2rem;font-weight:800;color:#fbbf24;';
+    document.body.appendChild(ov);
+  }
+  ov.innerHTML = `<div style="font-size:2.4rem;">🎱🎲</div><div>${label}</div><div style="font-size:0.85rem;color:#94a3b8;">Wyrównywanie stołów i rozbić...</div>`;
+  ov.style.display = 'flex';
+  setTimeout(() => {
+    ov.style.display = 'none';
+    if (callback) callback();
+  }, 2500);
+}
+
+function renderHistoryAndAudit() {
+  const rows = [];
+  state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
+    if (!m.winner) return;
+    const wName = m.winner === 'p1' ? state.players[m.p1] : state.players[m.p2];
+    const bTag = m.blackLoss ? ' 🎱8' : '';
+    rows.push(`<tr><td>#${s.id} (${s.date})</td><td>${m.table===1?state.t1Name:state.t2Name}</td><td class="bold">${state.players[m.p1]} vs ${state.players[m.p2]}</td><td>${state.players[m.breaker]}</td><td class="bold" style="color:var(--accent);">${wName}${bTag}</td><td class="num">⚪ ${m.w1||0}:${m.w2||0}</td><td class="num">${fmtSec(m.elapsedSec||0)}</td></tr>`);
+  })));
+  document.querySelector('#historyMatchesTable tbody').innerHTML = rows.join('') || `<tr><td colspan="7" style="text-align:center;color:var(--muted);">Brak meczów.</td></tr>`;
+  document.querySelector('#auditLogTable tbody').innerHTML = state.auditLog.slice(0, 80).map(a => `<tr><td>${a.when}</td><td>${a.session}</td><td class="bold">${a.match}</td><td>${a.detail}</td></tr>`).join('') || `<tr><td colspan="4" style="text-align:center;color:var(--muted);">Brak wpisów.</td></tr>`;
+}
+
+function clearHistoryAndStartFresh() {
+  if (isViewer) return;
+  if (!confirm('Wyczyścić całą historię, wszystkie wyniki, białe/czarne bile i wylosować sezon całkowicie od nowa?')) return;
+  activeMatchTimers = {};
+  state.auditLog = [];
+  state.version = 1;
+  runDrawWithOverlay('Trwa losowanie nowego sezonu od zera...', () => {
+    state.sessions = createSeasonData();
+    saveState('🆕 Rozpoczęto nową ligę od zera');
+    populateSessionSelect();
+    renderGameTab();
+    renderStandings();
+    renderHistoryAndAudit();
+  });
+}
+
+function syncConfigUI() {
+  document.getElementById('headerTitle').textContent = `🎱 ${state.leagueName}`;
+  document.getElementById('cfgLeagueName').value = state.leagueName;
+  document.getElementById('cfgT1').value = state.t1Name;
+  document.getElementById('cfgT2').value = state.t2Name;
+  document.getElementById('cfgPoints').value = String(state.winPoints);
+  document.getElementById('cfgBlackPoints').value = String(state.blackWinPoints || '1');
+  document.getElementById('cfgPlayersCount').value = String(state.playerCount);
+  document.getElementById('cfgCyclesPerSession').value = String(state.cyclesPerSession);
+  document.getElementById('cfgSessions').value = state.sessionsCount;
+  document.getElementById('cfgStartDate').value = state.startDate;
+  document.getElementById('cfgInterval').value = state.intervalDays;
+  renderPlayerInputs();
+}
+
+function renderPlayerInputs() {
+  const c = parseInt(document.getElementById('cfgPlayersCount').value, 10);
+  document.getElementById('playerInputsBox').innerHTML = [...Array(c).keys()]
+    .map(i => `<input type="text" id="pInput_${i}" value="${state.players[i] || `Gracz ${i + 1}`}">`)
+    .join('');
+}
+
+function saveMeta() {
+  state.leagueName = document.getElementById('cfgLeagueName').value.trim() || 'Liga Bilardowa';
+  state.t1Name = document.getElementById('cfgT1').value.trim() || 'Stół 1';
+  state.t2Name = document.getElementById('cfgT2').value.trim() || 'Stół 2';
+  state.winPoints = Number(document.getElementById('cfgPoints').value) || 2;
+  const bpVal = document.getElementById('cfgBlackPoints').value;
+  state.blackWinPoints = bpVal === 'full' ? 'full' : (Number(bpVal) || 1);
+  document.getElementById('headerTitle').textContent = `🎱 ${state.leagueName}`;
+  saveState('✓ Zapisano');
+  renderGameTab();
+}
+
+function updateNamesOnly() {
+  const c = parseInt(document.getElementById('cfgPlayersCount').value, 10);
+  for (let i = 0; i < c; i++) {
+    state.players[i] = document.getElementById(`pInput_${i}`).value.trim() || `Gracz ${i + 1}`;
+  }
+  saveState('✓ Zapisano imiona');
+  renderGameTab();
+}
+
+function regenerateSeason() {
+  if (!confirm('Wylosować nowy terminarz?')) return;
+  const c = parseInt(document.getElementById('cfgPlayersCount').value, 10);
+  state.playerCount = c;
+  state.players = [...Array(c).keys()].map(i => document.getElementById(`pInput_${i}`)?.value.trim() || `Gracz ${i + 1}`);
+  state.cyclesPerSession = parseInt(document.getElementById('cfgCyclesPerSession').value, 10) || 1;
+  state.sessionsCount = Math.max(1, parseInt(document.getElementById('cfgSessions').value, 10) || 10);
+  state.startDate = document.getElementById('cfgStartDate').value || new Date().toISOString().split('T')[0];
+  state.intervalDays = Math.max(1, parseInt(document.getElementById('cfgInterval').value, 10) || 7);
+  saveMeta();
+  runDrawWithOverlay('Trwa losowanie stołów i rozbić...', () => {
+    state.sessions = createSeasonData();
+    saveState('🎲 Wylosowano nowy terminarz');
+    populateSessionSelect();
+    renderGameTab();
+  });
+}
+
+function clearScoresOnly() {
+  if (!confirm('Wyzerować wszystkie wyniki, białe i czarne bile oraz historię zmian?')) return;
+  activeMatchTimers = {};
+  state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
+    m.winner = null; m.locked = false; m.elapsedSec = 0; m.w1 = 0; m.w2 = 0; m.blackLoss = null;
+  })));
+  state.auditLog = [];
+  saveState('🗑️ Wyzerowano wyniki i historię');
+  renderGameTab();
+}
+
+function saveFileJSON() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+  a.download = `liga_bilardowa_${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+}
+
+function loadFileJSON(ev) {
+  const f = ev.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      state = JSON.parse(e.target.result);
+      saveState('📂 Wczytano');
+      syncConfigUI(); populateSessionSelect(); renderGameTab();
+    } catch { alert('Błędny plik'); }
+  };
+  r.readAsText(f);
+  ev.target.value = '';
+}
+
+function exportCSV() {
+  const { rows } = computeStandings();
+  let csv = '\uFEFFPoz;Zawodnik;M;W;P;Pkt;Biale;Czarna8;Rozbicia;Stol1;Stol2;CzasSek\n' +
+    rows.map((r, i) => `${i + 1};"${r.name}";${r.played};${r.w};${r.l};${r.pts};${r.whiteBalls};${r.blackLosses};${r.breaks};${r.t1};${r.t2};${r.estTotalSec}`).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+  a.download = 'tabela_liga.csv';
+  a.click();
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+(function init() {
+  const hash = location.hash;
+  if (hash.startsWith('#data=')) {
+    try {
+      state = JSON.parse(decodeURIComponent(escape(atob(hash.slice(6)))));
+      isViewer = true;
+      document.body.classList.add('viewer-mode');
+      document.getElementById('roleBadge').textContent = '👁️ Tryb: Gracz (Tylko podgląd)';
+      document.getElementById('roleToggleBtn').textContent = '👑 Przełącz na Administratora';
+    } catch {}
+  } else {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) { try { state = { ...state, ...JSON.parse(raw) }; } catch {} }
+  }
+  if (!state.sessions || !state.sessions.length) { state.sessions = createSeasonData(); saveState(null, false); }
+  syncConfigUI();
+  populateSessionSelect();
+  updateSessionClockDisplay();
+  renderGameTab();
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
