@@ -362,10 +362,23 @@ function roundRobinCycle(n, perm) {
   return rounds;
 }
 /* === CZĘŚĆ 9/16 === */
+
+
 function pickFairBreaker(p1, p2, usage) {
+  const pb1 = usage.pairBreaks[p1][p2];
+  const pb2 = usage.pairBreaks[p2][p1];
+  if (pb2 < pb1) return p2;
+  if (pb1 < pb2) return p1;
+
   if (usage.breaks[p2] < usage.breaks[p1]) return p2;
   if (usage.breaks[p1] < usage.breaks[p2]) return p1;
   return Math.random() < 0.5 ? p1 : p2;
+}
+
+function recordBreak(it, usage) {
+  usage.breaks[it.breaker]++;
+  const opp = it.breaker === it.p1 ? it.p2 : it.p1;
+  usage.pairBreaks[it.breaker][opp]++;
 }
 
 function assignTwoTables(items, usage) {
@@ -373,8 +386,8 @@ function assignTwoTables(items, usage) {
     const it = items[0];
     const t = (usage.t1[it.p1] + usage.t1[it.p2]) <= (usage.t2[it.p1] + usage.t2[it.p2]) ? 1 : 2;
     if (t === 1) { usage.t1[it.p1]++; usage.t1[it.p2]++; } else { usage.t2[it.p1]++; usage.t2[it.p2]++; }
-    usage.breaks[it.breaker]++;
-    return [{ id: uid(), table: t, p1: it.p1, p2: it.p2, breaker: it.breaker, winner: null, locked: false, elapsedSec: 0, timerRunning: false, timerStartedAt: null, w1: 0, w2: 0, blackLoss: null }];
+    recordBreak(it, usage);
+    return [{ id: uid(), table: t, p1: it.p1, p2: it.p2, breaker: it.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null }];
   }
   const [a, b] = items;
   const imbA = Math.abs((usage.t1[a.p1]+1)-usage.t2[a.p1]) + Math.abs((usage.t1[a.p2]+1)-usage.t2[a.p2]) +
@@ -384,12 +397,14 @@ function assignTwoTables(items, usage) {
   const [t1Item, t2Item] = imbA <= imbB ? [a, b] : [b, a];
   usage.t1[t1Item.p1]++; usage.t1[t1Item.p2]++;
   usage.t2[t2Item.p1]++; usage.t2[t2Item.p2]++;
-  usage.breaks[t1Item.breaker]++; usage.breaks[t2Item.breaker]++;
+  recordBreak(t1Item, usage);
+  recordBreak(t2Item, usage);
   return [
-    { id: uid(), table: 1, p1: t1Item.p1, p2: t1Item.p2, breaker: t1Item.breaker, winner: null, locked: false, elapsedSec: 0, timerRunning: false, timerStartedAt: null, w1: 0, w2: 0, blackLoss: null },
-    { id: uid(), table: 2, p1: t2Item.p1, p2: t2Item.p2, breaker: t2Item.breaker, winner: null, locked: false, elapsedSec: 0, timerRunning: false, timerStartedAt: null, w1: 0, w2: 0, blackLoss: null }
+    { id: uid(), table: 1, p1: t1Item.p1, p2: t1Item.p2, breaker: t1Item.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null },
+    { id: uid(), table: 2, p1: t2Item.p1, p2: t2Item.p2, breaker: t2Item.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null }
   ];
 }
+
 
 function buildSlotsForCycle(n, cyclePairs, usage) {
   const slots = [];
@@ -417,13 +432,28 @@ function buildSlotsForCycle(n, cyclePairs, usage) {
   return slots;
 }
 /* === CZĘŚĆ 10/16 === */
+
+
+function makeEmptyUsage(n) {
+  return {
+    t1: Array(n).fill(0),
+    t2: Array(n).fill(0),
+    breaks: Array(n).fill(0),
+    pairBreaks: Array.from({ length: n }, () => Array(n).fill(0))
+  };
+}
+
 function getCurrentUsage() {
   const n = state.playerCount;
-  const usage = { t1: Array(n).fill(0), t2: Array(n).fill(0), breaks: Array(n).fill(0) };
+  const usage = makeEmptyUsage(n);
   state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
     if (m.p1 < n && m.p2 < n) {
       if (m.table === 1) { usage.t1[m.p1]++; usage.t1[m.p2]++; } else { usage.t2[m.p1]++; usage.t2[m.p2]++; }
-      if (m.breaker !== undefined && m.breaker < n) usage.breaks[m.breaker]++;
+      if (m.breaker !== undefined && m.breaker < n) {
+        usage.breaks[m.breaker]++;
+        const opp = m.breaker === m.p1 ? m.p2 : m.p1;
+        usage.pairBreaks[m.breaker][opp]++;
+      }
     }
   })));
   return usage;
@@ -440,7 +470,7 @@ function createSeasonData() {
   const sessionsCount = Math.max(1, parseInt(state.sessionsCount, 10) || 10);
   const interval = Math.max(1, parseInt(state.intervalDays, 10) || 7);
   const baseDate = new Date((state.startDate || new Date().toISOString().split('T')[0]) + 'T12:00:00');
-  const usage = { t1: Array(n).fill(0), t2: Array(n).fill(0), breaks: Array(n).fill(0) };
+  const usage = makeEmptyUsage(n);
   const sessions = [];
 
   for (let s = 0; s < sessionsCount; s++) {
@@ -453,6 +483,9 @@ function createSeasonData() {
   }
   return sessions;
 }
+
+
+
 
 function saveState(msg = '✓ Zapisano') {
   state.version = (state.version || 1) + 1;
