@@ -273,13 +273,13 @@
               "p1": 1,
               "p2": 2,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
+              "winner": "p1",
+              "locked": true,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
-              "blackLoss": null,
-              "awardedPts": null
+              "blackLoss": "p2",
+              "awardedPts": 1
             },
             {
               "id": "vg6o9js",
@@ -2119,6 +2119,12 @@
   ],
   "auditLog": [
     {
+      "when": "14.12.2026, 14:14:17",
+      "session": "Zjazd #2",
+      "match": "Marek vs Grzegorz",
+      "detail": "Zapisano: Marek (+1 pkt, rywal 0) [przegrana czarną bilą: Grzegorz] | ⚪ 0:0 | czas: 00:00"
+    },
+    {
       "when": "14.12.2026, 14:14:15",
       "session": "Zjazd #2",
       "match": "Mateusz vs Rafał",
@@ -2293,8 +2299,8 @@
       "detail": "Zmiana rozbijającego: Mateusz → Rafał"
     }
   ],
-  "lastSaved": "14:14:15",
-  "version": 53,
+  "lastSaved": "14:20:31",
+  "version": 55,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
