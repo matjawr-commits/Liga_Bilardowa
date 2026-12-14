@@ -507,8 +507,10 @@ async function pushToGitHub(manual = false) {
   if (!cfg.owner || !cfg.repo || !cfg.token) return;
   const statusEl = document.getElementById('ghSyncStatus');
   if (statusEl) statusEl.textContent = '⏳ Wysyłanie na GitHub...';
-  const ghHost = 'https://' + 'https://github.com';
+  const ghHost = 'https://' + 'api' + '.' + 'github' + '.' + 'com';
   const apiUrl = `${ghHost}/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/wyniki.json`;
+
+
 
 
   const headers = {
