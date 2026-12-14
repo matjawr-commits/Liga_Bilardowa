@@ -1,5 +1,4 @@
-﻿<!-- === CZĘŚĆ 1/16 === -->
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
@@ -36,7 +35,6 @@
   .btn-amber { background: var(--amber); color: #1c1917; }
   .btn-gray { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
   .btn-red { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid var(--danger); }
-<!-- === CZĘŚĆ 2/16 === -->
   .tabs { display: flex; overflow-x: auto; gap: 6px; margin-bottom: 12px; padding-bottom: 4px; }
   .tab-btn { background: var(--panel); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
   .tab-btn.active { background: var(--felt); color: #fff; border-color: var(--accent); }
@@ -67,9 +65,6 @@
   .status-pill { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; }
   .status-open { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.5); }
   .status-done { background: rgba(148,163,184,0.2); color: #cbd5e1; border: 1px solid #4b5563; }
-
-
-<!-- === CZĘŚĆ 3/16 === -->
   .break-line, .timer-strip {
     display: flex; justify-content: space-between; align-items: center; gap: 6px;
     background: rgba(0,0,0,0.26); padding: 5px 8px; border-radius: 6px; margin-bottom: 8px; font-size: 0.78rem;
@@ -108,7 +103,6 @@
   .toast.show { opacity: 1; }
 </style>
 </head>
-<!-- === CZĘŚĆ 4/16 === -->
 <body>
 <div class="wrap">
   <header>
@@ -121,7 +115,6 @@
     <div class="toolbar">
       <button class="btn-green" onclick="loadFromGitHubPublic().then(ok => ok && showToast('🔄 Zaktualizowano wyniki'))">🔄 Odśwież</button>
       <button class="btn-gray admin-only" id="roleToggleBtn" onclick="toggleRoleMode()">👁️ Tryb Gracza</button>
-
       <button class="btn-amber admin-only" onclick="saveFileJSON()">💾 Zapisz .json</button>
       <button class="btn-gray admin-only" onclick="document.getElementById('fileInput').click()">📂 Wczytaj .json</button>
       <input type="file" id="fileInput" accept=".json" style="display:none" onchange="loadFileJSON(event)">
@@ -168,7 +161,6 @@
       <div id="slotsContainer"></div>
     </div>
   </div>
-<!-- === CZĘŚĆ 5/16 === -->
   <div id="tab-table" class="tab-pane">
     <div class="card">
       <h2>🏆 Tabela Główna Ligi</h2>
@@ -226,7 +218,6 @@
       </div>
     </div>
   </div>
-<!-- === CZĘŚĆ 6/16 === -->
   <div id="tab-live" class="tab-pane">
     <div class="card">
       <h2>📤 Udostępnianie tabeli i wyników graczom</h2>
@@ -240,7 +231,6 @@
       </div>
     </div>
   </div>
-<!-- === CZĘŚĆ 7/16 === -->
   <div id="tab-config" class="tab-pane">
     <div class="card">
       <h2>⚙️ Konfiguracja Ligi</h2>
@@ -319,8 +309,6 @@
   </div>
 </div>
 <div class="toast" id="toast">Zapisano</div>
-
-<!-- === CZĘŚĆ 8/16 === -->
 <script>
 const STORAGE_KEY = 'liga_bilardowa_offline_v2';
 const SESSION_DURATION_SEC = 3 * 3600;
@@ -361,8 +349,6 @@ function roundRobinCycle(n, perm) {
   }
   return rounds;
 }
-/* === CZĘŚĆ 9/16 === */
-
 
 function pickFairBreaker(p1, p2, usage) {
   const pb1 = usage.pairBreaks[p1][p2];
@@ -387,7 +373,7 @@ function assignTwoTables(items, usage) {
     const t = (usage.t1[it.p1] + usage.t1[it.p2]) <= (usage.t2[it.p1] + usage.t2[it.p2]) ? 1 : 2;
     if (t === 1) { usage.t1[it.p1]++; usage.t1[it.p2]++; } else { usage.t2[it.p1]++; usage.t2[it.p2]++; }
     recordBreak(it, usage);
-    return [{ id: uid(), table: t, p1: it.p1, p2: it.p2, breaker: it.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null }];
+    return [{ id: uid(), table: t, p1: it.p1, p2: it.p2, breaker: it.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null, awardedPts: null }];
   }
   const [a, b] = items;
   const imbA = Math.abs((usage.t1[a.p1]+1)-usage.t2[a.p1]) + Math.abs((usage.t1[a.p2]+1)-usage.t2[a.p2]) +
@@ -400,11 +386,10 @@ function assignTwoTables(items, usage) {
   recordBreak(t1Item, usage);
   recordBreak(t2Item, usage);
   return [
-    { id: uid(), table: 1, p1: t1Item.p1, p2: t1Item.p2, breaker: t1Item.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null },
-    { id: uid(), table: 2, p1: t2Item.p1, p2: t2Item.p2, breaker: t2Item.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null }
+    { id: uid(), table: 1, p1: t1Item.p1, p2: t1Item.p2, breaker: t1Item.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null, awardedPts: null },
+    { id: uid(), table: 2, p1: t2Item.p1, p2: t2Item.p2, breaker: t2Item.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null, awardedPts: null }
   ];
 }
-
 
 function buildSlotsForCycle(n, cyclePairs, usage) {
   const slots = [];
@@ -431,8 +416,6 @@ function buildSlotsForCycle(n, cyclePairs, usage) {
   }
   return slots;
 }
-/* === CZĘŚĆ 10/16 === */
-
 
 function makeEmptyUsage(n) {
   return {
@@ -484,9 +467,6 @@ function createSeasonData() {
   return sessions;
 }
 
-
-
-
 function saveState(msg = '✓ Zapisano') {
   state.version = (state.version || 1) + 1;
   state.lastSaved = new Date().toLocaleTimeString('pl-PL');
@@ -494,7 +474,7 @@ function saveState(msg = '✓ Zapisano') {
   if (msg) showToast(msg);
   if (!isViewer) pushToGitHub();
 }
-/* === CZĘŚĆ 11/16 === */
+
 function copyShareLinkOffline() {
   const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
   const baseUrl = location.href.split('#')[0].split('?')[0];
@@ -509,12 +489,12 @@ function copyShareLinkOffline() {
 function getBlackWinPts() {
   const winP = Number(state.winPoints) || 2;
   const sel = document.getElementById('cfgBlackPoints');
-  const rawVal = (state.blackWinPoints !== undefined && state.blackWinPoints !== null)
+  const rawVal = (state.blackWinPoints !== undefined && state.blackWinPoints !== null && state.blackWinPoints !== '')
     ? state.blackWinPoints
-    : (sel ? sel.value : 1);
-  if (rawVal === 'full') return winP;
+    : (sel ? sel.value : '1');
+  if (String(rawVal) === 'full') return winP;
   const parsed = Number(rawVal);
-  return !isNaN(parsed) && parsed > 0 ? parsed : 1;
+  return (!isNaN(parsed) && parsed > 0) ? parsed : 1;
 }
 
 const GH_CFG_KEY = 'liga_bilardowa_gh_secret_v1';
@@ -577,7 +557,6 @@ async function pushToGitHub(manual = false) {
   }
 }
 
-
 async function loadFromGitHubPublic() {
   const cfg = getGitHubCfg();
   const pathParts = location.pathname.split('/').filter(Boolean);
@@ -627,6 +606,7 @@ async function loadFromGitHubPublic() {
   }
   return false;
 }
+
 let _tapCount = 0, _tapTimer = null;
 function secretAdminTap() {
   _tapCount++;
@@ -643,10 +623,6 @@ function secretAdminTap() {
   }
 }
 
-
-
-
-/* === CZĘŚĆ 12/16 === */
 function toggleRoleMode() {
   isViewer = !isViewer;
   document.body.classList.toggle('viewer-mode', isViewer);
@@ -748,7 +724,7 @@ function toggleMatchTimer(sIdx, slIdx, mIdx) {
   }
   renderGameTab();
 }
-/* === CZĘŚĆ 13/16 === */
+
 function rerollBreaker(sIdx, slIdx, mIdx) {
   if (isViewer) return;
   const m = state.sessions[sIdx].slots[slIdx].matches[mIdx];
@@ -765,7 +741,7 @@ function unlockMatch(sIdx, slIdx, mIdx) {
   const m = state.sessions[sIdx].slots[slIdx].matches[mIdx];
   if (!confirm('Odblokować wynik tego meczu do poprawy?')) return;
   const prevW = m.winner;
-  m.locked = false; m.winner = null; m.blackLoss = null;
+  m.locked = false; m.winner = null; m.blackLoss = null; m.awardedPts = null;
   state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${state.sessions[sIdx].id}`, match: `${state.players[m.p1]} vs ${state.players[m.p2]}`, detail: `Odblokowano mecz (poprzednio: ${prevW || 'brak'})` });
   saveState('🔓 Odblokowano mecz');
   renderGameTab();
@@ -823,7 +799,9 @@ function renderGameTab() {
       const w1 = m.w1 || 0, w2 = m.w2 || 0;
       const dots1 = '⚪'.repeat(Math.min(w1, 8)) + (w1 > 8 ? ` +${w1-8}` : '');
       const dots2 = '⚪'.repeat(Math.min(w2, 8)) + (w2 > 8 ? ` +${w2-8}` : '');
-      const winPtsAwarded = m.blackLoss ? getBlackWinPts() : Number(state.winPoints);
+      const winPtsAwarded = (typeof m.awardedPts === 'number')
+        ? m.awardedPts
+        : (m.blackLoss ? getBlackWinPts() : Number(state.winPoints));
 
       const p1Pts = m.winner === 'p1' ? `+${winPtsAwarded} pkt 🏆` : (m.blackLoss === 'p1' ? '🎱8 przegrana (0)' : '0 pkt');
       const p2Pts = m.winner === 'p2' ? `+${winPtsAwarded} pkt 🏆` : (m.blackLoss === 'p2' ? '🎱8 przegrana (0)' : '0 pkt');
@@ -846,10 +824,10 @@ function renderGameTab() {
         </div>
         <div class="pick-row">
           <button class="pick-btn ${m.winner === 'p1' ? 'winner-picked' : ''}" ${dis} onclick="pickWinner(${sIdx},${slIdx},${mIdx},'p1',null)">
-            <span>${p1Name}</span><span style="font-size:0.72rem;">${m.winner ? p1Pts : 'Wygrana'}</span>
+            <span class="player-name">${p1Name}</span><span style="font-size:0.72rem;">${m.winner ? p1Pts : 'Wygrana'}</span>
           </button>
           <button class="pick-btn ${m.winner === 'p2' ? 'winner-picked' : ''}" ${dis} onclick="pickWinner(${sIdx},${slIdx},${mIdx},'p2',null)">
-            <span>${p2Name}</span><span style="font-size:0.72rem;">${m.winner ? p2Pts : 'Wygrana'}</span>
+            <span class="player-name">${p2Name}</span><span style="font-size:0.72rem;">${m.winner ? p2Pts : 'Wygrana'}</span>
           </button>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px;">
@@ -875,7 +853,7 @@ function renderGameTab() {
     box.innerHTML += html + `</div></div>`;
   });
 }
-/* === CZĘŚĆ 14/16 === */
+
 function addWhiteBall(sIdx, slIdx, mIdx, playerNum, delta) {
   if (isViewer) return;
   const m = state.sessions[sIdx].slots[slIdx].matches[mIdx];
@@ -991,7 +969,7 @@ function carryUnfinishedToNextSession() {
   saveState(`➡️ Przeniesiono ${unfinished.length} mecz(y)`);
   renderGameTab();
 }
-/* === CZĘŚĆ 15/16 === */
+
 function computeStandings() {
   const n = state.playerCount, winP = Number(state.winPoints) || 2;
 
@@ -1029,12 +1007,9 @@ function computeStandings() {
       if (m.blackLoss === 'p1') rows[m.p1].blackLosses++;
       if (m.blackLoss === 'p2') rows[m.p2].blackLosses++;
 
-       const earnedPts = (typeof m.awardedPts === 'number')
-        ? m.awardedPts
-        : (m.blackLoss ? getBlackWinPts() : winP);
+      const earnedPts = (typeof m.awardedPts === 'number') ? m.awardedPts : (m.blackLoss ? getBlackWinPts() : winP);
       if (m.winner === 'p1') { rows[m.p1].w++; rows[m.p1].pts += earnedPts; rows[m.p2].l++; }
       else if (m.winner === 'p2') { rows[m.p2].w++; rows[m.p2].pts += earnedPts; rows[m.p1].l++; }
-
     }
   })));
   rows.sort((a, b) => b.pts - a.pts || b.w - a.w || a.name.localeCompare(b.name));
@@ -1097,7 +1072,7 @@ function renderDaySummary() {
       dayP[m.p1].sec += used; dayP[m.p2].sec += used;
       if (m.blackLoss === 'p1') dayP[m.p1].bl++;
       if (m.blackLoss === 'p2') dayP[m.p2].bl++;
-      const earnedPts = m.blackLoss ? getBlackWinPts() : winP;
+      const earnedPts = (typeof m.awardedPts === 'number') ? m.awardedPts : (m.blackLoss ? getBlackWinPts() : winP);
       if (m.winner === 'p1') { dayP[m.p1].w++; dayP[m.p1].pts += earnedPts; dayP[m.p2].l++; }
       else if (m.winner === 'p2') { dayP[m.p2].w++; dayP[m.p2].pts += earnedPts; dayP[m.p1].l++; }
     }
@@ -1114,7 +1089,6 @@ function renderDaySummary() {
     ${dayP.map((p,i)=>`<tr><td>${i+1}</td><td class="bold">${p.name}</td><td class="num">${p.w}</td><td class="num">${p.l}</td><td class="num">${p.wb}</td><td class="num">${p.bl}</td><td class="num">${p.sec ? fmtSec(p.sec) : '—'}</td><td class="num bold">${p.pts}</td></tr>`).join('')}</tbody></table>`;
 }
 
-/* === CZĘŚĆ 16/16 === */
 function runDrawWithOverlay(label, callback) {
   let ov = document.getElementById('drawOverlay');
   if (!ov) {
@@ -1226,7 +1200,7 @@ function regenerateSeason() {
 function clearScoresOnly() {
   if (!confirm('Wyzerować wszystkie wyniki, białe i czarne bile oraz historię zmian?')) return;
   state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
-    m.winner = null; m.locked = false; m.elapsedSec = 0; m.timerRunning = false; m.timerStartedAt = null; m.w1 = 0; m.w2 = 0; m.blackLoss = null;
+    m.winner = null; m.locked = false; m.elapsedSec = 0; m.timerRunning = false; m.timerStartedAt = null; m.w1 = 0; m.w2 = 0; m.blackLoss = null; m.awardedPts = null;
   })));
   state.auditLog = [];
   saveState('🗑️ Wyzerowano wyniki i historię');
@@ -1321,4 +1295,12 @@ setInterval(async () => {
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
 
