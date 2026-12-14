@@ -2977,9 +2977,9 @@
       "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "12:15:32",
-  "version": 34,
-  "clockRunning": true,
-  "clockRemainingSec": 10800,
-  "clockStartedAt": 1797246669992
+  "lastSaved": "12:17:00",
+  "version": 35,
+  "clockRunning": false,
+  "clockRemainingSec": 10450,
+  "clockStartedAt": null
 }
