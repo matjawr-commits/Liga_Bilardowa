@@ -2797,7 +2797,7 @@
   ],
   "auditLog": [
     {
-      "when": "14.12.2026, 12:00:36",
+      "when": "14.12.2026, 12:00:49",
       "session": "Zjazd #1",
       "match": "Gracz 2 vs Gracz 4",
       "detail": "Odblokowano mecz (poprzednio: p1)"
@@ -2911,6 +2911,6 @@
       "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "12:00:36",
+  "lastSaved": "12:00:49",
   "version": 21
 }
