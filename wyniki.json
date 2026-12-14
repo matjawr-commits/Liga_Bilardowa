@@ -2,7 +2,7 @@
   "leagueName": "Liga Bilardowa — 2 Stoły",
   "t1Name": "Stół 1",
   "t2Name": "Stół 2",
-  "winPoints": 2,
+  "winPoints": 3,
   "blackWinPoints": 1,
   "playerCount": 6,
   "players": [
@@ -3257,8 +3257,8 @@
       "detail": "Zapisano: Gracz 2 (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "12:25:52",
-  "version": 41,
+  "lastSaved": "12:26:09",
+  "version": 42,
   "clockRunning": false,
   "clockRemainingSec": 10434,
   "clockStartedAt": null
