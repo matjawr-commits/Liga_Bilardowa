@@ -56,7 +56,7 @@
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
-              "w1": 0,
+              "w1": 1,
               "w2": 0,
               "blackLoss": null,
               "awardedPts": null
@@ -5807,8 +5807,8 @@
       "detail": "Dodano dodatkowy mecz 1 na 1 na Stół 1."
     }
   ],
-  "lastSaved": "15:20:25",
-  "version": 8,
+  "lastSaved": "15:20:32",
+  "version": 9,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
