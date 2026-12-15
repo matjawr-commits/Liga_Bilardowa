@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
@@ -161,6 +161,16 @@
         <button class="btn-green" onclick="addFullRoundToCurrentSession()">➕ Dodaj pełną rundę (każdy z każdym)</button>
         <button class="btn-amber" onclick="carryUnfinishedToNextSession()">➡️ Przenieś nierozegrane na kolejny zjazd</button>
       </div>
+      <div class="card admin-only" style="background:#0d1526; margin-bottom:12px;">
+        <h3 style="font-size:0.95rem; color:var(--gold); margin-bottom:8px;">🎱 Dodatkowy mecz 1 na 1 — jeden stół</h3>
+        <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">Wybierz dowolnych dwóch aktywnych zawodników. Mecz zostanie dodany do bieżącego zjazdu bez zmieniania pozostałego terminarza.</p>
+        <div class="grid-2">
+          <div class="form-group"><label>Zawodnik 1</label><select id="quickPlayer1"></select></div>
+          <div class="form-group"><label>Zawodnik 2</label><select id="quickPlayer2"></select></div>
+          <div class="form-group"><label>Stół</label><select id="quickTable"><option value="1">Stół 1</option><option value="2">Stół 2</option></select></div>
+        </div>
+        <button class="btn-green" id="addQuickMatchBtn" onclick="addQuickMatch()">➕ Dodaj mecz 1 na 1</button>
+      </div>
       <div id="slotsContainer"></div>
     </div>
   </div>
@@ -271,6 +281,8 @@
           <div class="form-group">
             <label>Liczba uczestników</label>
             <select id="cfgPlayersCount" onchange="renderPlayerInputs()">
+              <option value="2">2 uczestników</option>
+              <option value="3">3 uczestników</option>
               <option value="4">4 uczestników</option>
               <option value="5">5 uczestników</option>
               <option value="6">6 uczestników</option>
@@ -294,6 +306,35 @@
         <label>Imiona uczestników</label>
         <div class="grid-2" id="playerInputsBox"></div>
         <button class="btn-gray" style="margin-top:8px;" onclick="updateNamesOnly()">✏️ Zapisz same imiona</button>
+      </div>
+
+      <div style="background:#0d1526; border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:12px;">
+        <h3 style="font-size:0.95rem; color:var(--gold); margin-bottom:6px;">👥 Aktywni zawodnicy</h3>
+        <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
+          Wyłączenie zawodnika chowa jego kafelki z bieżącego widoku i nie dodaje mu nowych meczów. Dotychczasowe wyniki, punkty i historia pozostają zapisane. Możesz go później ponownie włączyć.
+        </p>
+        <div id="playerActiveManagement"></div>
+      </div>
+
+      <div style="background:#0d1526; border:1px solid var(--accent); border-radius:10px; padding:12px; margin-top:14px;">
+        <h3 style="font-size:0.95rem; color:var(--gold); margin-bottom:6px;">➕ Dołącz zawodnika w trakcie sezonu</h3>
+        <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
+          Nowy zawodnik zostanie dopisany bez kasowania wyników i bez losowania całego terminarza. Mecze zostaną dodane od aktualnie wybranego zjazdu do końca sezonu.
+        </p>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Imię i nazwisko nowego zawodnika</label>
+            <input type="text" id="newPlayerName" maxlength="50" placeholder="Wpisz nazwę zawodnika">
+          </div>
+          <div class="form-group">
+            <label>Dołącza od zjazdu</label>
+            <div style="padding:9px; background:#0b1220; border:1px solid var(--border); border-radius:8px; font-size:0.9rem;">
+              Bieżący zjazd wybrany w zakładce „Zjazd”
+            </div>
+          </div>
+        </div>
+        <button class="btn-green" id="addPlayerMidSeasonBtn" onclick="addPlayerDuringSeason()">➕ Dodaj zawodnika i dopisz mecze</button>
+        <div style="font-size:0.75rem; color:var(--muted); margin-top:7px;">Limit ligi: 6 zawodników. Wcześniejsze zjazdy pozostaną bez zmian.</div>
       </div>
 
       <div style="background:#0d1526; border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:12px;">
@@ -330,6 +371,7 @@ let state = {
   leagueName: 'Liga Bilardowa — 2 Stoły',
   t1Name: 'Stół 1', t2Name: 'Stół 2', winPoints: 2, blackWinPoints: 1,
   playerCount: 6, players: ['Gracz 1', 'Gracz 2', 'Gracz 3', 'Gracz 4', 'Gracz 5', 'Gracz 6'],
+  activePlayers: [true, true, true, true, true, true],
   cyclesPerSession: 1, sessionsCount: 10,
   startDate: new Date().toISOString().split('T')[0], intervalDays: 7,
   sessions: [], auditLog: [], lastSaved: null, version: 1,
@@ -344,6 +386,28 @@ function shuffle(arr) {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
+}
+
+function ensureActivePlayers() {
+  if (!Array.isArray(state.activePlayers)) state.activePlayers = [];
+  for (let i = 0; i < state.playerCount; i++) {
+    if (typeof state.activePlayers[i] !== 'boolean') state.activePlayers[i] = true;
+  }
+  state.activePlayers.length = state.playerCount;
+}
+
+function isPlayerActive(index) {
+  return index >= 0 && index < state.playerCount && (!Array.isArray(state.activePlayers) || state.activePlayers[index] !== false);
+}
+
+function getActivePlayerIndices() {
+  const active = [];
+  for (let i = 0; i < state.playerCount; i++) if (isPlayerActive(i)) active.push(i);
+  return active;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
 }
 
 function roundRobinCycle(n, perm) {
@@ -403,18 +467,24 @@ function assignTwoTables(items, usage) {
   ];
 }
 
-function buildSlotsForCycle(n, cyclePairs, usage) {
+function buildSlotsForCycle(n, cyclePairs, usage, activeIndices = null) {
   const slots = [];
   let slotNo = 1;
-  if (n === 4 || n === 5) {
-    const rounds = roundRobinCycle(n, shuffle([...Array(n).keys()]));
+  const players = Array.isArray(activeIndices) ? activeIndices.slice() : [...Array(n).keys()];
+  if (players.length < 2) return slots;
+
+  // Dla 2–5 aktywnych osób klasyczne koło: każdy spotyka każdego.
+  // Dla 6 osób pozostaje dotychczasowe układanie maksymalnie dwóch stołów naraz.
+  if (players.length <= 5) {
+    const rounds = roundRobinCycle(players.length, shuffle(players));
     rounds.forEach(pairs => {
       const matches = assignTwoTables(pairs.map(([a, b]) => ({ p1: a, p2: b, breaker: pickFairBreaker(a, b, usage) })), usage);
       const playing = new Set(matches.flatMap(m => [m.p1, m.p2]));
-      slots.push({ slotNo: slotNo++, matches, resting: [...Array(n).keys()].filter(p => !playing.has(p)) });
+      slots.push({ slotNo: slotNo++, matches, resting: players.filter(p => !playing.has(p)) });
     });
   } else {
-    const rem = shuffle(cyclePairs).map(([p1, p2]) => ({ p1, p2, breaker: pickFairBreaker(p1, p2, usage) }));
+    const pairs = Array.isArray(cyclePairs) ? cyclePairs : makeCyclePairs(players);
+    const rem = shuffle(pairs).map(([p1, p2]) => ({ p1, p2, breaker: pickFairBreaker(p1, p2, usage) }));
     while (rem.length > 0) {
       const first = rem.shift();
       const busy = new Set([first.p1, first.p2]);
@@ -423,7 +493,7 @@ function buildSlotsForCycle(n, cyclePairs, usage) {
       if (idx2 !== -1) chosen.push(rem.splice(idx2, 1)[0]);
       const matches = assignTwoTables(chosen, usage);
       const playing = new Set(matches.flatMap(m => [m.p1, m.p2]));
-      slots.push({ slotNo: slotNo++, matches, resting: [...Array(n).keys()].filter(p => !playing.has(p)) });
+      slots.push({ slotNo: slotNo++, matches, resting: players.filter(p => !playing.has(p)) });
     }
   }
   return slots;
@@ -442,7 +512,7 @@ function getCurrentUsage() {
   const n = state.playerCount;
   const usage = makeEmptyUsage(n);
   state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
-    if (m.p1 < n && m.p2 < n) {
+    if (m.p1 < n && m.p2 < n && (m.winner || (isPlayerActive(m.p1) && isPlayerActive(m.p2)))) {
       if (m.table === 1) { usage.t1[m.p1]++; usage.t1[m.p2]++; } else { usage.t2[m.p1]++; usage.t2[m.p2]++; }
       if (m.breaker !== undefined && m.breaker < n) {
         usage.breaks[m.breaker]++;
@@ -454,9 +524,10 @@ function getCurrentUsage() {
   return usage;
 }
 
-function makeCyclePairs(n) {
+function makeCyclePairs(value) {
+  const players = Array.isArray(value) ? value.slice() : [...Array(value).keys()];
   const pairs = [];
-  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pairs.push([i, j]);
+  for (let i = 0; i < players.length; i++) for (let j = i + 1; j < players.length; j++) pairs.push([players[i], players[j]]);
   return pairs;
 }
 
@@ -466,13 +537,14 @@ function createSeasonData() {
   const interval = Math.max(1, parseInt(state.intervalDays, 10) || 7);
   const baseDate = new Date((state.startDate || new Date().toISOString().split('T')[0]) + 'T12:00:00');
   const usage = makeEmptyUsage(n);
+  const activeIndices = getActivePlayerIndices();
   const sessions = [];
 
   for (let s = 0; s < sessionsCount; s++) {
     const d = new Date(baseDate); d.setDate(d.getDate() + s * interval);
     const slots = []; let slotNo = 1;
     for (let c = 0; c < cycles; c++) {
-      buildSlotsForCycle(n, makeCyclePairs(n), usage).forEach(sl => { sl.slotNo = slotNo++; slots.push(sl); });
+      buildSlotsForCycle(n, makeCyclePairs(activeIndices), usage, activeIndices).forEach(sl => { sl.slotNo = slotNo++; slots.push(sl); });
     }
     sessions.push({ id: s + 1, date: d.toISOString().split('T')[0], slots });
   }
@@ -800,11 +872,16 @@ function renderGameTab() {
   const box = document.getElementById('slotsContainer'); box.innerHTML = '';
 
   s.slots.forEach((sl, slIdx) => {
-    const restNames = (sl.resting || []).map(p => state.players[p]);
+    // Ukrywamy wszystkie kafelki meczu, w którym występuje wyłączony zawodnik.
+    const visibleMatches = sl.matches.map((m, mIdx) => ({ m, mIdx }))
+      .filter(({ m }) => isPlayerActive(m.p1) && isPlayerActive(m.p2));
+    if (!visibleMatches.length) return;
+    const playingNow = new Set(visibleMatches.flatMap(({ m }) => [m.p1, m.p2]));
+    const restNames = getActivePlayerIndices().filter(p => !playingNow.has(p)).map(p => state.players[p]);
     let html = `<div class="slot-box"><div class="slot-head"><span>Kolejka #${sl.slotNo}</span>
-      <span class="rest-pill">${restNames.length ? '⏸️ Pauza: ' + restNames.join(', ') : '🔥 Wszyscy grają'}</span></div><div class="tables-grid">`;
+      <span class="rest-pill">${restNames.length ? '⏸️ Pauza: ' + restNames.join(', ') : '🔥 Wszyscy aktywni grają'}</span></div><div class="tables-grid">`;
 
-    sl.matches.forEach((m, mIdx) => {
+    visibleMatches.forEach(({ m, mIdx }) => {
       const tLabel = m.table === 1 ? state.t1Name : state.t2Name;
       const p1Name = state.players[m.p1] || `Gracz ${m.p1+1}`;
       const p2Name = state.players[m.p2] || `Gracz ${m.p2+1}`;
@@ -823,7 +900,7 @@ function renderGameTab() {
 
       html += `<div class="match-tile ${m.locked ? 'locked' : ''}">
         <div class="tile-top">
-          <span class="table-badge">🎱 ${tLabel}${m.carriedFrom ? ` <span style="background:rgba(245,158,11,0.25); color:#fde68a; padding:1px 6px; border-radius:6px; font-size:0.7rem; margin-left:4px;">↪️ Zaległy (Zjazd #${m.carriedFrom})</span>` : ''}</span>
+          <span class="table-badge">🎱 ${tLabel}${m.extraMatch ? ' <span style="color:#fcd34d;">(dodatkowy 1:1)</span>' : ''}${m.carriedFrom ? ` <span style="background:rgba(245,158,11,0.25); color:#fde68a; padding:1px 6px; border-radius:6px; font-size:0.7rem; margin-left:4px;">↪️ Zaległy (Zjazd #${m.carriedFrom})</span>` : ''}</span>
           ${m.locked
             ? `<span class="status-pill status-done">🔒 ZAKOŃCZONY</span>
                ${!isViewer ? `<button class="btn-gray" style="padding:3px 7px; font-size:0.72rem;" onclick="unlockMatch(${sIdx},${slIdx},${mIdx})">🔓 Odblokuj</button>` : ''}`
@@ -867,8 +944,8 @@ function renderGameTab() {
     });
     box.innerHTML += html + `</div></div>`;
   });
+  renderQuickMatchControls();
 }
-
 function addWhiteBall(sIdx, slIdx, mIdx, playerNum, delta) {
   if (isViewer) return;
   const m = state.sessions[sIdx].slots[slIdx].matches[mIdx];
@@ -943,8 +1020,10 @@ function addFullRoundToCurrentSession() {
   if (isViewer) return;
   const sIdx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
   const s = state.sessions[sIdx];
+  const active = getActivePlayerIndices();
+  if (active.length < 2) return alert('Do rozegrania rundy potrzeba co najmniej 2 aktywnych zawodników.');
   runDrawWithOverlay('Losowanie kolejnej rundy każdy z każdym...', () => {
-    const newSlots = buildSlotsForCycle(state.playerCount, makeCyclePairs(state.playerCount), getCurrentUsage());
+    const newSlots = buildSlotsForCycle(state.playerCount, makeCyclePairs(active), getCurrentUsage(), active);
     newSlots.forEach(sl => { sl.slotNo = s.slots.length + 1; s.slots.push(sl); });
     state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${s.id}`, match: 'Zjazd', detail: `Dodano rundę (+${newSlots.length} kolejek)` });
     saveState('➕ Dodano rundę');
@@ -960,7 +1039,7 @@ function carryUnfinishedToNextSession() {
   const unfinished = [];
   s.slots.forEach(sl => {
     sl.matches = sl.matches.filter(m => {
-      if (!m.winner) { unfinished.push({ ...m, id: uid(), locked: false, elapsedSec: getLiveMatchElapsed(m), timerRunning: false, timerStartedAt: null, carriedFrom: m.carriedFrom || s.id }); return false; }
+      if (!m.winner && isPlayerActive(m.p1) && isPlayerActive(m.p2)) { unfinished.push({ ...m, id: uid(), locked: false, elapsedSec: getLiveMatchElapsed(m), timerRunning: false, timerStartedAt: null, carriedFrom: m.carriedFrom || s.id }); return false; }
       return true;
     });
   });
@@ -976,7 +1055,7 @@ function carryUnfinishedToNextSession() {
     const ms = [first];
     if (idx2 !== -1) { const sec = rem.splice(idx2, 1)[0]; sec.table = 2; ms.push(sec); }
     const pl = new Set(ms.flatMap(x => [x.p1, x.p2]));
-    added.push({ slotNo: 1, matches: ms, resting: [...Array(state.playerCount).keys()].filter(p => !pl.has(p)) });
+    added.push({ slotNo: 1, matches: ms, resting: getActivePlayerIndices().filter(p => !pl.has(p)) });
   }
   nextS.slots = [...added, ...nextS.slots];
   nextS.slots.forEach((sl, i) => sl.slotNo = i + 1);
@@ -1036,7 +1115,7 @@ function renderStandings() {
   document.querySelector('#standingsTable tbody').innerHTML = rows.map((r, i) => `
     <tr>
       <td class="num bold">${i+1}</td>
-      <td class="bold">${r.name}</td>
+      <td class="bold">${r.name}${isPlayerActive(r.id) ? '' : ' <span style="color:#fbbf24; font-size:0.72rem;">(wyłączony)</span>'}</td>
       <td class="num">${r.played}</td>
       <td class="num">${r.w}</td>
       <td class="num">${r.l}</td>
@@ -1049,7 +1128,7 @@ function renderStandings() {
     </tr>`).join('');
 
   const n = state.playerCount;
-  let mHtml = `<table><thead><tr><th>Gracz</th>${[...Array(n).keys()].map(j => `<th class="num">${state.players[j]}</th>`).join('')}</tr></thead><tbody>`;
+  let mHtml = `<table><thead><tr><th>Gracz</th>${[...Array(n).keys()].map(j => `<th class="num">${state.players[j]}${isPlayerActive(j) ? '' : ' (wyłączony)'}</th>`).join('')}</tr></thead><tbody>`;
   for (let i = 0; i < n; i++) {
     mHtml += `<tr><td class="bold">${state.players[i]}</td>${[...Array(n).keys()].map(j => `<td class="num">${i===j ? '—' : matrix[i][j]}</td>`).join('')}</tr>`;
   }
@@ -1058,27 +1137,31 @@ function renderStandings() {
 
 function renderFullSchedule() {
   document.getElementById('fullScheduleBox').innerHTML = state.sessions.map(s => {
-    const done = s.slots.reduce((a, sl) => a + sl.matches.filter(m => m.winner).length, 0);
-    const tot = s.slots.reduce((a, sl) => a + sl.matches.length, 0);
+    const visibleSlots = s.slots.map(sl => ({
+      slot: sl,
+      matches: sl.matches.filter(m => m.winner || (isPlayerActive(m.p1) && isPlayerActive(m.p2)))
+    })).filter(x => x.matches.length > 0);
+    const done = visibleSlots.reduce((a, x) => a + x.matches.filter(m => m.winner).length, 0);
+    const tot = visibleSlots.reduce((a, x) => a + x.matches.length, 0);
     return `<div class="slot-box"><div class="slot-head"><span>Zjazd #${s.id} — ${s.date}</span><span class="rest-pill">${done}/${tot} rozegranych</span></div>` +
-      s.slots.map(sl => `<div style="font-size:0.8rem; margin-bottom:4px;"><strong>Kolejka #${sl.slotNo}:</strong> ` +
-        sl.matches.map(m => `[${m.table===1?state.t1Name:state.t2Name}] ${state.players[m.p1]} vs ${state.players[m.p2]} (🎯${state.players[m.breaker]})${m.winner ? ' ✓' : ''}`).join(' • ') + `</div>`).join('') + `</div>`;
+      visibleSlots.map(({ slot, matches }) => `<div style="font-size:0.8rem; margin-bottom:4px;"><strong>Kolejka #${slot.slotNo}:</strong> ` +
+        matches.map(m => `[${m.table===1?state.t1Name:state.t2Name}] ${state.players[m.p1]} vs ${state.players[m.p2]} (🎯${state.players[m.breaker]})${m.winner ? ' ✓' : ''}`).join(' • ') + `</div>`).join('') + `</div>`;
   }).join('');
 }
-
 function renderDaySummary() {
   const idx = parseInt(document.getElementById('summarySessionSelect').value || '0', 10), s = state.sessions[idx];
   if (!s) return;
   const n = state.playerCount, winP = Number(state.winPoints) || 2;
+  const visibleMatches = s.slots.flatMap(sl => sl.matches).filter(m => m.winner || (isPlayerActive(m.p1) && isPlayerActive(m.p2)));
 
   let dayTimedSum = 0, dayTimedCnt = 0;
-  s.slots.forEach(sl => sl.matches.forEach(m => { if (m.winner && (m.elapsedSec||0) > 0) { dayTimedSum += m.elapsedSec; dayTimedCnt++; } }));
+  visibleMatches.forEach(m => { if (m.winner && (m.elapsedSec||0) > 0) { dayTimedSum += m.elapsedSec; dayTimedCnt++; } });
   const dayAvg = dayTimedCnt ? Math.round(dayTimedSum / dayTimedCnt) : 0;
 
   const dayP = [...Array(n).keys()].map(i => ({ name: state.players[i], w: 0, l: 0, pts: 0, wb: 0, bl: 0, bw: 0, sec: 0 }));
   let total = 0, done = 0;
 
-  s.slots.forEach(sl => sl.matches.forEach(m => {
+  visibleMatches.forEach(m => {
     total++;
     dayP[m.p1].wb += (m.w1 || 0); dayP[m.p2].wb += (m.w2 || 0);
     if (m.winner) {
@@ -1091,7 +1174,7 @@ function renderDaySummary() {
       if (m.winner === 'p1') { dayP[m.p1].w++; dayP[m.p1].pts += earnedPts; dayP[m.p2].l++; }
       else if (m.winner === 'p2') { dayP[m.p2].w++; dayP[m.p2].pts += earnedPts; dayP[m.p1].l++; }
     }
-  }));
+  });
   dayP.sort((a, b) => b.pts - a.pts || b.w - a.w || a.name.localeCompare(b.name));
 
   document.getElementById('daySummaryBox').innerHTML = `
@@ -1140,6 +1223,7 @@ function clearHistoryAndStartFresh() {
   state.clockRunning = false;
   state.clockStartedAt = null;
   state.clockRemainingSec = SESSION_DURATION_SEC;
+  state.activePlayers = [...Array(state.playerCount)].map(() => true);
   runDrawWithOverlay('Trwa losowanie nowego sezonu od zera...', () => {
     state.sessions = createSeasonData();
     saveState('🆕 Rozpoczęto nową ligę od zera');
@@ -1149,6 +1233,116 @@ function clearHistoryAndStartFresh() {
     renderStandings();
     renderHistoryAndAudit();
   });
+}
+
+function renderPlayerManagement() {
+  const box = document.getElementById('playerActiveManagement');
+  if (!box) return;
+  ensureActivePlayers();
+  box.innerHTML = [...Array(state.playerCount).keys()].map(i => {
+    const active = isPlayerActive(i);
+    const name = escapeHtml(state.players[i] || `Gracz ${i + 1}`);
+    const status = active ? '<span style="color:#6ee7b7;">● AKTYWNY</span>' : '<span style="color:#fbbf24;">● WYŁĄCZONY</span>';
+    const button = active
+      ? `<button class="btn-red" style="padding:5px 9px;" onclick="togglePlayerActive(${i})">⏸ Wyłącz z gry</button>`
+      : `<button class="btn-green" style="padding:5px 9px;" onclick="togglePlayerActive(${i})">▶ Włącz do gry</button>`;
+    return `<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:7px 0; border-bottom:1px solid var(--border);"><div><strong>${name}</strong> <span style="font-size:0.75rem; margin-left:6px;">${status}</span></div>${button}</div>`;
+  }).join('');
+}
+
+function togglePlayerActive(index) {
+  if (isViewer) return;
+  ensureActivePlayers();
+  if (index < 0 || index >= state.playerCount) return;
+  const currentlyActive = isPlayerActive(index);
+  if (currentlyActive && getActivePlayerIndices().length <= 2) {
+    return alert('W lidze muszą pozostać co najmniej 2 aktywne osoby.');
+  }
+  const playerName = state.players[index];
+  const action = currentlyActive ? 'wyłączyć' : 'ponownie włączyć';
+  if (!confirm(`Czy na pewno chcesz ${action} zawodnika: ${playerName}?
+
+${currentlyActive ? 'Jego kafelki meczów zostaną ukryte. Zapisane wyniki pozostaną w tabeli i historii.' : 'Jego zachowane, nierozstrzygnięte mecze ponownie będą widoczne.'}`)) return;
+
+  state.activePlayers[index] = !currentlyActive;
+  if (currentlyActive) {
+    // Zatrzymaj stoper ukrywanego, nierozstrzygniętego meczu; czas pozostaje zachowany.
+    state.sessions.forEach(session => session.slots.forEach(slot => slot.matches.forEach(m => {
+      if ((m.p1 === index || m.p2 === index) && !m.locked && m.timerRunning) {
+        m.elapsedSec = getLiveMatchElapsed(m);
+        m.timerRunning = false;
+        m.timerStartedAt = null;
+      }
+    })));
+  }
+
+  state.auditLog.unshift({
+    when: new Date().toLocaleString('pl-PL'),
+    session: 'Uczestnicy ligi',
+    match: playerName,
+    detail: currentlyActive ? 'Wyłączono zawodnika z dalszej gry; jego wyniki zachowano.' : 'Ponownie włączono zawodnika do gry.'
+  });
+  saveState(currentlyActive ? `⏸ Wyłączono: ${playerName}` : `▶ Włączono: ${playerName}`);
+  renderPlayerManagement();
+  renderGameTab();
+  renderStandings();
+  renderFullSchedule();
+  populateSummarySelect();
+  renderDaySummary();
+  renderHistoryAndAudit();
+}
+
+function renderQuickMatchControls() {
+  const p1Sel = document.getElementById('quickPlayer1');
+  const p2Sel = document.getElementById('quickPlayer2');
+  const btn = document.getElementById('addQuickMatchBtn');
+  if (!p1Sel || !p2Sel) return;
+  const active = getActivePlayerIndices();
+  const old1 = p1Sel.value, old2 = p2Sel.value;
+  const tableSel = document.getElementById('quickTable');
+  if (tableSel) {
+    const oldTable = tableSel.value || '1';
+    tableSel.innerHTML = `<option value="1">${escapeHtml(state.t1Name || 'Stół 1')}</option><option value="2">${escapeHtml(state.t2Name || 'Stół 2')}</option>`;
+    tableSel.value = oldTable;
+  }
+  const options = active.map(i => `<option value="${i}">${escapeHtml(state.players[i] || `Gracz ${i + 1}`)}</option>`).join('');
+  p1Sel.innerHTML = options;
+  p2Sel.innerHTML = options;
+  p1Sel.value = active.some(i => String(i) === old1) ? old1 : String(active[0] ?? '');
+  const defaultSecond = active.find(i => String(i) !== p1Sel.value);
+  p2Sel.value = active.some(i => String(i) === old2) && old2 !== p1Sel.value ? old2 : String(defaultSecond ?? '');
+  if (btn) btn.disabled = active.length < 2 || isViewer;
+}
+
+function addQuickMatch() {
+  if (isViewer) return;
+  const sIdx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
+  const session = state.sessions[sIdx];
+  if (!session) return alert('Nie znaleziono bieżącego zjazdu.');
+  const p1 = parseInt(document.getElementById('quickPlayer1').value, 10);
+  const p2 = parseInt(document.getElementById('quickPlayer2').value, 10);
+  const table = parseInt(document.getElementById('quickTable').value, 10) === 2 ? 2 : 1;
+  if (!Number.isInteger(p1) || !Number.isInteger(p2) || p1 === p2 || !isPlayerActive(p1) || !isPlayerActive(p2)) {
+    return alert('Wybierz dwóch różnych, aktywnych zawodników.');
+  }
+
+  const usage = getCurrentUsage();
+  const item = { p1, p2, breaker: pickFairBreaker(p1, p2, usage) };
+  if (table === 1) { usage.t1[p1]++; usage.t1[p2]++; }
+  else { usage.t2[p1]++; usage.t2[p2]++; }
+  recordBreak(item, usage);
+  const match = { id: uid(), table, p1, p2, breaker: item.breaker, winner: null, locked: false, elapsedSec: 0, timerRunning: false, timerStartedAt: null, w1: 0, w2: 0, blackLoss: null, awardedPts: null, extraMatch: true };
+  const resting = getActivePlayerIndices().filter(i => i !== p1 && i !== p2);
+  session.slots.push({ slotNo: session.slots.length + 1, matches: [match], resting });
+
+  state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${session.id}`, match: `${state.players[p1]} vs ${state.players[p2]}`, detail: `Dodano dodatkowy mecz 1 na 1 na ${table === 1 ? state.t1Name : state.t2Name}.` });
+  saveState('🎱 Dodano dodatkowy mecz 1 na 1');
+  renderGameTab();
+  renderStandings();
+  renderFullSchedule();
+  populateSummarySelect();
+  renderDaySummary();
+  renderHistoryAndAudit();
 }
 
 function syncConfigUI() {
@@ -1163,7 +1357,9 @@ function syncConfigUI() {
   document.getElementById('cfgSessions').value = state.sessionsCount;
   document.getElementById('cfgStartDate').value = state.startDate;
   document.getElementById('cfgInterval').value = state.intervalDays;
+  ensureActivePlayers();
   renderPlayerInputs();
+  renderPlayerManagement();
 }
 
 function renderPlayerInputs() {
@@ -1194,10 +1390,101 @@ function updateNamesOnly() {
   renderGameTab();
 }
 
+function addPlayerDuringSeason() {
+  if (isViewer) return;
+  const nameInput = document.getElementById('newPlayerName');
+  const newName = (nameInput.value || '').trim();
+  if (!newName) return alert('Wpisz imię i nazwisko nowego zawodnika.');
+  if (state.playerCount >= 6) return alert('Osiągnięto limit 6 zawodników.');
+  if (state.players.slice(0, state.playerCount).some(name => String(name).trim().toLocaleLowerCase('pl-PL') === newName.toLocaleLowerCase('pl-PL'))) {
+    return alert('Zawodnik o takiej nazwie już znajduje się na liście.');
+  }
+  if (!state.sessions || !state.sessions.length) return alert('Brak utworzonego terminarza.');
+
+  const selectedSession = Math.max(0, Math.min(state.sessions.length - 1,
+    parseInt(document.getElementById('sessionSelect').value || '0', 10)));
+  ensureActivePlayers();
+  const oldCount = state.playerCount;
+  const opponentsAtJoin = getActivePlayerIndices();
+  const newPlayerIndex = oldCount;
+  const cycles = Math.max(1, parseInt(state.cyclesPerSession, 10) || 1);
+  const firstSessionId = state.sessions[selectedSession].id;
+  const lastSessionId = state.sessions[state.sessions.length - 1].id;
+  const sessionsToUpdate = state.sessions.length - selectedSession;
+  const plannedMatches = (opponentsAtJoin.length * cycles * sessionsToUpdate);
+
+  const ok = confirm(
+    `Dodać zawodnika: ${newName}?\n\n` +
+    `Zostanie dopisany jako zawodnik nr ${newPlayerIndex + 1}.\n` +
+    `Otrzyma ${opponentsAtJoin.length * cycles} nowych meczów na każdy zjazd, ` +
+    `od zjazdu #${firstSessionId} do #${lastSessionId} ` +
+    `(${plannedMatches} meczów łącznie).\n\n` +
+    `Dotychczasowe mecze i wyniki pozostaną bez zmian.`
+  );
+  if (!ok) return;
+
+  state.players = [...state.players.slice(0, oldCount), newName];
+  state.playerCount = oldCount + 1;
+  state.activePlayers = [...Array(oldCount).keys()].map(i => isPlayerActive(i)).concat(true);
+
+  // Używamy istniejącego obciążenia stołów i rozbić, aby nowy terminarz
+  // był możliwie wyrównany względem już zaplanowanych spotkań.
+  const usage = getCurrentUsage();
+  let addedMatches = 0;
+
+  for (let sIdx = selectedSession; sIdx < state.sessions.length; sIdx++) {
+    const session = state.sessions[sIdx];
+    for (let cycle = 0; cycle < cycles; cycle++) {
+      const opponents = shuffle(opponentsAtJoin);
+      opponents.forEach(opponentIndex => {
+        const p1 = opponentIndex;
+        const p2 = newPlayerIndex;
+        const item = { p1, p2, breaker: pickFairBreaker(p1, p2, usage) };
+        const match = assignTwoTables([item], usage)[0];
+        const resting = getActivePlayerIndices().filter(i => i !== p1 && i !== p2);
+        session.slots.push({
+          slotNo: session.slots.length + 1,
+          matches: [match],
+          resting
+        });
+        addedMatches++;
+      });
+    }
+  }
+
+  state.auditLog.unshift({
+    when: new Date().toLocaleString('pl-PL'),
+    session: `Zjazd #${firstSessionId} → #${lastSessionId}`,
+    match: `Nowy zawodnik: ${newName}`,
+    detail: `Dodano zawodnika w trakcie sezonu; dopisano ${addedMatches} meczów. Wcześniejsze wyniki i terminarz zachowano.`
+  });
+
+  document.getElementById('cfgPlayersCount').value = String(state.playerCount);
+  renderPlayerInputs();
+  renderPlayerManagement();
+  nameInput.value = '';
+  saveState(`✓ Dodano ${newName}; dopisano ${addedMatches} meczów`);
+
+  const currentSessionValue = String(selectedSession);
+  populateSessionSelect();
+  document.getElementById('sessionSelect').value = currentSessionValue;
+  renderGameTab();
+  renderStandings();
+  renderFullSchedule();
+  populateSummarySelect();
+  renderDaySummary();
+  renderHistoryAndAudit();
+}
+
 function regenerateSeason() {
-  if (!confirm('Wylosować nowy terminarz?')) return;
+  if (!confirm('Wylosować nowy terminarz? Dotychczasowy terminarz i wyniki zostaną zastąpione.')) return;
   const c = parseInt(document.getElementById('cfgPlayersCount').value, 10);
+  if (!Number.isInteger(c) || c < 2 || c > 6) return alert('Liczba zawodników musi wynosić od 2 do 6.');
+  const previousActive = Array.isArray(state.activePlayers) ? state.activePlayers.slice() : [...Array(state.playerCount)].map(() => true);
+  const nextActive = [...Array(c)].map((_, i) => typeof previousActive[i] === 'boolean' ? previousActive[i] : true);
+  if (nextActive.filter(Boolean).length < 2) return alert('Do utworzenia terminarza potrzebne są co najmniej 2 aktywne osoby. Włącz dodatkowego zawodnika.');
   state.playerCount = c;
+  state.activePlayers = nextActive;
   state.players = [...Array(c).keys()].map(i => document.getElementById(`pInput_${i}`)?.value.trim() || `Gracz ${i + 1}`);
   state.cyclesPerSession = parseInt(document.getElementById('cfgCyclesPerSession').value, 10) || 1;
   state.sessionsCount = Math.max(1, parseInt(document.getElementById('cfgSessions').value, 10) || 10);
@@ -1209,6 +1496,9 @@ function regenerateSeason() {
     saveState('🎲 Wylosowano nowy terminarz');
     populateSessionSelect();
     renderGameTab();
+    renderStandings();
+    renderFullSchedule();
+    renderPlayerManagement();
   });
 }
 
@@ -1247,7 +1537,7 @@ function loadFileJSON(ev) {
 function exportCSV() {
   const { rows } = computeStandings();
   let csv = '\uFEFFPoz;Zawodnik;M;W;P;Pkt;Biale;Czarna8_Wbita;Czarna8_OdRywala;Rozbicia;Stol1;Stol2;CzasSek\n' +
-    rows.map((r, i) => `${i + 1};"${r.name}";${r.played};${r.w};${r.l};${r.pts};${r.whiteBalls};${r.blackLosses};${r.blackWins};${r.breaks};${r.t1};${r.t2};${r.estTotalSec}`).join('\n');
+    rows.map((r, i) => `${i + 1};"${r.name}${isPlayerActive(r.id) ? '' : ' (wyłączony)'}";${r.played};${r.w};${r.l};${r.pts};${r.whiteBalls};${r.blackLosses};${r.blackWins};${r.breaks};${r.t1};${r.t2};${r.estTotalSec}`).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
   a.download = 'tabela_liga.csv';
@@ -1290,6 +1580,7 @@ function showToast(msg) {
     document.getElementById('roleToggleBtn').textContent = '👑 Tryb Administratora';
   }
 
+  ensureActivePlayers();
   if (!state.sessions || !state.sessions.length) { state.sessions = createSeasonData(); saveState(null); }
   syncConfigUI();
   populateSessionSelect();
