@@ -133,15 +133,15 @@
               "p1": 0,
               "p2": 3,
               "breaker": 3,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p2",
+              "locked": true,
+              "elapsedSec": 660,
               "w1": 0,
               "w2": 1,
               "blackLoss": null,
-              "awardedPts": null,
-              "timerRunning": true,
-              "timerStartedAt": 1797361990577
+              "awardedPts": 2,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -158,15 +158,15 @@
               "p1": 1,
               "p2": 2,
               "breaker": 2,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p2",
+              "locked": true,
+              "elapsedSec": 708,
               "w1": 0,
               "w2": 1,
               "blackLoss": null,
-              "awardedPts": null,
-              "timerRunning": true,
-              "timerStartedAt": 1797362000965
+              "awardedPts": 2,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "sngua7e",
@@ -392,7 +392,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": true,
+              "timerStartedAt": 1797362893869
             }
           ],
           "resting": [
@@ -5833,6 +5835,18 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 20:25:09",
+      "session": "Zjazd #1",
+      "match": "Marek vs Grzegorz",
+      "detail": "Zapisano: Grzegorz (+2 pkt, rywal 0) | ⚪ 0:1 | czas: 11:48"
+    },
+    {
+      "when": "15.12.2026, 20:24:11",
+      "session": "Zjazd #1",
+      "match": "Rafi vs Mateusz",
+      "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:1 | czas: 11:00"
+    },
+    {
       "when": "15.12.2026, 20:11:25",
       "session": "Zjazd #1",
       "match": "Rafi vs Grzegorz",
@@ -5881,8 +5895,8 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "20:13:59",
-  "version": 36,
+  "lastSaved": "20:28:13",
+  "version": 39,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721
