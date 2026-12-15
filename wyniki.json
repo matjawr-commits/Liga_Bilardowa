@@ -1251,13 +1251,13 @@
               "p1": 0,
               "p2": 2,
               "breaker": 0,
-              "winner": "p2",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "w1": 1,
               "w2": 0,
-              "blackLoss": "p1",
-              "awardedPts": 1
+              "blackLoss": null,
+              "awardedPts": null
             }
           ],
           "resting": [
@@ -5821,6 +5821,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 19:20:01",
+      "session": "Zjazd #3",
+      "match": "Rafi vs Grzegorz",
+      "detail": "Odblokowano mecz (poprzednio: p2)"
+    },
+    {
       "when": "15.12.2026, 19:19:32",
       "session": "Zjazd #3",
       "match": "Rafi vs Grzegorz",
@@ -5851,8 +5857,8 @@
       "detail": "Wyłączono zawodnika z dalszej gry; jego wyniki zachowano."
     }
   ],
-  "lastSaved": "19:19:32",
-  "version": 46,
+  "lastSaved": "19:20:01",
+  "version": 47,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
