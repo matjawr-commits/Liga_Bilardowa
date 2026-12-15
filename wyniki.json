@@ -13,6 +13,14 @@
     "Rafał",
     "Konrad"
   ],
+  "activePlayers": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
   "cyclesPerSession": 2,
   "sessionsCount": 10,
   "startDate": "2026-12-15",
