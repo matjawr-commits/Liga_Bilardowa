@@ -1254,7 +1254,7 @@
               "winner": null,
               "locked": false,
               "elapsedSec": 0,
-              "w1": 0,
+              "w1": 1,
               "w2": 0,
               "blackLoss": null,
               "awardedPts": null
@@ -5845,8 +5845,8 @@
       "detail": "Wyłączono zawodnika z dalszej gry; jego wyniki zachowano."
     }
   ],
-  "lastSaved": "19:18:55",
-  "version": 44,
+  "lastSaved": "19:19:12",
+  "version": 45,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
