@@ -91,6 +91,34 @@
             0,
             4
           ]
+        },
+        {
+          "slotNo": 3,
+          "matches": [
+            {
+              "id": "s6jd20e",
+              "table": 1,
+              "p1": 0,
+              "p2": 1,
+              "breaker": 0,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
+              "timerRunning": false,
+              "timerStartedAt": null,
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null,
+              "awardedPts": null,
+              "extraMatch": true
+            }
+          ],
+          "resting": [
+            2,
+            3,
+            4,
+            5
+          ]
         }
       ]
     },
@@ -5889,6 +5917,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 17:06:02",
+      "session": "Zjazd #1",
+      "match": "Rafi vs Marek",
+      "detail": "Dodano dodatkowy mecz 1 na 1 na Stół 1."
+    },
+    {
       "when": "15.12.2026, 17:05:43",
       "session": "Zjazd #1 → #2",
       "match": "27 mecz(y)",
@@ -5955,8 +5989,8 @@
       "detail": "Zapisano: Konrad (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "17:05:43",
-  "version": 20,
+  "lastSaved": "17:06:02",
+  "version": 21,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797350583754
