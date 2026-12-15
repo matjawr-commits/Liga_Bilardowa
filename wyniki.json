@@ -39,15 +39,15 @@
               "p1": 2,
               "p2": 3,
               "breaker": 3,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 1,
+              "winner": "p2",
+              "locked": true,
+              "elapsedSec": 510,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null,
-              "timerRunning": true,
-              "timerStartedAt": 1797359030142
+              "awardedPts": 2,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "fz9b5zf",
@@ -5825,6 +5825,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 19:32:19",
+      "session": "Zjazd #1",
+      "match": "Grzegorz vs Mateusz",
+      "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 08:30"
+    },
+    {
       "when": "15.12.2026, 19:23:46",
       "session": "Zjazd #1",
       "match": "Grzegorz vs Mateusz",
@@ -5837,8 +5843,8 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "19:30:07",
-  "version": 16,
+  "lastSaved": "19:32:19",
+  "version": 17,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721
