@@ -6,10 +6,12 @@
   "blackWinPoints": 1,
   "playerCount": 4,
   "players": [
-    "Rafał",
+    "Rafi",
     "Marek",
     "Grzegorz",
-    "Mateusz"
+    "Mateusz",
+    "Rafał",
+    "Konrad"
   ],
   "cyclesPerSession": 2,
   "sessionsCount": 10,
@@ -2353,8 +2355,8 @@
       "detail": "Zmiana rozbijającego: Mateusz → Rafał"
     }
   ],
-  "lastSaved": "09:23:52",
-  "version": 66,
+  "lastSaved": "14:03:17",
+  "version": 67,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
