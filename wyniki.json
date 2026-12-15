@@ -187,13 +187,13 @@
               "p1": 3,
               "p2": 5,
               "breaker": 3,
-              "winner": null,
-              "locked": false,
+              "winner": "p2",
+              "locked": true,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
-              "blackLoss": null,
-              "awardedPts": null
+              "blackLoss": "p1",
+              "awardedPts": 1
             },
             {
               "id": "xutc7hp",
@@ -5795,14 +5795,20 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 15:20:25",
+      "session": "Zjazd #1",
+      "match": "Mateusz vs Konrad",
+      "detail": "Zapisano: Konrad (+1 pkt, rywal 0) [przegrana czarną bilą: Mateusz] | ⚪ 0:0 | czas: 00:00"
+    },
+    {
       "when": "15.12.2026, 15:19:40",
       "session": "Zjazd #1",
       "match": "Rafi vs Marek",
       "detail": "Dodano dodatkowy mecz 1 na 1 na Stół 1."
     }
   ],
-  "lastSaved": "15:20:05",
-  "version": 7,
+  "lastSaved": "15:20:25",
+  "version": 8,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
