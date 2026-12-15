@@ -5810,6 +5810,18 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 17:02:34",
+      "session": "Zjazd #1",
+      "match": "Marek vs Grzegorz",
+      "detail": "Zmiana rozbijającego: Grzegorz → Marek"
+    },
+    {
+      "when": "15.12.2026, 17:02:32",
+      "session": "Zjazd #1",
+      "match": "Marek vs Grzegorz",
+      "detail": "Zmiana rozbijającego: Marek → Grzegorz"
+    },
+    {
       "when": "15.12.2026, 17:02:29",
       "session": "Zjazd #1",
       "match": "Marek vs Grzegorz",
@@ -5852,8 +5864,8 @@
       "detail": "Zapisano: Konrad (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "17:02:29",
-  "version": 13,
+  "lastSaved": "17:02:34",
+  "version": 15,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
