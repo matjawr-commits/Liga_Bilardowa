@@ -14,7 +14,7 @@
     "Konrad"
   ],
   "activePlayers": [
-    false,
+    true,
     true,
     true,
     true,
@@ -5921,6 +5921,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 19:16:23",
+      "session": "Uczestnicy ligi",
+      "match": "Rafi",
+      "detail": "Ponownie włączono zawodnika do gry."
+    },
+    {
       "when": "15.12.2026, 17:07:38",
       "session": "Uczestnicy ligi",
       "match": "Rafi",
@@ -6011,8 +6017,8 @@
       "detail": "Zapisano: Konrad (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "19:15:31",
-  "version": 33,
+  "lastSaved": "19:16:23",
+  "version": 34,
   "clockRunning": false,
   "clockRemainingSec": 2853,
   "clockStartedAt": null
