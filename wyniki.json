@@ -53,13 +53,13 @@
               "p1": 0,
               "p2": 5,
               "breaker": 5,
-              "winner": null,
-              "locked": false,
+              "winner": "p2",
+              "locked": true,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": 3
             }
           ],
           "resting": [
@@ -5806,9 +5806,16 @@
       ]
     }
   ],
-  "auditLog": [],
-  "lastSaved": "15:30:46",
-  "version": 2,
+  "auditLog": [
+    {
+      "when": "15.12.2026, 17:00:50",
+      "session": "Zjazd #1",
+      "match": "Rafi vs Konrad",
+      "detail": "Zapisano: Konrad (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
+    }
+  ],
+  "lastSaved": "17:00:50",
+  "version": 3,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
