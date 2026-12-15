@@ -90,15 +90,15 @@
               "p1": 1,
               "p2": 2,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p2",
+              "locked": true,
+              "elapsedSec": 16,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null,
-              "timerRunning": true,
-              "timerStartedAt": 1797350543236
+              "awardedPts": 3,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5810,6 +5810,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 17:02:40",
+      "session": "Zjazd #1",
+      "match": "Marek vs Grzegorz",
+      "detail": "Zapisano: Grzegorz (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:16"
+    },
+    {
       "when": "15.12.2026, 17:02:34",
       "session": "Zjazd #1",
       "match": "Marek vs Grzegorz",
@@ -5864,8 +5870,8 @@
       "detail": "Zapisano: Konrad (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "17:02:34",
-  "version": 15,
+  "lastSaved": "17:02:40",
+  "version": 16,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
