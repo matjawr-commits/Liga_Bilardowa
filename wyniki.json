@@ -18,7 +18,7 @@
     true,
     true,
     true,
-    true,
+    false,
     false
   ],
   "cyclesPerSession": 2,
@@ -5821,15 +5821,21 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 19:17:57",
+      "session": "Uczestnicy ligi",
+      "match": "Rafał",
+      "detail": "Wyłączono zawodnika z dalszej gry; jego wyniki zachowano."
+    },
+    {
       "when": "15.12.2026, 19:17:53",
       "session": "Uczestnicy ligi",
       "match": "Konrad",
       "detail": "Wyłączono zawodnika z dalszej gry; jego wyniki zachowano."
     }
   ],
-  "lastSaved": "19:17:53",
-  "version": 40,
+  "lastSaved": "19:18:05",
+  "version": 42,
   "clockRunning": false,
-  "clockRemainingSec": 2853,
+  "clockRemainingSec": 10800,
   "clockStartedAt": null
 }
