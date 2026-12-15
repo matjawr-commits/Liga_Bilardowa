@@ -1312,15 +1312,15 @@
               "p1": 2,
               "p2": 3,
               "breaker": 2,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p1",
+              "locked": true,
+              "elapsedSec": 9,
               "w1": 0,
               "w2": 0,
-              "blackLoss": null,
-              "awardedPts": null,
-              "timerRunning": true,
-              "timerStartedAt": 1797350799634
+              "blackLoss": "p2",
+              "awardedPts": 1,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5921,6 +5921,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 17:06:49",
+      "session": "Zjazd #3",
+      "match": "Grzegorz vs Mateusz",
+      "detail": "Zapisano: Grzegorz (+1 pkt, rywal 0) [przegrana czarną bilą: Mateusz] | ⚪ 0:0 | czas: 00:09"
+    },
+    {
       "when": "15.12.2026, 17:06:02",
       "session": "Zjazd #1",
       "match": "Rafi vs Marek",
@@ -5993,8 +5999,8 @@
       "detail": "Zapisano: Konrad (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "17:06:39",
-  "version": 23,
+  "lastSaved": "17:06:49",
+  "version": 24,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797350583754
