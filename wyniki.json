@@ -127,13 +127,13 @@
               "p1": 0,
               "p2": 2,
               "breaker": 0,
-              "winner": null,
-              "locked": false,
+              "winner": "p1",
+              "locked": true,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
-              "blackLoss": null,
-              "awardedPts": null
+              "blackLoss": "p2",
+              "awardedPts": 1
             }
           ],
           "resting": [
@@ -5795,6 +5795,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 15:25:54",
+      "session": "Zjazd #1",
+      "match": "Rafi vs Grzegorz",
+      "detail": "Zapisano: Rafi (+1 pkt, rywal 0) [przegrana czarną bilą: Grzegorz] | ⚪ 0:0 | czas: 00:00"
+    },
+    {
       "when": "15.12.2026, 15:25:44",
       "session": "Zjazd #1",
       "match": "Marek vs Rafał",
@@ -5819,8 +5825,8 @@
       "detail": "Dodano dodatkowy mecz 1 na 1 na Stół 1."
     }
   ],
-  "lastSaved": "15:25:44",
-  "version": 11,
+  "lastSaved": "15:25:54",
+  "version": 12,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
