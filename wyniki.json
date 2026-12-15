@@ -39,13 +39,13 @@
               "p1": 1,
               "p2": 3,
               "breaker": 3,
-              "winner": "p1",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "w1": 1,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": 3
+              "awardedPts": null
             },
             {
               "id": "get5aoc",
@@ -53,13 +53,13 @@
               "p1": 0,
               "p2": 5,
               "breaker": 5,
-              "winner": "p1",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "w1": 1,
               "w2": 1,
-              "blackLoss": "p2",
-              "awardedPts": 1
+              "blackLoss": null,
+              "awardedPts": null
             }
           ],
           "resting": [
@@ -5812,6 +5812,18 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 17:04:49",
+      "session": "Zjazd #1",
+      "match": "Rafi vs Konrad",
+      "detail": "Odblokowano mecz (poprzednio: p1)"
+    },
+    {
+      "when": "15.12.2026, 17:04:43",
+      "session": "Zjazd #1",
+      "match": "Marek vs Mateusz",
+      "detail": "Odblokowano mecz (poprzednio: p1)"
+    },
+    {
       "when": "15.12.2026, 17:02:40",
       "session": "Zjazd #1",
       "match": "Marek vs Grzegorz",
@@ -5872,8 +5884,8 @@
       "detail": "Zapisano: Konrad (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "17:03:03",
-  "version": 18,
+  "lastSaved": "17:04:49",
+  "version": 20,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797350583754
