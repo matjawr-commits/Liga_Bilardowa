@@ -29,13 +29,13 @@
               "p1": 2,
               "p2": 3,
               "breaker": 2,
-              "winner": "p2",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
-              "blackLoss": "p1",
-              "awardedPts": 1
+              "blackLoss": null,
+              "awardedPts": null
             },
             {
               "id": "gq08c1m",
@@ -2119,6 +2119,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 09:22:56",
+      "session": "Zjazd #1",
+      "match": "Grzegorz vs Mateusz",
+      "detail": "Odblokowano mecz (poprzednio: p2)"
+    },
+    {
       "when": "14.12.2026, 14:21:23",
       "session": "Zjazd #1",
       "match": "Mateusz vs Marek",
@@ -2341,8 +2347,8 @@
       "detail": "Zmiana rozbijającego: Mateusz → Rafał"
     }
   ],
-  "lastSaved": "14:21:23",
-  "version": 63,
+  "lastSaved": "09:22:56",
+  "version": 64,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
