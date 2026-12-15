@@ -14,7 +14,7 @@
     "Konrad"
   ],
   "activePlayers": [
-    true,
+    false,
     true,
     true,
     true,
@@ -1298,13 +1298,13 @@
               "breaker": 4,
               "winner": null,
               "locked": false,
-              "elapsedSec": 0,
+              "elapsedSec": 63,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
               "awardedPts": null,
-              "timerRunning": true,
-              "timerStartedAt": 1797350795167
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "h8kzto8",
@@ -5921,6 +5921,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 17:07:38",
+      "session": "Uczestnicy ligi",
+      "match": "Rafi",
+      "detail": "Wyłączono zawodnika z dalszej gry; jego wyniki zachowano."
+    },
+    {
       "when": "15.12.2026, 17:06:57",
       "session": "Zjazd #3",
       "match": "Grzegorz vs Mateusz",
@@ -6005,8 +6011,8 @@
       "detail": "Zapisano: Konrad (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "17:07:24",
-  "version": 30,
+  "lastSaved": "17:07:38",
+  "version": 31,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797350583754
