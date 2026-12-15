@@ -57,13 +57,13 @@
               "breaker": 0,
               "winner": null,
               "locked": false,
-              "elapsedSec": 0,
+              "elapsedSec": 2,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
               "awardedPts": null,
               "timerRunning": true,
-              "timerStartedAt": 1797358989889
+              "timerStartedAt": 1797359004555
             }
           ],
           "resting": [
@@ -5824,8 +5824,8 @@
     }
   ],
   "auditLog": [],
-  "lastSaved": "19:23:09",
-  "version": 8,
+  "lastSaved": "19:23:24",
+  "version": 10,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721
