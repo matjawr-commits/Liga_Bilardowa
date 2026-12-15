@@ -158,7 +158,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": true,
+              "timerStartedAt": 1797350574691
             },
             {
               "id": "n0jnnzb",
@@ -5870,8 +5872,8 @@
       "detail": "Zapisano: Konrad (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "17:02:40",
-  "version": 16,
+  "lastSaved": "17:02:54",
+  "version": 17,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
