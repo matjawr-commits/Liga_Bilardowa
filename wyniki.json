@@ -4,7 +4,7 @@
   "t2Name": "Stół 2",
   "winPoints": 3,
   "blackWinPoints": 1,
-  "playerCount": 4,
+  "playerCount": 6,
   "players": [
     "Rafi",
     "Marek",
@@ -2120,8 +2120,8 @@
     }
   ],
   "auditLog": [],
-  "lastSaved": "14:04:34",
-  "version": 2,
+  "lastSaved": "14:04:38",
+  "version": 3,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
