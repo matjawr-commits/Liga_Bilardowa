@@ -53,13 +53,13 @@
               "p1": 0,
               "p2": 4,
               "breaker": 0,
-              "winner": null,
-              "locked": false,
+              "winner": "p2",
+              "locked": true,
               "elapsedSec": 0,
               "w1": 1,
               "w2": 0,
-              "blackLoss": null,
-              "awardedPts": null
+              "blackLoss": "p1",
+              "awardedPts": 1
             }
           ],
           "resting": [
@@ -113,13 +113,13 @@
               "p1": 1,
               "p2": 4,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
+              "winner": "p1",
+              "locked": true,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": 3
             },
             {
               "id": "ml5x2f4",
@@ -5795,6 +5795,18 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 15:25:44",
+      "session": "Zjazd #1",
+      "match": "Marek vs Rafał",
+      "detail": "Zapisano: Marek (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
+    },
+    {
+      "when": "15.12.2026, 15:20:34",
+      "session": "Zjazd #1",
+      "match": "Rafi vs Rafał",
+      "detail": "Zapisano: Rafał (+1 pkt, rywal 0) [przegrana czarną bilą: Rafi] | ⚪ 1:0 | czas: 00:00"
+    },
+    {
       "when": "15.12.2026, 15:20:25",
       "session": "Zjazd #1",
       "match": "Mateusz vs Konrad",
@@ -5807,8 +5819,8 @@
       "detail": "Dodano dodatkowy mecz 1 na 1 na Stół 1."
     }
   ],
-  "lastSaved": "15:20:32",
-  "version": 9,
+  "lastSaved": "15:25:44",
+  "version": 11,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
