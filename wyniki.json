@@ -80,15 +80,15 @@
               "p1": 1,
               "p2": 3,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 1,
+              "winner": "p2",
+              "locked": true,
+              "elapsedSec": 341,
               "w1": 0,
               "w2": 2,
               "blackLoss": null,
-              "awardedPts": null,
-              "timerRunning": true,
-              "timerStartedAt": 1797360877170
+              "awardedPts": 2,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "uyn3ipl",
@@ -5829,6 +5829,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 20:00:17",
+      "session": "Zjazd #1",
+      "match": "Marek vs Mateusz",
+      "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:2 | czas: 05:41"
+    },
+    {
       "when": "15.12.2026, 19:45:11",
       "session": "Uczestnicy ligi",
       "match": "Konrad",
@@ -5865,8 +5871,8 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "19:56:32",
-  "version": 30,
+  "lastSaved": "20:00:17",
+  "version": 31,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721
