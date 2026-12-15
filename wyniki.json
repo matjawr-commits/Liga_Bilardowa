@@ -1316,7 +1316,7 @@
               "locked": false,
               "elapsedSec": 9,
               "w1": 0,
-              "w2": 0,
+              "w2": 1,
               "blackLoss": null,
               "awardedPts": null,
               "timerRunning": false,
@@ -6005,8 +6005,8 @@
       "detail": "Zapisano: Konrad (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "17:06:57",
-  "version": 25,
+  "lastSaved": "17:07:02",
+  "version": 26,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797350583754
