@@ -631,15 +631,15 @@
               "p1": 0,
               "p2": 1,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p2",
+              "locked": true,
+              "elapsedSec": 1016,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null,
-              "timerRunning": true,
-              "timerStartedAt": 1797365901063
+              "awardedPts": 2,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "kxfqnvh",
@@ -5951,6 +5951,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 21:35:17",
+      "session": "Zjazd #1",
+      "match": "Rafi vs Marek",
+      "detail": "Zapisano: Marek (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 16:56"
+    },
+    {
       "when": "15.12.2026, 21:30:02",
       "session": "Zjazd #1",
       "match": "Grzegorz vs Mateusz",
@@ -6059,8 +6065,8 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "21:30:02",
-  "version": 62,
+  "lastSaved": "21:35:17",
+  "version": 63,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721
