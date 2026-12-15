@@ -45,7 +45,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "neh709v",
@@ -53,13 +55,15 @@
               "p1": 0,
               "p2": 4,
               "breaker": 0,
-              "winner": "p2",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
-              "w1": 1,
+              "w1": 0,
               "w2": 0,
-              "blackLoss": "p1",
-              "awardedPts": 1
+              "blackLoss": null,
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -82,7 +86,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "0o9ngjz",
@@ -96,7 +102,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -113,13 +121,15 @@
               "p1": 1,
               "p2": 4,
               "breaker": 1,
-              "winner": "p1",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": 3
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "ml5x2f4",
@@ -127,13 +137,15 @@
               "p1": 0,
               "p2": 2,
               "breaker": 0,
-              "winner": "p1",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
-              "blackLoss": "p2",
-              "awardedPts": 1
+              "blackLoss": null,
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -156,7 +168,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "nr1e01u",
@@ -170,7 +184,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -187,13 +203,15 @@
               "p1": 3,
               "p2": 5,
               "breaker": 3,
-              "winner": "p2",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
-              "blackLoss": "p1",
-              "awardedPts": 1
+              "blackLoss": null,
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "xutc7hp",
@@ -207,7 +225,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -230,7 +250,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "ose7a37",
@@ -244,7 +266,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -267,7 +291,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -292,7 +318,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "vbmodg9",
@@ -306,7 +334,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -329,7 +359,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "5od9ewm",
@@ -343,7 +375,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -366,7 +400,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "ikvyjvs",
@@ -380,7 +416,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -403,7 +441,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "et8w2ra",
@@ -417,7 +457,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -440,7 +482,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "mhf1aad",
@@ -454,7 +498,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -477,7 +523,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "v6705ip",
@@ -491,7 +539,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -514,7 +564,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "evlqqzx",
@@ -528,7 +580,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -551,7 +605,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "wirbk81",
@@ -565,7 +621,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -588,7 +646,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -619,7 +679,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "ps2r0sw",
@@ -633,7 +695,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -656,7 +720,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "zel0eky",
@@ -670,7 +736,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -693,7 +761,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "7tub7oc",
@@ -707,7 +777,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -730,7 +802,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "z1e3x2j",
@@ -744,7 +818,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -767,7 +843,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "vlbml0m",
@@ -781,7 +859,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -804,7 +884,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "kh9zegk",
@@ -818,7 +900,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -841,7 +925,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "1eqgak0",
@@ -855,7 +941,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -878,7 +966,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -903,7 +993,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "0st7xjh",
@@ -917,7 +1009,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -940,7 +1034,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "4hqkjbq",
@@ -954,7 +1050,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -977,7 +1075,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "cn662ls",
@@ -991,7 +1091,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1014,7 +1116,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "fun39hr",
@@ -1028,7 +1132,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1051,7 +1157,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "ynrtaf6",
@@ -1065,7 +1173,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1088,7 +1198,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "ocgb5b6",
@@ -1102,7 +1214,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1125,7 +1239,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "35coxcd",
@@ -1139,7 +1255,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1162,7 +1280,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1193,7 +1313,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "5o6gw4q",
@@ -1207,7 +1329,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1230,7 +1354,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "00iulfn",
@@ -1244,7 +1370,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1267,7 +1395,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "ezub756",
@@ -1281,7 +1411,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1304,7 +1436,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "9udl5xz",
@@ -1318,7 +1452,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1341,7 +1477,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "4now3cv",
@@ -1355,7 +1493,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1378,7 +1518,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "jraed1z",
@@ -1392,7 +1534,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1415,7 +1559,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "1jwgskz",
@@ -1429,7 +1575,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1452,7 +1600,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1477,7 +1627,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "j43rp6k",
@@ -1491,7 +1643,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1514,7 +1668,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "7k9ljqm",
@@ -1528,7 +1684,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1551,7 +1709,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "m7v5pu2",
@@ -1565,7 +1725,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1588,7 +1750,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "2mnfd26",
@@ -1602,7 +1766,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1625,7 +1791,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "2bvviqb",
@@ -1639,7 +1807,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1662,7 +1832,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "u0514sy",
@@ -1676,7 +1848,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1699,7 +1873,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "bboe1ze",
@@ -1713,7 +1889,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1736,7 +1914,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1767,7 +1947,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "8irha5s",
@@ -1781,7 +1963,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1804,7 +1988,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "g5qxdhj",
@@ -1818,7 +2004,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1841,7 +2029,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "yjdl1ao",
@@ -1855,7 +2045,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1878,7 +2070,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "6ngozhl",
@@ -1892,7 +2086,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1915,7 +2111,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "jwxhenz",
@@ -1929,7 +2127,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1952,7 +2152,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "7e30rif",
@@ -1966,7 +2168,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1989,7 +2193,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "qqmtmz9",
@@ -2003,7 +2209,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2026,7 +2234,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2051,7 +2261,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "oo47ahz",
@@ -2065,7 +2277,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2088,7 +2302,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "rpr6u7m",
@@ -2102,7 +2318,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2125,7 +2343,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "dh7drdo",
@@ -2139,7 +2359,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2162,7 +2384,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "tdf2akd",
@@ -2176,7 +2400,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2199,7 +2425,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "73r0jka",
@@ -2213,7 +2441,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2236,7 +2466,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "ox376sy",
@@ -2250,7 +2482,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2273,7 +2507,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "pqean4r",
@@ -2287,7 +2523,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2310,7 +2548,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2341,7 +2581,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "zabhv6f",
@@ -2355,7 +2597,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2378,7 +2622,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "susym3e",
@@ -2392,7 +2638,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2415,7 +2663,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "3c6zrfo",
@@ -2429,7 +2679,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2452,7 +2704,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "u58tqeq",
@@ -2466,7 +2720,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2489,7 +2745,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "2somekw",
@@ -2503,7 +2761,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2526,7 +2786,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "gez7itx",
@@ -2540,7 +2802,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2563,7 +2827,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "gujoapt",
@@ -2577,7 +2843,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2600,7 +2868,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2625,7 +2895,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "465abfr",
@@ -2639,7 +2911,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2662,7 +2936,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "jo3jqw9",
@@ -2676,7 +2952,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2699,7 +2977,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "8wwbe60",
@@ -2713,7 +2993,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2736,7 +3018,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "sb52mb0",
@@ -2750,7 +3034,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2773,7 +3059,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "lzwc26h",
@@ -2787,7 +3075,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2810,7 +3100,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "480n449",
@@ -2824,7 +3116,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2847,7 +3141,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "k848oei",
@@ -2861,7 +3157,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2884,7 +3182,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2915,7 +3215,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "7tkfays",
@@ -2929,7 +3231,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2952,7 +3256,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "l3jou9u",
@@ -2966,7 +3272,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -2989,7 +3297,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "8dnsw1d",
@@ -3003,7 +3313,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3026,7 +3338,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "wlm3mum",
@@ -3040,7 +3354,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3063,7 +3379,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "9n4mgoy",
@@ -3077,7 +3395,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3100,7 +3420,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "v23656j",
@@ -3114,7 +3436,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3137,7 +3461,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3162,7 +3488,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3187,7 +3515,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3212,7 +3542,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "c90ahu7",
@@ -3226,7 +3558,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3249,7 +3583,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "paxtnye",
@@ -3263,7 +3599,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3286,7 +3624,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "0dtvwmw",
@@ -3300,7 +3640,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3323,7 +3665,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "y6y62da",
@@ -3337,7 +3681,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3360,7 +3706,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "ltvvuvl",
@@ -3374,7 +3722,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3397,7 +3747,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "p44vml8",
@@ -3411,7 +3763,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3434,7 +3788,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "y78n44e",
@@ -3448,7 +3804,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3471,7 +3829,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3502,7 +3862,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "g3opm3u",
@@ -3516,7 +3878,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3539,7 +3903,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "0dqjdkx",
@@ -3553,7 +3919,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3576,7 +3944,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "fvfvwyf",
@@ -3590,7 +3960,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3613,7 +3985,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "y80jx0u",
@@ -3627,7 +4001,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3650,7 +4026,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "vpz76kb",
@@ -3664,7 +4042,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3687,7 +4067,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3712,7 +4094,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "j0dkfct",
@@ -3726,7 +4110,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3749,7 +4135,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3774,7 +4162,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3799,7 +4189,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "osp4q19",
@@ -3813,7 +4205,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3836,7 +4230,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "941hgrn",
@@ -3850,7 +4246,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3873,7 +4271,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "rocntck",
@@ -3887,7 +4287,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3910,7 +4312,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "ckbsaq5",
@@ -3924,7 +4328,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3947,7 +4353,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "lsy37ca",
@@ -3961,7 +4369,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -3984,7 +4394,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "xvo6n5c",
@@ -3998,7 +4410,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4021,7 +4435,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "cy4e8jx",
@@ -4035,7 +4451,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4058,7 +4476,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4089,7 +4509,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "tu2o7dh",
@@ -4103,7 +4525,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4126,7 +4550,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "hx4z13i",
@@ -4140,7 +4566,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4163,7 +4591,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "zot7p1l",
@@ -4177,7 +4607,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4200,7 +4632,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "vh5fze5",
@@ -4214,7 +4648,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4237,7 +4673,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "miayg2o",
@@ -4251,7 +4689,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4274,7 +4714,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "h7acl8h",
@@ -4288,7 +4730,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4311,7 +4755,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "i8l8yfs",
@@ -4325,7 +4771,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4348,7 +4796,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4373,7 +4823,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "rn2mz0s",
@@ -4387,7 +4839,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4410,7 +4864,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "tkaphsr",
@@ -4424,7 +4880,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4447,7 +4905,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "azab6hh",
@@ -4461,7 +4921,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4484,7 +4946,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "pn9qj3w",
@@ -4498,7 +4962,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4521,7 +4987,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "rxc5gjy",
@@ -4535,7 +5003,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4558,7 +5028,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "8141qhw",
@@ -4572,7 +5044,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4595,7 +5069,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "46y9tub",
@@ -4609,7 +5085,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4632,7 +5110,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4663,7 +5143,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "lqk2smd",
@@ -4677,7 +5159,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4700,7 +5184,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "r6evmz3",
@@ -4714,7 +5200,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4737,7 +5225,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "kdk7hjt",
@@ -4751,7 +5241,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4774,7 +5266,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "irdrje5",
@@ -4788,7 +5282,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4811,7 +5307,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "rjvf0vh",
@@ -4825,7 +5323,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4848,7 +5348,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "jer8c62",
@@ -4862,7 +5364,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4885,7 +5389,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4910,7 +5416,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "beazr4i",
@@ -4924,7 +5432,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4947,7 +5457,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "xhgzogc",
@@ -4961,7 +5473,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -4984,7 +5498,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "8jp3jbt",
@@ -4998,7 +5514,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5021,7 +5539,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "wlepmf5",
@@ -5035,7 +5555,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5058,7 +5580,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "rwxbwe2",
@@ -5072,7 +5596,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5095,7 +5621,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "30jn97i",
@@ -5109,7 +5637,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5132,7 +5662,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "6eafdf9",
@@ -5146,7 +5678,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5169,7 +5703,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "ujida2l",
@@ -5183,7 +5719,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5206,7 +5744,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5237,7 +5777,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "7sox2ra",
@@ -5251,7 +5793,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5274,7 +5818,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "uqac5f3",
@@ -5288,7 +5834,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5311,7 +5859,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "zk8089h",
@@ -5325,7 +5875,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5348,7 +5900,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "xjtgsga",
@@ -5362,7 +5916,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5385,7 +5941,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "76zxq8k",
@@ -5399,7 +5957,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5422,7 +5982,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "yntoevl",
@@ -5436,7 +5998,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5459,7 +6023,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "kqo00s6",
@@ -5473,7 +6039,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5496,7 +6064,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5521,7 +6091,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "yxban2x",
@@ -5535,7 +6107,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5558,7 +6132,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "of8zfud",
@@ -5572,7 +6148,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5595,7 +6173,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "gvsix4c",
@@ -5609,7 +6189,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5632,7 +6214,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "8v1mnk8",
@@ -5646,7 +6230,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5669,7 +6255,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "cotrhke",
@@ -5683,7 +6271,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5706,7 +6296,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "xim8h87",
@@ -5720,7 +6312,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5743,7 +6337,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "k6d7ptq",
@@ -5757,7 +6353,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5780,7 +6378,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -5793,40 +6393,9 @@
       ]
     }
   ],
-  "auditLog": [
-    {
-      "when": "15.12.2026, 15:25:54",
-      "session": "Zjazd #1",
-      "match": "Rafi vs Grzegorz",
-      "detail": "Zapisano: Rafi (+1 pkt, rywal 0) [przegrana czarną bilą: Grzegorz] | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "15.12.2026, 15:25:44",
-      "session": "Zjazd #1",
-      "match": "Marek vs Rafał",
-      "detail": "Zapisano: Marek (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "15.12.2026, 15:20:34",
-      "session": "Zjazd #1",
-      "match": "Rafi vs Rafał",
-      "detail": "Zapisano: Rafał (+1 pkt, rywal 0) [przegrana czarną bilą: Rafi] | ⚪ 1:0 | czas: 00:00"
-    },
-    {
-      "when": "15.12.2026, 15:20:25",
-      "session": "Zjazd #1",
-      "match": "Mateusz vs Konrad",
-      "detail": "Zapisano: Konrad (+1 pkt, rywal 0) [przegrana czarną bilą: Mateusz] | ⚪ 0:0 | czas: 00:00"
-    },
-    {
-      "when": "15.12.2026, 15:19:40",
-      "session": "Zjazd #1",
-      "match": "Rafi vs Marek",
-      "detail": "Dodano dodatkowy mecz 1 na 1 na Stół 1."
-    }
-  ],
-  "lastSaved": "15:25:54",
-  "version": 12,
+  "auditLog": [],
+  "lastSaved": "15:30:41",
+  "version": 13,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
