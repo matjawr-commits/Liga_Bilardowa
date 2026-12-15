@@ -84,11 +84,11 @@
               "locked": false,
               "elapsedSec": 1,
               "w1": 0,
-              "w2": 0,
+              "w2": 1,
               "blackLoss": null,
               "awardedPts": null,
-              "timerRunning": false,
-              "timerStartedAt": null
+              "timerRunning": true,
+              "timerStartedAt": 1797360877170
             },
             {
               "id": "uyn3ipl",
@@ -5865,8 +5865,8 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "19:50:39",
-  "version": 27,
+  "lastSaved": "19:54:46",
+  "version": 29,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721
