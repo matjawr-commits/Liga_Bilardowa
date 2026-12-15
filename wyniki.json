@@ -39,13 +39,13 @@
               "p1": 1,
               "p2": 3,
               "breaker": 3,
-              "winner": null,
-              "locked": false,
+              "winner": "p1",
+              "locked": true,
               "elapsedSec": 0,
               "w1": 1,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": 3
             },
             {
               "id": "get5aoc",
@@ -5808,6 +5808,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 17:02:07",
+      "session": "Zjazd #1",
+      "match": "Marek vs Mateusz",
+      "detail": "Zapisano: Marek (+3 pkt, rywal 0) | ⚪ 1:0 | czas: 00:00"
+    },
+    {
       "when": "15.12.2026, 17:01:58",
       "session": "Zjazd #1",
       "match": "Rafi vs Konrad",
@@ -5838,8 +5844,8 @@
       "detail": "Zapisano: Konrad (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "17:02:04",
-  "version": 10,
+  "lastSaved": "17:02:07",
+  "version": 11,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
