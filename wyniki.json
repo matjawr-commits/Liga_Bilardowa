@@ -335,15 +335,15 @@
               "p1": 1,
               "p2": 2,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p2",
+              "locked": true,
+              "elapsedSec": 924,
               "w1": 0,
               "w2": 0,
-              "blackLoss": null,
-              "awardedPts": null,
-              "timerRunning": true,
-              "timerStartedAt": 1797363731704
+              "blackLoss": "p1",
+              "awardedPts": 1,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "0sq3ga8",
@@ -464,13 +464,15 @@
               "p1": 1,
               "p2": 3,
               "breaker": 3,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p2",
+              "locked": true,
+              "elapsedSec": 612,
               "w1": 0,
-              "w2": 0,
+              "w2": 1,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": 2,
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -565,13 +567,15 @@
               "p1": 0,
               "p2": 2,
               "breaker": 0,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p2",
+              "locked": true,
+              "elapsedSec": 725,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": 2,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "jbrfenb",
@@ -617,6 +621,112 @@
             3,
             5
           ]
+        },
+        {
+          "slotNo": 17,
+          "matches": [
+            {
+              "id": "lkqo6ej",
+              "table": 1,
+              "p1": 0,
+              "p2": 1,
+              "breaker": 1,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null,
+              "awardedPts": null,
+              "timerRunning": true,
+              "timerStartedAt": 1797365901063
+            },
+            {
+              "id": "kxfqnvh",
+              "table": 2,
+              "p1": 2,
+              "p2": 3,
+              "breaker": 3,
+              "winner": "p1",
+              "locked": true,
+              "elapsedSec": 622,
+              "w1": 1,
+              "w2": 1,
+              "blackLoss": null,
+              "awardedPts": 2,
+              "timerRunning": false,
+              "timerStartedAt": null
+            }
+          ],
+          "resting": []
+        },
+        {
+          "slotNo": 18,
+          "matches": [
+            {
+              "id": "iw7367f",
+              "table": 1,
+              "p1": 2,
+              "p2": 1,
+              "breaker": 2,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null,
+              "awardedPts": null
+            },
+            {
+              "id": "f2sux92",
+              "table": 2,
+              "p1": 3,
+              "p2": 0,
+              "breaker": 0,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null,
+              "awardedPts": null
+            }
+          ],
+          "resting": []
+        },
+        {
+          "slotNo": 19,
+          "matches": [
+            {
+              "id": "ntcu6zi",
+              "table": 1,
+              "p1": 2,
+              "p2": 0,
+              "breaker": 0,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null,
+              "awardedPts": null
+            },
+            {
+              "id": "w4tzqsp",
+              "table": 2,
+              "p1": 1,
+              "p2": 3,
+              "breaker": 3,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null,
+              "awardedPts": null
+            }
+          ],
+          "resting": []
         }
       ]
     },
@@ -5841,6 +5951,36 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 21:30:02",
+      "session": "Zjazd #1",
+      "match": "Grzegorz vs Mateusz",
+      "detail": "Zapisano: Grzegorz (+2 pkt, rywal 0) | ⚪ 1:1 | czas: 10:22"
+    },
+    {
+      "when": "15.12.2026, 21:11:48",
+      "session": "Zjazd #1",
+      "match": "Rafi vs Grzegorz",
+      "detail": "Zapisano: Grzegorz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 12:05"
+    },
+    {
+      "when": "15.12.2026, 21:10:57",
+      "session": "Zjazd #1",
+      "match": "Zjazd",
+      "detail": "Dodano rundę (+3 kolejek)"
+    },
+    {
+      "when": "15.12.2026, 21:10:06",
+      "session": "Zjazd #1",
+      "match": "Marek vs Mateusz",
+      "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:1 | czas: 10:12"
+    },
+    {
+      "when": "15.12.2026, 20:57:36",
+      "session": "Zjazd #1",
+      "match": "Marek vs Grzegorz",
+      "detail": "Zapisano: Grzegorz (+1 pkt, rywal 0) [przegrana czarną bilą: Marek] | ⚪ 0:0 | czas: 15:24"
+    },
+    {
       "when": "15.12.2026, 20:54:26",
       "session": "Zjazd #1",
       "match": "Rafi vs Mateusz",
@@ -5919,8 +6059,8 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "20:54:26",
-  "version": 50,
+  "lastSaved": "21:30:02",
+  "version": 62,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721
