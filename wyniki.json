@@ -1312,13 +1312,13 @@
               "p1": 2,
               "p2": 3,
               "breaker": 2,
-              "winner": "p1",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 9,
               "w1": 0,
               "w2": 0,
-              "blackLoss": "p2",
-              "awardedPts": 1,
+              "blackLoss": null,
+              "awardedPts": null,
               "timerRunning": false,
               "timerStartedAt": null
             }
@@ -5921,6 +5921,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 17:06:57",
+      "session": "Zjazd #3",
+      "match": "Grzegorz vs Mateusz",
+      "detail": "Odblokowano mecz (poprzednio: p1)"
+    },
+    {
       "when": "15.12.2026, 17:06:49",
       "session": "Zjazd #3",
       "match": "Grzegorz vs Mateusz",
@@ -5999,8 +6005,8 @@
       "detail": "Zapisano: Konrad (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "17:06:49",
-  "version": 24,
+  "lastSaved": "17:06:57",
+  "version": 25,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797350583754
