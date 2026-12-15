@@ -597,6 +597,34 @@
             4,
             5
           ]
+        },
+        {
+          "slotNo": 17,
+          "matches": [
+            {
+              "id": "j4ro1p1",
+              "table": 1,
+              "p1": 0,
+              "p2": 1,
+              "breaker": 0,
+              "winner": null,
+              "locked": false,
+              "elapsedSec": 0,
+              "timerRunning": false,
+              "timerStartedAt": null,
+              "w1": 0,
+              "w2": 0,
+              "blackLoss": null,
+              "awardedPts": null,
+              "extraMatch": true
+            }
+          ],
+          "resting": [
+            2,
+            3,
+            4,
+            5
+          ]
         }
       ]
     },
@@ -5806,9 +5834,16 @@
       ]
     }
   ],
-  "auditLog": [],
-  "lastSaved": "14:04:40",
-  "version": 4,
+  "auditLog": [
+    {
+      "when": "15.12.2026, 15:19:40",
+      "session": "Zjazd #1",
+      "match": "Rafi vs Marek",
+      "detail": "Dodano dodatkowy mecz 1 na 1 na Stół 1."
+    }
+  ],
+  "lastSaved": "15:19:40",
+  "version": 5,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
