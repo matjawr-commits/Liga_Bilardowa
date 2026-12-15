@@ -59,7 +59,7 @@
               "locked": false,
               "elapsedSec": 6,
               "w1": 1,
-              "w2": 2,
+              "w2": 3,
               "blackLoss": null,
               "awardedPts": null,
               "timerRunning": true,
@@ -5843,8 +5843,8 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "19:40:36",
-  "version": 19,
+  "lastSaved": "19:43:32",
+  "version": 20,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721
