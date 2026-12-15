@@ -2,7 +2,7 @@
   "leagueName": "Liga Bilardowa — 2 Stoły",
   "t1Name": "Stół 1",
   "t2Name": "Stół 2",
-  "winPoints": 3,
+  "winPoints": 2,
   "blackWinPoints": 1,
   "playerCount": 6,
   "players": [
@@ -5857,8 +5857,8 @@
       "detail": "Wyłączono zawodnika z dalszej gry; jego wyniki zachowano."
     }
   ],
-  "lastSaved": "19:20:01",
-  "version": 47,
+  "lastSaved": "19:20:48",
+  "version": 48,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
