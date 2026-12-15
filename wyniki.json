@@ -631,13 +631,13 @@
               "p1": 0,
               "p2": 1,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
+              "winner": "p2",
+              "locked": true,
               "elapsedSec": 1016,
               "w1": 1,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null,
+              "awardedPts": 2,
               "timerRunning": false,
               "timerStartedAt": null
             },
@@ -5951,6 +5951,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 21:35:35",
+      "session": "Zjazd #1",
+      "match": "Rafi vs Marek",
+      "detail": "Zapisano: Marek (+2 pkt, rywal 0) | ⚪ 1:0 | czas: 16:56"
+    },
+    {
       "when": "15.12.2026, 21:35:24",
       "session": "Zjazd #1",
       "match": "Rafi vs Marek",
@@ -6071,8 +6077,8 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "21:35:31",
-  "version": 65,
+  "lastSaved": "21:35:35",
+  "version": 66,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721
