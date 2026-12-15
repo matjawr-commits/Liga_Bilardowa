@@ -53,13 +53,13 @@
               "p1": 0,
               "p2": 5,
               "breaker": 5,
-              "winner": null,
-              "locked": false,
+              "winner": "p1",
+              "locked": true,
               "elapsedSec": 0,
               "w1": 0,
               "w2": 0,
-              "blackLoss": null,
-              "awardedPts": null
+              "blackLoss": "p2",
+              "awardedPts": 1
             }
           ],
           "resting": [
@@ -5808,6 +5808,12 @@
   ],
   "auditLog": [
     {
+      "when": "15.12.2026, 17:01:11",
+      "session": "Zjazd #1",
+      "match": "Rafi vs Konrad",
+      "detail": "Zapisano: Rafi (+1 pkt, rywal 0) [przegrana czarną bilą: Konrad] | ⚪ 0:0 | czas: 00:00"
+    },
+    {
       "when": "15.12.2026, 17:01:00",
       "session": "Zjazd #1",
       "match": "Rafi vs Konrad",
@@ -5820,8 +5826,8 @@
       "detail": "Zapisano: Konrad (+3 pkt, rywal 0) | ⚪ 0:0 | czas: 00:00"
     }
   ],
-  "lastSaved": "17:01:00",
-  "version": 4,
+  "lastSaved": "17:01:11",
+  "version": 5,
   "clockRunning": false,
   "clockRemainingSec": 10800,
   "clockStartedAt": null
