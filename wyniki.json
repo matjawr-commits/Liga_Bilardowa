@@ -41,11 +41,13 @@
               "breaker": 3,
               "winner": null,
               "locked": false,
-              "elapsedSec": 0,
+              "elapsedSec": 1,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "fz9b5zf",
@@ -59,7 +61,9 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "timerRunning": true,
+              "timerStartedAt": 1797358989889
             }
           ],
           "resting": [
@@ -5820,8 +5824,8 @@
     }
   ],
   "auditLog": [],
-  "lastSaved": "19:21:53",
-  "version": 5,
+  "lastSaved": "19:23:09",
+  "version": 8,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721
