@@ -1,5 +1,5 @@
 {
-  "leagueName": "Liga Bilardowa — 2 Stoły",
+  "leagueName": "Liga Bilardowa — Sezon 2026/2027",
   "t1Name": "Stół 1",
   "t2Name": "Stół 2",
   "winPoints": 2,
@@ -18,8 +18,8 @@
     true,
     true,
     true,
-    false,
-    false
+    true,
+    true
   ],
   "cyclesPerSession": 2,
   "sessionsCount": 10,
@@ -47,7 +47,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             },
             {
               "id": "fz9b5zf",
@@ -63,7 +64,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             }
           ],
           "resting": [
@@ -88,7 +90,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             },
             {
               "id": "uyn3ipl",
@@ -102,7 +105,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -125,7 +129,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "32xrnho",
@@ -141,7 +146,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             }
           ],
           "resting": [
@@ -166,7 +172,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             },
             {
               "id": "sngua7e",
@@ -180,7 +187,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -205,7 +213,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             },
             {
               "id": "c45v97e",
@@ -219,7 +228,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -242,7 +252,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "j33m6t0",
@@ -256,7 +267,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -279,7 +291,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "c74fmnv",
@@ -293,7 +306,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -316,7 +330,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -343,7 +358,8 @@
               "blackLoss": "p1",
               "awardedPts": 1,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             },
             {
               "id": "0sq3ga8",
@@ -357,7 +373,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -380,7 +397,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "5fj1oi0",
@@ -396,7 +414,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             }
           ],
           "resting": [
@@ -419,7 +438,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "z9z930k",
@@ -433,7 +453,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -456,7 +477,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "3budrjx",
@@ -472,7 +494,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             }
           ],
           "resting": [
@@ -497,7 +520,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             },
             {
               "id": "81c887x",
@@ -511,7 +535,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -536,7 +561,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             },
             {
               "id": "hi9sth2",
@@ -550,7 +576,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -575,7 +602,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             },
             {
               "id": "jbrfenb",
@@ -589,7 +617,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -612,7 +641,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -639,7 +669,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             },
             {
               "id": "kxfqnvh",
@@ -655,7 +686,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             }
           ],
           "resting": []
@@ -677,7 +709,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             },
             {
               "id": "f2sux92",
@@ -693,7 +726,8 @@
               "blackLoss": null,
               "awardedPts": 2,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             }
           ],
           "resting": []
@@ -715,7 +749,8 @@
               "blackLoss": "p2",
               "awardedPts": 1,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             },
             {
               "id": "w4tzqsp",
@@ -731,11 +766,20 @@
               "blackLoss": "p2",
               "awardedPts": 1,
               "timerRunning": false,
-              "timerStartedAt": null
+              "timerStartedAt": null,
+              "started": false
             }
           ],
           "resting": []
         }
+      ],
+      "attendance": [
+        null,
+        null,
+        null,
+        null,
+        true,
+        true
       ]
     },
     {
@@ -757,7 +801,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "xiy47x7",
@@ -771,7 +816,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -794,7 +840,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "b7pff3l",
@@ -808,7 +855,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -831,7 +879,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "1jqe5b5",
@@ -845,7 +894,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -868,7 +918,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "65t6uyk",
@@ -882,7 +933,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -905,7 +957,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "65rw57q",
@@ -919,7 +972,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -942,7 +996,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "culdb7v",
@@ -956,7 +1011,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -979,7 +1035,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "fi4xsne",
@@ -993,7 +1050,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1016,7 +1074,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1041,7 +1100,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "souypw5",
@@ -1055,7 +1115,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1078,7 +1139,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "s470dln",
@@ -1092,7 +1154,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1115,7 +1178,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "m7tad7m",
@@ -1129,7 +1193,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1152,7 +1217,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "71dx3l2",
@@ -1166,7 +1232,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1189,7 +1256,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "5qw238j",
@@ -1203,7 +1271,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1226,7 +1295,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "wzrvuhf",
@@ -1240,7 +1310,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1263,7 +1334,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "dxb706n",
@@ -1277,7 +1349,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1300,7 +1373,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1310,6 +1384,14 @@
             4
           ]
         }
+      ],
+      "attendance": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -1331,7 +1413,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "a2hokib",
@@ -1345,7 +1428,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1368,7 +1452,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "uxe8cli",
@@ -1382,7 +1467,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1405,7 +1491,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "z9qpwgc",
@@ -1419,7 +1506,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1442,7 +1530,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "q7on9a6",
@@ -1456,7 +1545,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1479,7 +1569,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "57bgcor",
@@ -1493,7 +1584,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1516,7 +1608,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "y06i4cw",
@@ -1530,7 +1623,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1553,7 +1647,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1578,7 +1673,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "q2w4i5n",
@@ -1592,7 +1688,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1615,7 +1712,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "xyht7yk",
@@ -1629,7 +1727,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1652,7 +1751,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "2y9ahhq",
@@ -1666,7 +1766,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1689,7 +1790,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "rxlekgg",
@@ -1703,7 +1805,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1726,7 +1829,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "meqoypv",
@@ -1740,7 +1844,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1763,7 +1868,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "akabq6l",
@@ -1777,7 +1883,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1800,7 +1907,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "ie1dtvj",
@@ -1814,7 +1922,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1837,7 +1946,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "1thha4c",
@@ -1851,7 +1961,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1874,7 +1985,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1884,6 +1996,14 @@
             5
           ]
         }
+      ],
+      "attendance": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -1905,7 +2025,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "cckeil1",
@@ -1919,7 +2040,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1942,7 +2064,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "xnyerq5",
@@ -1956,7 +2079,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -1979,7 +2103,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "x26py4l",
@@ -1993,7 +2118,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2016,7 +2142,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "red6n1x",
@@ -2030,7 +2157,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2053,7 +2181,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "nlvfsw1",
@@ -2067,7 +2196,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2090,7 +2220,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "ppl74hm",
@@ -2104,7 +2235,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2127,7 +2259,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "sx3ypkl",
@@ -2141,7 +2274,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2164,7 +2298,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2189,7 +2324,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "la8hrch",
@@ -2203,7 +2339,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2226,7 +2363,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "o0yg433",
@@ -2240,7 +2378,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2263,7 +2402,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "abno023",
@@ -2277,7 +2417,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2300,7 +2441,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "m4b88c1",
@@ -2314,7 +2456,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2337,7 +2480,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "74fqea7",
@@ -2351,7 +2495,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2374,7 +2519,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "ekx6sce",
@@ -2388,7 +2534,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2411,7 +2558,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2436,7 +2584,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2461,7 +2610,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2471,6 +2621,14 @@
             5
           ]
         }
+      ],
+      "attendance": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -2492,7 +2650,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "kyw9iia",
@@ -2506,7 +2665,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2529,7 +2689,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "fp45ksg",
@@ -2543,7 +2704,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2566,7 +2728,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "jrtpl0x",
@@ -2580,7 +2743,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2603,7 +2767,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "ur0xaei",
@@ -2617,7 +2782,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2640,7 +2806,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "0nw5q87",
@@ -2654,7 +2821,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2677,7 +2845,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "2msofzh",
@@ -2691,7 +2860,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2714,7 +2884,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2739,7 +2910,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2764,7 +2936,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2789,7 +2962,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "9s1yxq1",
@@ -2803,7 +2977,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2826,7 +3001,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "ja92r8g",
@@ -2840,7 +3016,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2863,7 +3040,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "5cputjr",
@@ -2877,7 +3055,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2900,7 +3079,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "btrgefz",
@@ -2914,7 +3094,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2937,7 +3118,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "v17tq9i",
@@ -2951,7 +3133,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -2974,7 +3157,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "swpfkwz",
@@ -2988,7 +3172,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3011,7 +3196,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "kjlei92",
@@ -3025,7 +3211,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3048,7 +3235,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3058,6 +3246,14 @@
             5
           ]
         }
+      ],
+      "attendance": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -3079,7 +3275,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "u6d60t8",
@@ -3093,7 +3290,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3116,7 +3314,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "qcf0fax",
@@ -3130,7 +3329,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3153,7 +3353,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "t80yo99",
@@ -3167,7 +3368,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3190,7 +3392,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "34ot69e",
@@ -3204,7 +3407,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3227,7 +3431,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "0f21n86",
@@ -3241,7 +3446,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3264,7 +3470,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "q84ws2v",
@@ -3278,7 +3485,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3301,7 +3509,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "j20okfy",
@@ -3315,7 +3524,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3338,7 +3548,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3363,7 +3574,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "4hh2g7s",
@@ -3377,7 +3589,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3400,7 +3613,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "h934dqo",
@@ -3414,7 +3628,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3437,7 +3652,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "0wz6pys",
@@ -3451,7 +3667,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3474,7 +3691,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "6qokli5",
@@ -3488,7 +3706,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3511,7 +3730,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "sff30px",
@@ -3525,7 +3745,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3548,7 +3769,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "syzknux",
@@ -3562,7 +3784,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3585,7 +3808,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "84s21o9",
@@ -3599,7 +3823,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3622,7 +3847,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3632,6 +3858,14 @@
             4
           ]
         }
+      ],
+      "attendance": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -3653,7 +3887,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "vx928rh",
@@ -3667,7 +3902,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3690,7 +3926,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "uvyf67n",
@@ -3704,7 +3941,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3727,7 +3965,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "sym7ex3",
@@ -3741,7 +3980,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3764,7 +4004,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "waeu5ti",
@@ -3778,7 +4019,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3801,7 +4043,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "0rj8gv9",
@@ -3815,7 +4058,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3838,7 +4082,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "hqx0tdv",
@@ -3852,7 +4097,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3875,7 +4121,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3900,7 +4147,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "3stupd5",
@@ -3914,7 +4162,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3937,7 +4186,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "mt1rj12",
@@ -3951,7 +4201,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -3974,7 +4225,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "10j3ptz",
@@ -3988,7 +4240,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4011,7 +4264,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "vue4kit",
@@ -4025,7 +4279,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4048,7 +4303,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "k7lf23q",
@@ -4062,7 +4318,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4085,7 +4342,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "t96u2cx",
@@ -4099,7 +4357,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4122,7 +4381,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4147,7 +4407,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "3uiageo",
@@ -4161,7 +4422,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4184,7 +4446,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4209,7 +4472,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4219,6 +4483,14 @@
             5
           ]
         }
+      ],
+      "attendance": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -4240,7 +4512,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "lijcvvn",
@@ -4254,7 +4527,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4277,7 +4551,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "x0mj3ce",
@@ -4291,7 +4566,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4314,7 +4590,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "1gtt3sf",
@@ -4328,7 +4605,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4351,7 +4629,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "1yl1k7q",
@@ -4365,7 +4644,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4388,7 +4668,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "8abyzmn",
@@ -4402,7 +4683,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4425,7 +4707,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "iu26js5",
@@ -4439,7 +4722,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4462,7 +4746,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "ke4hcpd",
@@ -4476,7 +4761,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4499,7 +4785,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4524,7 +4811,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "9zcx9hs",
@@ -4538,7 +4826,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4561,7 +4850,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "8176v03",
@@ -4575,7 +4865,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4598,7 +4889,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "tuduxvb",
@@ -4612,7 +4904,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4635,7 +4928,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "wji4rnl",
@@ -4649,7 +4943,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4672,7 +4967,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "k8at0ll",
@@ -4686,7 +4982,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4709,7 +5006,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "x3s8u2b",
@@ -4723,7 +5021,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4746,7 +5045,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4771,7 +5071,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "b9ifip6",
@@ -4785,7 +5086,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4793,6 +5095,14 @@
             4
           ]
         }
+      ],
+      "attendance": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -4814,7 +5124,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "gcp5chf",
@@ -4828,7 +5139,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4851,7 +5163,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "thdabj5",
@@ -4865,7 +5178,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4888,7 +5202,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "y6rvuk7",
@@ -4902,7 +5217,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4925,7 +5241,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "0c5z1ca",
@@ -4939,7 +5256,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4962,7 +5280,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "cwvk9i0",
@@ -4976,7 +5295,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -4999,7 +5319,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "w8zepwz",
@@ -5013,7 +5334,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5036,7 +5358,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5061,7 +5384,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5086,7 +5410,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5111,7 +5436,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "hft0wge",
@@ -5125,7 +5451,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5148,7 +5475,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "tyu43xd",
@@ -5162,7 +5490,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5185,7 +5514,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "oskr2oy",
@@ -5199,7 +5529,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5222,7 +5553,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "nhppeob",
@@ -5236,7 +5568,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5259,7 +5592,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "orertvs",
@@ -5273,7 +5607,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5296,7 +5631,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "96px9d2",
@@ -5310,7 +5646,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5333,7 +5670,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "sc3crc3",
@@ -5347,7 +5685,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5370,7 +5709,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5380,6 +5720,14 @@
             5
           ]
         }
+      ],
+      "attendance": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -5401,7 +5749,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "5grjl6x",
@@ -5415,7 +5764,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5438,7 +5788,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "yyoaz0h",
@@ -5452,7 +5803,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5475,7 +5827,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "51lznmm",
@@ -5489,7 +5842,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5512,7 +5866,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "ekuc5nh",
@@ -5526,7 +5881,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5549,7 +5905,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "p9hivrb",
@@ -5563,7 +5920,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5586,7 +5944,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "gnsw5xf",
@@ -5600,7 +5959,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5623,7 +5983,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "4ijvg7i",
@@ -5637,7 +5998,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5660,7 +6022,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5685,7 +6048,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "z2b8jq7",
@@ -5699,7 +6063,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5722,7 +6087,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "cebwe5o",
@@ -5736,7 +6102,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5759,7 +6126,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "p2zn7sr",
@@ -5773,7 +6141,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5796,7 +6165,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "id0w6ai",
@@ -5810,7 +6180,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5833,7 +6204,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "ovij16e",
@@ -5847,7 +6219,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5870,7 +6243,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "totuv38",
@@ -5884,7 +6258,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5907,7 +6282,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5932,7 +6308,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             },
             {
               "id": "c4gc0rq",
@@ -5946,7 +6323,8 @@
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null
+              "awardedPts": null,
+              "started": false
             }
           ],
           "resting": [
@@ -5954,10 +6332,42 @@
             5
           ]
         }
+      ],
+      "attendance": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ],
   "auditLog": [
+    {
+      "when": "18.12.2026, 12:32:25",
+      "session": "Uczestnicy ligi",
+      "match": "Konrad",
+      "detail": "Ponownie włączono zawodnika od zjazdu #1. Istniejący terminarz został zachowany."
+    },
+    {
+      "when": "18.12.2026, 12:32:25",
+      "session": "Zjazd #1",
+      "match": "Konrad",
+      "detail": "Oznaczono obecność na tym zjeździe (ponowne włączenie zawodnika od tego zjazdu)."
+    },
+    {
+      "when": "18.12.2026, 12:32:23",
+      "session": "Uczestnicy ligi",
+      "match": "Rafał",
+      "detail": "Ponownie włączono zawodnika od zjazdu #1. Istniejący terminarz został zachowany."
+    },
+    {
+      "when": "18.12.2026, 12:32:23",
+      "session": "Zjazd #1",
+      "match": "Rafał",
+      "detail": "Oznaczono obecność na tym zjeździe (ponowne włączenie zawodnika od tego zjazdu)."
+    },
     {
       "when": "15.12.2026, 22:03:35",
       "session": "Zjazd #1",
@@ -6109,9 +6519,26 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "22:03:35",
-  "version": 75,
+  "lastSaved": "12:32:25",
+  "lastCompletedMatch": null,
+  "version": 77,
   "clockRunning": true,
   "clockRemainingSec": 10800,
-  "clockStartedAt": 1797358913721
+  "clockStartedAt": 1797358913721,
+  "playerJoinFromSession": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "playerDisabledFromSession": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
 }
