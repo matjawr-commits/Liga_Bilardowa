@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Liga Bilardowa — 2 Stoły</title>
+<title>Liga Bilardowa — Sezon 2026/2027</title>
 <style>
   :root {
     --bg: #0b1220; --panel: #162033; --panel-2: #1f2d46;
@@ -23,6 +23,27 @@
   }
   header h1 { font-size: 1.2rem; }
   .save-meta { font-size: 0.78rem; color: #6ee7b7; margin-top: 3px; }
+  .header-forecast {
+    flex: 1 0 100%; min-width: 0; display: grid; gap: 8px;
+    padding: 9px 10px; border-radius: 10px;
+    background: rgba(4, 36, 29, .58); border: 1px solid rgba(110,231,183,.38);
+  }
+  .forecast-status-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 7px; }
+  .forecast-status-card { min-width: 0; padding: 7px 9px; border-radius: 8px; background: rgba(11,18,32,.46); border: 1px solid rgba(148,163,184,.28); }
+  .forecast-status-card.confirmed { border-color: rgba(110,231,183,.72); background: rgba(16,185,129,.13); }
+  .forecast-status-card.tied { border-color: rgba(251,191,36,.65); background: rgba(245,158,11,.10); }
+  .forecast-kicker { color: #a7f3d0; font-size: .67rem; font-weight: 900; letter-spacing: .045em; text-transform: uppercase; margin-bottom: 3px; }
+  .forecast-status-card.tied .forecast-kicker { color: #fde68a; }
+  .forecast-main { font-size: .86rem; font-weight: 850; line-height: 1.35; overflow-wrap: anywhere; }
+  .forecast-detail { color: #cbd5e1; font-size: .7rem; margin-top: 2px; line-height: 1.35; }
+  .forecast-ranking { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+  .forecast-ranking-title { color: #d1fae5; font-size: .72rem; font-weight: 900; margin-right: 2px; }
+  .forecast-place { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px; padding: 4px 7px; border-radius: 7px; background: rgba(15,23,42,.48); border: 1px solid rgba(110,231,183,.22); font-size: .72rem; }
+  .forecast-place b { color: #6ee7b7; }
+  .forecast-place strong { color: #fef3c7; }
+  .forecast-place small { color: #a8b5c8; font-size: .65rem; }
+  .forecast-note { color: #aebfce; font-size: .66rem; line-height: 1.35; }
+  @media (max-width: 520px) { .header-forecast { padding: 8px; } .forecast-status-row { grid-template-columns: 1fr; } }
   .toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
   button {
     cursor: pointer; border: none; border-radius: 8px; padding: 9px 12px;
@@ -55,10 +76,12 @@
   .slot-box { background: #0d1526; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
   .slot-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; font-weight: 700; color: var(--gold); font-size: 0.85rem; }
   .rest-pill { background: rgba(148,163,184,0.15); color: #cbd5e1; padding: 3px 8px; border-radius: 999px; font-size: 0.76rem; }
-  .tables-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+  .tables-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 
   .match-tile { background: linear-gradient(150deg, #064e3b, #082f27); border: 2px solid var(--accent); border-radius: 10px; padding: 11px; }
-  .match-tile.locked { background: var(--locked-bg); border-color: var(--locked-border); opacity: 0.74; }
+  .match-tile.in-progress { border: 3px solid #ef4444; box-shadow: 0 0 0 2px rgba(239,68,68,0.18), 0 0 16px rgba(239,68,68,0.22); }
+  .match-tile.locked { background: #202b3d; border-color: #64748b; opacity: 1; }
+  .match-tile.locked .pick-btn { background: #303d52; color: #f8fafc; border-color: #64748b; opacity: 1; }
   .tile-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.78rem; margin-bottom: 8px; }
   .table-badge { font-weight: 800; color: #6ee7b7; }
   .match-tile.locked .table-badge { color: var(--muted); }
@@ -74,6 +97,53 @@
   .break-line { color: #fde68a; }
   .match-tile.locked .break-line { color: var(--muted); }
   .timer-val { font-family: monospace; font-weight: 700; color: #a7f3d0; }
+  .game-view-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 10px; }
+  .view-note { color:var(--muted); font-size:0.74rem; }
+  .session-attendance { display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:#0d1526; border:1px solid var(--border); border-radius:9px; padding:9px; margin-bottom:10px; }
+  .attendance-title { width:100%; color:var(--gold); font-weight:800; font-size:0.8rem; margin-bottom:2px; }
+  .attendance-chip { padding:6px 9px; font-size:0.74rem; border-radius:8px; }
+  .attendance-chip.present { background:rgba(16,185,129,0.16); color:#a7f3d0; border:1px solid #059669; }
+  .attendance-chip.absent { background:rgba(239,68,68,0.12); color:#fecaca; border:1px solid #b91c1c; }
+  .attendance-chip.disabled-player { background:#283548; color:#94a3b8; border:1px solid #475569; }
+  .focus-panel { margin:0 0 12px; }
+  .focus-grid { display:grid; grid-template-columns:1fr; gap:10px; }
+  .focus-grid.two-up { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .focus-table { background:#0d1526; border:1px solid var(--border); border-radius:10px; padding:10px; min-width:0; }
+  .focus-table-title { color:var(--gold); font-weight:900; margin-bottom:8px; }
+  .focus-match-card { border:1px solid var(--border); border-radius:8px; padding:9px; margin-top:7px; background:#152239; cursor:pointer; }
+  .focus-match-card.current { border-left:4px solid #ef4444; }
+  .focus-match-card.next { border-left:4px solid #10b981; }
+  .focus-match-card.waiting { border-left-color:#f59e0b; }
+  .focus-match-card.empty { color:var(--muted); cursor:default; border-style:dashed; }
+  .focus-kicker { font-size:0.68rem; font-weight:900; letter-spacing:0.04em; color:var(--muted); margin-bottom:3px; }
+  .focus-pair { font-size:1.04rem; font-weight:900; line-height:1.3; }
+  .focus-status { font-size:0.73rem; margin-top:4px; color:#cbd5e1; }
+  .last-completed-panel { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px; background:rgba(16,185,129,.10); border:1px solid var(--accent); border-radius:10px; padding:10px 12px; margin:0 0 12px; }
+  .last-completed-panel[hidden] { display:none !important; }
+  .last-completed-kicker { color:#6ee7b7; font-size:.68rem; font-weight:900; letter-spacing:.04em; }
+  .last-completed-main { font-weight:850; }
+  .last-completed-meta { color:var(--muted); font-size:.75rem; margin-top:2px; }
+  .match-tile.saved-match-highlight {
+    position:relative; z-index:3; outline:3px solid #fbbf24; outline-offset:3px;
+    border-color:#fde68a !important;
+    box-shadow:0 0 0 3px rgba(251,191,36,.32), 0 0 26px rgba(251,191,36,.72), inset 0 0 18px rgba(251,191,36,.13) !important;
+    animation:savedMatchGlow 1.55s ease-in-out 5;
+  }
+  @keyframes savedMatchGlow {
+    0%,100% { box-shadow:0 0 0 3px rgba(251,191,36,.28), 0 0 17px rgba(251,191,36,.48), inset 0 0 12px rgba(251,191,36,.08); }
+    50% { box-shadow:0 0 0 5px rgba(251,191,36,.52), 0 0 34px rgba(251,191,36,.9), inset 0 0 22px rgba(251,191,36,.2); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .match-tile.saved-match-highlight { animation:none; }
+  }
+  .tile-bottom-nav { display:flex; justify-content:flex-end; margin-top:9px; padding-top:7px; border-top:1px solid rgba(148,163,184,.18); }
+  .tile-bottom-nav button { padding:5px 9px; font-size:.72rem; }
+  .table-placeholder { background:#121e31; border:1px dashed #475569; border-radius:10px; min-height:110px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:var(--muted); padding:12px; }
+  .ball-panel { background:rgba(0,0,0,0.22); padding:8px; border-radius:8px; text-align:center; min-width:0; }
+  .ball-player-label { font-size:0.76rem; font-weight:800; color:#e2e8f0; margin-bottom:3px; overflow-wrap:anywhere; }
+  .ball-dots { min-height:24px; font-size:1rem; letter-spacing:1px; margin-bottom:5px; }
+  .ball-buttons { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; }
+  .ball-action { min-width:48px; min-height:38px; padding:7px 10px; font-size:0.92rem; }
 
   .pick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: stretch; }
   .pick-btn {
@@ -104,25 +174,32 @@
   body.viewer-mode .viewer-banner { display: block; }
   .toast { position: fixed; bottom: 16px; right: 16px; z-index: 999; background: var(--accent); color: #022c22; font-weight: 800; padding: 9px 14px; border-radius: 8px; opacity: 0; transition: 0.2s; pointer-events: none; }
   .toast.show { opacity: 1; }
+  #slotsContainer.two-table-view .tables-grid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+  #slotsContainer.two-table-view .match-tile { min-width:0; }
+  @media (max-width: 680px) {
+    .focus-grid, .focus-grid.two-up { grid-template-columns:1fr; }
+    #slotsContainer.two-table-view .tables-grid { grid-template-columns:1fr; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1 id="headerTitle" onclick="secretAdminTap()" style="cursor:pointer; user-select:none;">🎱 Liga Bilardowa — 2 Stoły</h1>
+      <h1 id="headerTitle" onclick="secretAdminTap()" style="cursor:pointer; user-select:none;">🎱 Liga Bilardowa — Sezon 2026/2027</h1>
       <div class="save-meta">
-        <span id="roleBadge">👑 Tryb: Administrator</span> • <span id="liveNetBadge">🔄 Auto-odświeżanie: co 15s</span>
+        <span id="roleBadge">👑 Tryb: Administrator</span> • <span id="liveNetBadge">💾 Zapis lokalny · odświeżanie ręczne</span>
       </div>
     </div>
     <div class="toolbar">
-      <button class="btn-green" onclick="loadFromGitHubPublic().then(ok => ok && showToast('🔄 Zaktualizowano wyniki'))">🔄 Odśwież</button>
+      <button class="btn-green" id="refreshLeagueBtn" onclick="refreshLeagueData(this)" aria-label="Odśwież wyniki ligi">🔄 Odśwież</button>
       <button class="btn-gray admin-only" id="roleToggleBtn" onclick="toggleRoleMode()">👁️ Tryb Gracza</button>
       <button class="btn-amber admin-only" onclick="saveFileJSON()">💾 Zapisz .json</button>
       <button class="btn-gray admin-only" onclick="document.getElementById('fileInput').click()">📂 Wczytaj .json</button>
       <input type="file" id="fileInput" accept=".json" style="display:none" onchange="loadFileJSON(event)">
       <button class="btn-gray" onclick="exportCSV()">📊 Tabela .csv</button>
     </div>
+    <div class="header-forecast" id="headerForecastBox" aria-live="polite"></div>
   </header>
 
   <div class="viewer-banner" id="viewerBanner">
@@ -139,7 +216,7 @@
   </div>
 
   <div id="tab-game" class="tab-pane active">
-    <div class="card">
+    <div class="card" id="gameTopAnchor">
       <div class="session-bar">
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end;">
           <div><label>Zjazd</label><select id="sessionSelect" onchange="renderGameTab()"></select></div>
@@ -157,10 +234,21 @@
         </div>
       </div>
 
-      <div class="admin-only" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-        <button class="btn-green" onclick="addFullRoundToCurrentSession()">➕ Dodaj pełną rundę (każdy z każdym)</button>
-        <button class="btn-amber" onclick="carryUnfinishedToNextSession()">➡️ Przenieś nierozegrane na kolejny zjazd</button>
+      <div class="game-view-controls">
+        <button class="btn-gray" id="layoutToggleBtn" onclick="toggleDoubleTableView()">V · Widok dwóch stołów: WŁĄCZONY</button>
+        <button class="btn-gray" id="hintsToggleBtn" onclick="toggleNextHints()">💡 Podpowiedzi: WŁĄCZONE</button>
+        <span class="view-note">Czerwona ramka oznacza rozpoczęty mecz. Uruchom stoper, aby oznaczyć grę jako rozpoczętą.</span>
       </div>
+      <div id="sessionAttendancePanel" class="session-attendance"></div>
+      <div id="matchFocusPanel" class="focus-panel"></div>
+      <div id="lastCompletedMatchPanel" class="last-completed-panel" hidden></div>
+
+      <div class="admin-only" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <button class="btn-green" onclick="addFullRoundToCurrentSession()">➡️ Przenieś jedną rundę z następnego zjazdu</button>
+        <button class="btn-amber" onclick="carryUnfinishedToNextSession()">➡️ Przenieś nierozegrane na kolejny zjazd</button>
+        <button class="btn-amber" onclick="carryAllUnfinishedToLastSession()">🏁 Zaległe mecze → ostatni zjazd</button>
+      </div>
+      <p class="view-note" style="margin:-5px 0 12px;">„Przenieś jedną rundę” przenosi istniejące, nierozpoczęte mecze z następnego zjazdu do bieżącego. Nie tworzy nowych par. Kolejne kliknięcie przenosi następną rundę, jeśli jest dostępna.</p>
       <div id="slotsContainer"></div>
     </div>
       <div class="card admin-only" style="background:#0d1526; margin-bottom:12px;">
@@ -183,7 +271,10 @@
           <thead>
             <tr>
               <th class="num">#</th><th>Zawodnik</th><th class="num">M</th><th class="num">W</th><th class="num">P</th>
-              <th class="num">Pkt</th><th class="num">⚪ Białe</th><th class="num" title="Porażki przez czarną bilę / Wygrane po błędzie czarnej bili rywala">🎱8 (P / W)</th><th class="num">Rozbicia</th><th class="num">Stół 1/2</th><th class="num">Czas</th>
+              <th class="num">Pkt</th><th class="num">⚪ Białe</th><th class="num" title="Porażki przez czarną bilę / Wygrane po błędzie czarnej bili rywala">🎱8 (P / W)</th>
+              <th class="num" title="Wykonane rozbicia / wszystkie przydzielone / pozostałe do wykonania">Rozbicia<br><small>wyk. / plan / zostało</small></th>
+              <th class="num" title="Mecze zakończone przy Stole 1 / wszystkie przydzielone mecze przy Stole 1">Stół 1<br><small>rozegr. / plan</small></th>
+              <th class="num" title="Mecze zakończone przy Stole 2 / wszystkie przydzielone mecze przy Stole 2">Stół 2<br><small>rozegr. / plan</small></th><th class="num">Czas</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -191,11 +282,14 @@
       </div>
       <div style="font-size:0.75rem; color:var(--muted); margin-top:6px; line-height:1.5;">
         • <strong>🎱8 (P / W):</strong> <span style="color:#fca5a5;">P</span> = przegrane przez wbicie 8-ki (0 pkt) / <span style="color:#6ee7b7;">W</span> = wygrane po 8-ce rywala.<br>
-        • <strong>*</strong> Jeśli w meczu pominięto stoper, system dolicza średni czas z pozostałych partii.
+        • <strong>*</strong> Jeśli w meczu pominięto stoper, system dolicza średni czas z pozostałych partii.<br>
+        • <strong>Rozbicia:</strong> wykonane po zakończonych meczach / wszystkie przydzielone / ile jeszcze pozostało do wykonania.<br>
+        • <strong>Stoły 1 i 2:</strong> zakończone mecze / wszystkie mecze przydzielone do danego stołu. Liczniki aktualizują się po zapisaniu lub odblokowaniu wyniku.
       </div>
     </div>
     <div class="card">
-      <h2>🤝 Bilans bezpośredni (liczba meczów)</h2>
+      <h2>🤝 Bilans bezpośredni – każdy z każdym</h2>
+      <div style="font-size:0.76rem; color:var(--muted); margin:-4px 0 8px;">Statystyki dotyczą wyłącznie zakończonych spotkań. W = wygrane, P = przegrane z perspektywy zawodnika w wierszu. „Zaplanowane” obejmuje cały terminarz.</div>
       <div style="overflow-x:auto;" id="matrixBox"></div>
     </div>
   </div>
@@ -218,6 +312,10 @@
     </div>
 
 
+    <div class="card">
+      <h2>👥 Obecność na zjazdach</h2>
+      <div style="overflow-x:auto;" id="attendanceHistoryBox"></div>
+    </div>
     <div class="card">
       <h2>🕒 Historia rozegranych meczów</h2>
       <div style="overflow-x:auto;">
@@ -311,9 +409,29 @@
       <div style="background:#0d1526; border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:12px;">
         <h3 style="font-size:0.95rem; color:var(--gold); margin-bottom:6px;">👥 Aktywni zawodnicy</h3>
         <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
-          Wyłączenie zawodnika chowa jego kafelki z bieżącego widoku i nie dodaje mu nowych meczów. Dotychczasowe wyniki, punkty i historia pozostają zapisane. Możesz go później ponownie włączyć.
+          Wyłączenie zawodnika zapisuje nieobecność na aktualnie wybranym zjeździe i zapamiętuje początek przerwy. Po ponownym włączeniu od wskazanego zjazdu tylko zjazdy przypadające w okresie wyłączenia pozostają nieobecne; wcześniejsza historia nie jest zmieniana, a zjazd powrotu jest oznaczany jako obecny. Wyniki i terminarz pozostają zachowane. Nieobecność tylko na pojedynczym zjeździe ustawiaj przyciskiem obecności w panelu meczu. Nie można wyłączyć zawodnika z rozpoczętym, niezakończonym meczem.
         </p>
         <div id="playerActiveManagement"></div>
+      </div>
+
+      <div style="background:#0d1526; border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:12px;">
+        <h3 style="font-size:0.95rem; color:var(--gold); margin-bottom:6px;">🔎 Kontrola spójności terminarza</h3>
+        <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Sprawdza powtórzone pary, podwójne przypisanie stołu oraz sytuacje, w których zawodnik lub stół ma dwa rozpoczęte mecze. Sama kontrola niczego nie zmienia.</p>
+        <button class="btn-gray" onclick="checkScheduleIntegrity(true)">Sprawdź terminarz</button>
+        <div id="scheduleIntegrityResult" style="font-size:0.8rem; margin-top:8px; color:var(--muted);"></div>
+        <div style="border-top:1px solid var(--border); margin-top:12px; padding-top:12px;">
+          <h3 style="font-size:0.95rem; color:var(--gold); margin-bottom:6px;">🧹 Naprawa błędnej liczby meczów w sezonie</h3>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Naprawa liczy wszystkie spotkania każdej pary w całym sezonie — niezależnie od zjazdu i etykiety meczu. Jeśli para ma nadmiar, usuwa nierozpoczętą kopię tej samej pary z dowolnego zjazdu (w pierwszej kolejności omyłkowo dodany mecz extraMatch/przeniesiony). Zachowuje wszystkie wyniki i mecze rozpoczęte. Następnie ponownie rozkłada nierozpoczęte mecze na stoły i rozbijających. Nieobecność na pojedynczym zjeździe nie zmienia puli sezonu.</p>
+          <button class="btn-red" onclick="repairExcessSeasonMatches()">🧹 Usuń nadmiarowe mecze i wyrównaj terminarz</button>
+          <div id="seasonMatchRepairResult" style="font-size:0.8rem; margin-top:8px; color:var(--muted);"></div>
+        </div>
+        <div style="border-top:1px solid var(--border); margin-top:12px; padding-top:12px;">
+          <h3 style="font-size:0.95rem; color:var(--gold); margin-bottom:6px;">🛠️ Bezpieczne przeliczenie całego terminarza</h3>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Kontroluje globalną pulę spotkań każdej pary w całym sezonie. Usuwa wyłącznie nadmiarowe, nierozpoczęte kopie i uzupełnia rzeczywiste braki. Zachowuje wyniki oraz rozpoczęte mecze. Prawidłowe przypisania stołów i rozbijających pozostawia bez zmian; koryguje tylko te, które zaburzają docelowy bilans. Jeśli terminarz jest poprawny, niczego nie losuje ani nie zapisuje. Przed każdą rzeczywistą zmianą wykonuje kopię zapasową. Nowe losowanie całego terminarza wykonuje wyłącznie przycisk „Wylosuj nowy terminarz”.</p>
+          <button class="btn-amber" onclick="recalculateScheduleSafely()">🛠️ Przelicz i uporządkuj terminarz</button>
+          <button class="btn-gray" style="margin-left:6px;" onclick="restorePreRecalcBackup()">↩️ Przywróć kopię sprzed przeliczenia</button>
+          <div id="scheduleRecalcResult" style="font-size:0.8rem; margin-top:8px; color:var(--muted);"></div>
+        </div>
       </div>
 
       <div style="background:#0d1526; border:1px solid var(--accent); border-radius:10px; padding:12px; margin-top:14px;">
@@ -368,13 +486,13 @@ const SESSION_DURATION_SEC = 3 * 3600;
 let isViewer = false;
 
 let state = {
-  leagueName: 'Liga Bilardowa — 2 Stoły',
+  leagueName: 'Liga Bilardowa — Sezon 2026/2027',
   t1Name: 'Stół 1', t2Name: 'Stół 2', winPoints: 2, blackWinPoints: 1,
   playerCount: 6, players: ['Gracz 1', 'Gracz 2', 'Gracz 3', 'Gracz 4', 'Gracz 5', 'Gracz 6'],
   activePlayers: [true, true, true, true, true, true],
   cyclesPerSession: 1, sessionsCount: 10,
   startDate: new Date().toISOString().split('T')[0], intervalDays: 7,
-  sessions: [], auditLog: [], lastSaved: null, version: 1,
+  sessions: [], auditLog: [], lastSaved: null, lastCompletedMatch: null, version: 1,
   clockRunning: false, clockRemainingSec: SESSION_DURATION_SEC, clockStartedAt: null
 };
 
@@ -404,6 +522,99 @@ function getActivePlayerIndices() {
   const active = [];
   for (let i = 0; i < state.playerCount; i++) if (isPlayerActive(i)) active.push(i);
   return active;
+}
+
+// Obecność jest zapisana osobno dla każdego zjazdu. Brak wpisu w starym JSON
+// oznacza status domyślny: zawodnik jest obecny, o ile nie został wyłączony z ligi.
+function ensureSessionAttendance() {
+  if (!Array.isArray(state.sessions)) return;
+  state.sessions.forEach(session => {
+    if (!Array.isArray(session.attendance)) session.attendance = Array(state.playerCount).fill(null);
+    if (session.attendance.length < state.playerCount) {
+      session.attendance = [...session.attendance, ...Array(state.playerCount - session.attendance.length).fill(null)];
+    }
+    session.attendance = session.attendance.slice(0, state.playerCount).map(v => typeof v === 'boolean' ? v : null);
+  });
+}
+
+function getRecordedSessionAttendance(sIdx, playerIndex) {
+  const session = state.sessions?.[sIdx];
+  const explicit = session?.attendance?.[playerIndex];
+  if (typeof explicit === 'boolean') return explicit;
+
+  // Starsze kopie JSON mogły zapisać zmianę obecności w dzienniku,
+  // zanim pole attendance zostało dodane lub uzupełnione.
+  const playerName = String(state.players?.[playerIndex] || '');
+  const sessionLabel = `Zjazd #${session?.id}`;
+  const logs = Array.isArray(state.auditLog) ? state.auditLog : [];
+  const record = logs.find(item => {
+    if (!item || String(item.session || '') !== sessionLabel || String(item.match || '') !== playerName) return false;
+    const detail = String(item.detail || '').toLocaleLowerCase('pl-PL');
+    return detail.includes('oznaczono nieobecność na tym zjeździe') ||
+      detail.includes('oznaczono obecność na tym zjeździe');
+  });
+  if (!record) return null;
+  const detail = String(record.detail || '').toLocaleLowerCase('pl-PL');
+  return detail.includes('oznaczono nieobecność na tym zjeździe') ? false : true;
+}
+
+function isPlayerPresentOnSession(sIdx, playerIndex) {
+  if (!isPlayerActive(playerIndex)) return false;
+  return getRecordedSessionAttendance(sIdx, playerIndex) !== false;
+}
+
+function getPresentPlayerIndices(sIdx) {
+  const present = [];
+  for (let i = 0; i < state.playerCount; i++) if (isPlayerPresentOnSession(sIdx, i)) present.push(i);
+  return present;
+}
+
+function isMatchStarted(match) {
+  return Boolean(match && !match.locked && (match.started === true || match.timerRunning === true || (Number(match.elapsedSec) > 0)));
+}
+
+function normalizeImportedState(imported) {
+  if (!imported || typeof imported !== 'object' || !Array.isArray(imported.sessions) || !Array.isArray(imported.players)) {
+    throw new Error('Nieprawidłowa struktura JSON ligi.');
+  }
+  const merged = { ...state, ...imported };
+  if (!merged.leagueName || merged.leagueName === 'Liga Bilardowa — 2 Stoły' || merged.leagueName === 'Liga Bilardowa — 2 Stoły — Sezon 2026/2027' || merged.leagueName === 'Liga Bilardowa') {
+    merged.leagueName = 'Liga Bilardowa — Sezon 2026/2027';
+  }
+  merged.playerCount = Math.max(2, Math.min(6, Number(merged.playerCount) || merged.players.length || 2));
+  // Punktacja ligi jest całkowita; normalizuj również starsze/importowane kopie.
+  merged.winPoints = Math.max(1, Math.round(Number(merged.winPoints) || 2));
+  merged.blackWinPoints = String(merged.blackWinPoints) === 'full'
+    ? 'full' : Math.max(1, Math.round(Number(merged.blackWinPoints) || 1));
+  merged.players = Array.from({ length: merged.playerCount }, (_, i) => String(merged.players[i] || `Gracz ${i + 1}`));
+  if (!Array.isArray(merged.activePlayers)) merged.activePlayers = Array(merged.playerCount).fill(true);
+  merged.activePlayers = Array.from({ length: merged.playerCount }, (_, i) => typeof merged.activePlayers[i] === 'boolean' ? merged.activePlayers[i] : true);
+  if (!Array.isArray(merged.auditLog)) merged.auditLog = [];
+  if (!Array.isArray(merged.playerJoinFromSession)) merged.playerJoinFromSession = Array(merged.playerCount).fill(0);
+  merged.playerJoinFromSession = Array.from({ length: merged.playerCount }, (_, i) => {
+    const value = Number(merged.playerJoinFromSession[i]);
+    return Number.isInteger(value) && value >= 0 ? Math.min(value, Math.max(0, merged.sessions.length - 1)) : 0;
+  });
+  merged.sessions = merged.sessions.map(session => {
+    const normalized = { ...session };
+    if (!Array.isArray(normalized.slots)) normalized.slots = [];
+    if (!Array.isArray(normalized.attendance)) normalized.attendance = Array(merged.playerCount).fill(null);
+    else normalized.attendance = Array.from({ length: merged.playerCount }, (_, i) => typeof normalized.attendance[i] === 'boolean' ? normalized.attendance[i] : null);
+    normalized.slots = normalized.slots.map(slot => ({
+      ...slot,
+      matches: Array.isArray(slot.matches) ? slot.matches.map(match => ({
+        ...match,
+        awardedPts: match.awardedPts === null || match.awardedPts === undefined || match.awardedPts === '' || !Number.isFinite(Number(match.awardedPts))
+          ? null : Math.max(0, Math.round(Number(match.awardedPts))),
+        started: typeof match.started === 'boolean' ? match.started : Boolean(!match.locked && (match.timerRunning || Number(match.elapsedSec) > 0 || Number(match.w1) > 0 || Number(match.w2) > 0))
+      })) : []
+    }));
+    normalized.slots.forEach(slot => slot.matches.forEach(match => {
+      if (match.timerRunning && !match.locked) match.started = true;
+    }));
+    return normalized;
+  });
+  return merged;
 }
 
 function escapeHtml(value) {
@@ -446,7 +657,20 @@ function recordBreak(it, usage) {
 function assignTwoTables(items, usage) {
   if (items.length === 1) {
     const it = items[0];
-    const t = (usage.t1[it.p1] + usage.t1[it.p2]) <= (usage.t2[it.p1] + usage.t2[it.p2]) ? 1 : 2;
+    const playerLoad1 = usage.t1[it.p1] + usage.t1[it.p2];
+    const playerLoad2 = usage.t2[it.p1] + usage.t2[it.p2];
+    const totalLoad1 = usage.t1.reduce((sum, value) => sum + value, 0);
+    const totalLoad2 = usage.t2.reduce((sum, value) => sum + value, 0);
+    let t;
+    if (playerLoad1 < playerLoad2) t = 1;
+    else if (playerLoad2 < playerLoad1) t = 2;
+    else if (totalLoad1 < totalLoad2) t = 1;
+    else if (totalLoad2 < totalLoad1) t = 2;
+    else {
+      // Przy pełnym remisie zmieniaj stół co kolejny mecz zamiast zawsze wybierać Stół 1.
+      const assignedMatchCount = Math.round((totalLoad1 + totalLoad2) / 2);
+      t = assignedMatchCount % 2 === 0 ? 1 : 2;
+    }
     if (t === 1) { usage.t1[it.p1]++; usage.t1[it.p2]++; } else { usage.t2[it.p1]++; usage.t2[it.p2]++; }
     recordBreak(it, usage);
     return [{ id: uid(), table: t, p1: it.p1, p2: it.p2, breaker: it.breaker, winner: null, locked: false, elapsedSec: 0, w1: 0, w2: 0, blackLoss: null, awardedPts: null }];
@@ -467,14 +691,69 @@ function assignTwoTables(items, usage) {
   ];
 }
 
+// Dzieli zestaw meczów na kolejki po maksymalnie dwa spotkania bez powtarzania zawodników.
+// Dla 6 osób gwarantuje 7 kolejek po 2 mecze i 1 kolejkę z 1 meczem (15 spotkań).
+function packMatchesIntoSlots(items) {
+  const shuffledItems = shuffle(items);
+  const count = shuffledItems.length;
+  if (!count) return [];
+  if (count > 18) {
+    // Awaryjny wariant dla bardzo dużej liczby dodatkowych cykli.
+    const remaining = [...shuffledItems];
+    const groups = [];
+    while (remaining.length) {
+      const first = remaining.shift();
+      const compatibleIndex = remaining.findIndex(candidate => candidate.p1 !== first.p1 && candidate.p1 !== first.p2 && candidate.p2 !== first.p1 && candidate.p2 !== first.p2);
+      const group = [first];
+      if (compatibleIndex >= 0) group.push(remaining.splice(compatibleIndex, 1)[0]);
+      groups.push(group);
+    }
+    return groups;
+  }
+
+  const compatible = Array(count).fill(0);
+  for (let i = 0; i < count; i++) {
+    for (let j = 0; j < count; j++) {
+      if (i !== j) {
+        const a = shuffledItems[i], b = shuffledItems[j];
+        if (a.p1 !== b.p1 && a.p1 !== b.p2 && a.p2 !== b.p1 && a.p2 !== b.p2) compatible[i] |= (1 << j);
+      }
+    }
+  }
+  const memo = new Map();
+  function solve(mask) {
+    if (!mask) return { pairs: [], singles: [] };
+    if (memo.has(mask)) return memo.get(mask);
+    let first = 0;
+    while (!(mask & (1 << first))) first++;
+    const restMask = mask & ~(1 << first);
+    const soloResult = solve(restMask);
+    let best = { pairs: soloResult.pairs, singles: [first, ...soloResult.singles] };
+    let candidates = compatible[first] & restMask;
+    while (candidates) {
+      const bit = candidates & -candidates;
+      const second = Math.log2(bit) | 0;
+      candidates &= ~bit;
+      const result = solve(restMask & ~(1 << second));
+      const candidate = { pairs: [[first, second], ...result.pairs], singles: result.singles };
+      if (candidate.pairs.length > best.pairs.length) best = candidate;
+    }
+    memo.set(mask, best);
+    return best;
+  }
+  const result = solve((1 << count) - 1);
+  const pairedGroups = result.pairs.map(pair => pair.map(i => shuffledItems[i]));
+  const singleGroups = result.singles.map(i => [shuffledItems[i]]);
+  // Pojedyncza kolejka (np. 15. mecz przy 6 osobach) trafia na koniec cyklu.
+  return [...shuffle(pairedGroups), ...shuffle(singleGroups)];
+}
+
 function buildSlotsForCycle(n, cyclePairs, usage, activeIndices = null) {
   const slots = [];
   let slotNo = 1;
   const players = Array.isArray(activeIndices) ? activeIndices.slice() : [...Array(n).keys()];
   if (players.length < 2) return slots;
 
-  // Dla 2–5 aktywnych osób klasyczne koło: każdy spotyka każdego.
-  // Dla 6 osób pozostaje dotychczasowe układanie maksymalnie dwóch stołów naraz.
   if (players.length <= 5) {
     const rounds = roundRobinCycle(players.length, shuffle(players));
     rounds.forEach(pairs => {
@@ -484,17 +763,20 @@ function buildSlotsForCycle(n, cyclePairs, usage, activeIndices = null) {
     });
   } else {
     const pairs = Array.isArray(cyclePairs) ? cyclePairs : makeCyclePairs(players);
-    const rem = shuffle(pairs).map(([p1, p2]) => ({ p1, p2, breaker: pickFairBreaker(p1, p2, usage) }));
-    while (rem.length > 0) {
-      const first = rem.shift();
-      const busy = new Set([first.p1, first.p2]);
-      const idx2 = rem.findIndex(x => !busy.has(x.p1) && !busy.has(x.p2));
-      const chosen = [first];
-      if (idx2 !== -1) chosen.push(rem.splice(idx2, 1)[0]);
-      const matches = assignTwoTables(chosen, usage);
+    const breakerUsage = {
+      t1: usage.t1.slice(), t2: usage.t2.slice(), breaks: usage.breaks.slice(),
+      pairBreaks: usage.pairBreaks.map(row => row.slice())
+    };
+    const items = pairs.map(([p1, p2]) => {
+      const item = { p1, p2, breaker: pickFairBreaker(p1, p2, breakerUsage) };
+      recordBreak(item, breakerUsage);
+      return item;
+    });
+    packMatchesIntoSlots(items).forEach(group => {
+      const matches = assignTwoTables(group, usage);
       const playing = new Set(matches.flatMap(m => [m.p1, m.p2]));
       slots.push({ slotNo: slotNo++, matches, resting: players.filter(p => !playing.has(p)) });
-    }
+    });
   }
   return slots;
 }
@@ -513,11 +795,14 @@ function getCurrentUsage() {
   const usage = makeEmptyUsage(n);
   state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
     if (m.p1 < n && m.p2 < n && (m.winner || (isPlayerActive(m.p1) && isPlayerActive(m.p2)))) {
-      if (m.table === 1) { usage.t1[m.p1]++; usage.t1[m.p2]++; } else { usage.t2[m.p1]++; usage.t2[m.p2]++; }
-      if (m.breaker !== undefined && m.breaker < n) {
-        usage.breaks[m.breaker]++;
-        const opp = m.breaker === m.p1 ? m.p2 : m.p1;
-        usage.pairBreaks[m.breaker][opp]++;
+      const tableNo = Number(m.table);
+      if (tableNo === 1) { usage.t1[m.p1]++; usage.t1[m.p2]++; }
+      else if (tableNo === 2) { usage.t2[m.p1]++; usage.t2[m.p2]++; }
+      const breaker = Number(m.breaker);
+      if (Number.isInteger(breaker) && breaker >= 0 && breaker < n && (breaker === m.p1 || breaker === m.p2)) {
+        usage.breaks[breaker]++;
+        const opp = breaker === m.p1 ? m.p2 : m.p1;
+        usage.pairBreaks[breaker][opp]++;
       }
     }
   })));
@@ -546,7 +831,7 @@ function createSeasonData() {
     for (let c = 0; c < cycles; c++) {
       buildSlotsForCycle(n, makeCyclePairs(activeIndices), usage, activeIndices).forEach(sl => { sl.slotNo = slotNo++; slots.push(sl); });
     }
-    sessions.push({ id: s + 1, date: d.toISOString().split('T')[0], slots });
+    sessions.push({ id: s + 1, date: d.toISOString().split('T')[0], attendance: Array(n).fill(null), slots });
   }
   return sessions;
 }
@@ -586,6 +871,19 @@ function getGitHubCfg() {
   try { return JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}'); } catch { return {}; }
 }
 
+function updateLiveModeBadge() {
+  const badge = document.getElementById('liveNetBadge');
+  if (!badge) return;
+  if (isViewer) {
+    badge.textContent = '🔄 Auto-odświeżanie: co 15 s';
+    return;
+  }
+  const cfg = getGitHubCfg();
+  badge.textContent = cfg.owner && cfg.repo && cfg.token
+    ? '☁️ Zapis lokalny + publikowanie po zmianie'
+    : '💾 Zapis lokalny · odświeżanie ręczne';
+}
+
 function saveGitHubConfig() {
   const cfg = {
     owner: (document.getElementById('ghOwner').value || '').trim(),
@@ -593,6 +891,7 @@ function saveGitHubConfig() {
     token: (document.getElementById('ghToken').value || '').trim()
   };
   localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
+  updateLiveModeBadge();
   showToast('✓ Zapisano konfigurację GitHub lokalnie');
   pushToGitHub(true);
 }
@@ -643,40 +942,60 @@ async function pushToGitHub(manual = false) {
 
 
 
-async function loadFromGitHubPublic() {
+let lastRefreshInfo = { found: false, updated: false, source: null };
+
+async function loadFromGitHubPublic(signal = undefined) {
   const cfg = getGitHubCfg();
   const pathParts = location.pathname.split('/').filter(Boolean);
   const owner = cfg.owner || (location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '');
   const repo = cfg.repo || (pathParts[0] || '');
 
   let remoteState = null;
+  let remoteSource = null;
 
   if (owner && repo) {
     try {
       const ghHost = 'https://' + 'api' + '.' + 'github' + '.' + 'com';
       const apiUrl = `${ghHost}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/wyniki.json?t=${Date.now()}`;
-      const res = await fetch(apiUrl, { cache: 'no-store' });
+      const res = await fetch(apiUrl, { cache: 'no-store', signal });
       if (res.ok) {
         const data = await res.json();
         if (data && data.content) {
           const cleanB64 = data.content.replace(/\s/g, '');
           remoteState = JSON.parse(decodeURIComponent(escape(atob(cleanB64))));
+          remoteSource = 'GitHub';
         }
       }
-    } catch {}
+    } catch (error) {
+      if (error?.name === 'AbortError') throw error;
+    }
   }
 
   if (!remoteState) {
     try {
-      const res = await fetch(`wyniki.json?t=${Date.now()}`, { cache: 'no-store' });
-      if (res.ok) remoteState = await res.json();
-    } catch {}
+      const res = await fetch(`wyniki.json?t=${Date.now()}`, { cache: 'no-store', signal });
+      if (res.ok) {
+        remoteState = await res.json();
+        remoteSource = 'serwer';
+      }
+    } catch (error) {
+      if (error?.name === 'AbortError') throw error;
+    }
   }
 
   if (remoteState && Array.isArray(remoteState.sessions) && remoteState.sessions.length) {
-    if (isViewer || !state.version || (remoteState.version || 0) > state.version) {
+    const remoteVersion = Number(remoteState.version || 0);
+    const localVersion = Number(state.version || 0);
+    let hasLocalState = false;
+    try { hasLocalState = Boolean(localStorage.getItem(STORAGE_KEY)); } catch {}
+    // Przy pierwszym uruchomieniu administratora nie ma jeszcze lokalnego zapisu,
+    // więc zdalna liga musi zostać wczytana także wtedy, gdy obie wersje mają numer 1.
+    const shouldApply = !hasLocalState || (isViewer && (!state.lastSaved || remoteVersion > localVersion)) || remoteVersion > localVersion;
+    if (shouldApply) {
       const prevSel = document.getElementById('sessionSelect')?.value;
-      state = { ...state, ...remoteState };
+      state = normalizeImportedState({ ...state, ...remoteState });
+      ensureActivePlayers();
+      ensureSessionAttendance();
       syncConfigUI();
       populateSessionSelect();
       if (prevSel && state.sessions[prevSel]) {
@@ -685,12 +1004,97 @@ async function loadFromGitHubPublic() {
       updateSessionClockDisplay();
       renderGameTab();
       renderStandings();
+      renderFullSchedule();
+      populateSummarySelect();
       renderDaySummary();
       renderHistoryAndAudit();
     }
+    lastRefreshInfo = { found: true, updated: shouldApply, source: remoteSource, remoteVersion, localVersion };
     return true;
   }
+
+  lastRefreshInfo = { found: false, updated: false, source: null };
   return false;
+}
+
+function renderAllLeagueViews() {
+  ensureActivePlayers();
+  ensureSessionAttendance();
+  syncConfigUI();
+  populateSessionSelect();
+  updateSessionClockDisplay();
+  renderGameTab();
+  renderStandings();
+  renderFullSchedule();
+  populateSummarySelect();
+  renderDaySummary();
+  renderHistoryAndAudit();
+}
+
+async function refreshLeagueData(button = document.getElementById('refreshLeagueBtn')) {
+  if (button?.disabled) return;
+  const originalText = button?.textContent || '🔄 Odśwież';
+  if (button) {
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    button.textContent = '⏳ Odświeżam…';
+  }
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timeout = controller ? setTimeout(() => controller.abort(), 9000) : null;
+
+  try {
+    const remoteLoaded = await loadFromGitHubPublic(controller?.signal);
+    if (remoteLoaded) {
+      if (lastRefreshInfo.updated) {
+        showToast(`🔄 Pobrano nowsze wyniki z ${lastRefreshInfo.source || 'serwera'}`, 3200);
+      } else {
+        showToast('✓ Wyniki są aktualne — serwer nie ma nowszej wersji', 3200);
+      }
+      return true;
+    }
+
+    if (!isViewer) {
+      // W trybie lokalnym odśwież widoki z trwałego zapisu przeglądarki, nie zgłaszaj ciszy.
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const localState = normalizeImportedState(JSON.parse(raw));
+        if (Number(localState.version || 0) >= Number(state.version || 0)) {
+          state = localState;
+        }
+      }
+      renderAllLeagueViews();
+      showToast('✓ Odświeżono zapis lokalny na tym urządzeniu', 3200);
+      return true;
+    }
+
+    showToast('⚠️ Nie udało się pobrać wyników z serwera — sprawdź połączenie', 3800);
+    return false;
+  } catch (error) {
+    console.error('Ręczne odświeżanie ligi nie powiodło się:', error);
+    if (!isViewer) {
+      try {
+        renderAllLeagueViews();
+        showToast(error?.name === 'AbortError'
+          ? '⚠️ Serwer nie odpowiedział. Pokazuję lokalny zapis.'
+          : '⚠️ Błąd pobierania. Pokazuję lokalny zapis.', 3800);
+      } catch (renderError) {
+        console.error('Nie udało się odświeżyć widoków lokalnych:', renderError);
+        showToast('❌ Nie udało się odświeżyć widoku ligi', 3800);
+      }
+    } else {
+      showToast(error?.name === 'AbortError'
+        ? '⚠️ Serwer nie odpowiedział w ciągu 9 sekund'
+        : '⚠️ Nie udało się pobrać wyników', 3800);
+    }
+    return false;
+  } finally {
+    if (timeout) clearTimeout(timeout);
+    if (button) {
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+      button.textContent = originalText;
+    }
+  }
 }
 
 let _tapCount = 0, _tapTimer = null;
@@ -704,6 +1108,7 @@ function secretAdminTap() {
     document.body.classList.remove('viewer-mode');
     document.getElementById('roleBadge').textContent = '👑 Tryb: Administrator';
     document.getElementById('roleToggleBtn').textContent = '👁️ Tryb Gracza';
+    updateLiveModeBadge();
     renderGameTab();
     showToast('🔓 Odblokowano tryb Administratora');
   }
@@ -714,6 +1119,7 @@ function toggleRoleMode() {
   document.body.classList.toggle('viewer-mode', isViewer);
   document.getElementById('roleBadge').textContent = isViewer ? '👁️ Tryb: Gracz (Tylko podgląd)' : '👑 Tryb: Administrator';
   document.getElementById('roleToggleBtn').textContent = isViewer ? '👑 Przełącz na Administratora' : '👁️ Tryb Gracza';
+  updateLiveModeBadge();
   renderGameTab();
 }
 
@@ -794,19 +1200,42 @@ setInterval(() => {
   }));
 }, 1000);
 
+function getActiveMatchConflict(sIdx, match) {
+  const session = state.sessions?.[sIdx];
+  if (!session || !match) return null;
+  for (const slot of session.slots) {
+    for (const other of slot.matches) {
+      if (other === match || !isMatchStarted(other)) continue;
+      if (Number(other.table) === Number(match.table)) return { type: 'table', other };
+      if (other.p1 === match.p1 || other.p1 === match.p2 || other.p2 === match.p1 || other.p2 === match.p2) {
+        return { type: 'player', other };
+      }
+    }
+  }
+  return null;
+}
+
 function toggleMatchTimer(sIdx, slIdx, mIdx) {
   if (isViewer) return;
-  const m = state.sessions[sIdx].slots[slIdx].matches[mIdx];
-  if (m.locked) return;
+  const session = state.sessions[sIdx];
+  const m = session?.slots?.[slIdx]?.matches?.[mIdx];
+  if (!m || m.locked) return;
+  if (!m.timerRunning) {
+    const conflict = getActiveMatchConflict(sIdx, m);
+    if (conflict) return alert(conflict.type === 'table'
+      ? 'Nie można rozpocząć meczu: ten stół jest nadal zajęty przez inne spotkanie.'
+      : 'Nie można rozpocząć meczu: jeden z zawodników nadal gra na drugim stole. Sprawdź podpowiedź na górze ekranu.');
+  }
   if (m.timerRunning) {
     m.elapsedSec = getLiveMatchElapsed(m);
     m.timerRunning = false;
     m.timerStartedAt = null;
     saveState('⏸ Stoper meczu wstrzymany');
   } else {
+    m.started = true;
     m.timerRunning = true;
     m.timerStartedAt = Date.now();
-    saveState('▶ Stoper meczu uruchomiony');
+    saveState('▶ Mecz rozpoczęty — stoper uruchomiony');
   }
   renderGameTab();
 }
@@ -820,6 +1249,7 @@ function rerollBreaker(sIdx, slIdx, mIdx) {
   state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${state.sessions[sIdx].id}`, match: `${state.players[m.p1]} vs ${state.players[m.p2]}`, detail: `Zmiana rozbijającego: ${state.players[prev]} → ${state.players[m.breaker]}` });
   saveState('🎲 Zmieniono rozbijającego');
   renderGameTab();
+  renderStandings();
 }
 
 function unlockMatch(sIdx, slIdx, mIdx) {
@@ -828,9 +1258,26 @@ function unlockMatch(sIdx, slIdx, mIdx) {
   if (!confirm('Odblokować wynik tego meczu do poprawy?')) return;
   const prevW = m.winner;
   m.locked = false; m.winner = null; m.blackLoss = null; m.awardedPts = null;
+  if (state.lastCompletedMatch && String(state.lastCompletedMatch.matchId) === String(m.id)) {
+    state.lastCompletedMatch = null;
+  }
   state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${state.sessions[sIdx].id}`, match: `${state.players[m.p1]} vs ${state.players[m.p2]}`, detail: `Odblokowano mecz (poprzednio: ${prevW || 'brak'})` });
   saveState('🔓 Odblokowano mecz');
   renderGameTab();
+  renderStandings();
+}
+
+// Numeracja kolejek jest globalna dla całego sezonu, a nie resetowana na każdym zjeździe.
+// Numer wyliczamy z aktualnej kolejności zjazdów i kolejek, więc przeniesienie kolejki
+// automatycznie aktualizuje numery bez modyfikowania zapisanych meczów.
+function getGlobalSlotNumber(sessionIndex, slotIndex) {
+  const sessions = Array.isArray(state.sessions) ? state.sessions : [];
+  let offset = 0;
+  const safeSessionIndex = Math.max(0, Math.min(sessions.length - 1, Number(sessionIndex) || 0));
+  for (let i = 0; i < safeSessionIndex; i++) {
+    offset += Array.isArray(sessions[i]?.slots) ? sessions[i].slots.length : 0;
+  }
+  return offset + Math.max(0, Number(slotIndex) || 0) + 1;
 }
 
 function populateSessionSelect() {
@@ -863,29 +1310,468 @@ function changeSessionDate() {
 }
 
 
+const UI_PREFS_KEY = 'liga_bilardowa_ui_prefs_v1';
+let uiPrefs = { doubleTableView: true, showNextHints: true };
+
+function loadUiPrefs() {
+  try { uiPrefs = { ...uiPrefs, ...JSON.parse(localStorage.getItem(UI_PREFS_KEY) || '{}') }; } catch {}
+  syncUiPrefsButtons();
+}
+function saveUiPrefs() {
+  try { localStorage.setItem(UI_PREFS_KEY, JSON.stringify(uiPrefs)); } catch {}
+  syncUiPrefsButtons();
+}
+function syncUiPrefsButtons() {
+  const layoutBtn = document.getElementById('layoutToggleBtn');
+  const hintsBtn = document.getElementById('hintsToggleBtn');
+  if (layoutBtn) layoutBtn.textContent = uiPrefs.doubleTableView ? 'V · Widok dwóch stołów: WŁĄCZONY' : 'V · Widok dwóch stołów: WYŁĄCZONY';
+  if (hintsBtn) hintsBtn.textContent = uiPrefs.showNextHints ? '💡 Podpowiedzi: WŁĄCZONE' : '💡 Podpowiedzi: WYŁĄCZONE';
+}
+function toggleDoubleTableView() {
+  uiPrefs.doubleTableView = !uiPrefs.doubleTableView;
+  saveUiPrefs();
+  renderGameTab();
+}
+function toggleNextHints() {
+  uiPrefs.showNextHints = !uiPrefs.showNextHints;
+  saveUiPrefs();
+  renderGameTab();
+}
+
+function renderSessionAttendance(sIdx) {
+  const box = document.getElementById('sessionAttendancePanel');
+  if (!box) return;
+  ensureSessionAttendance();
+  const s = state.sessions[sIdx];
+  if (!s) { box.innerHTML = ''; return; }
+  const chips = [...Array(state.playerCount).keys()].map(i => {
+    const name = escapeHtml(state.players[i] || `Gracz ${i + 1}`);
+    const recorded = getRecordedSessionAttendance(sIdx, i);
+    if (!isPlayerActive(i)) {
+      const historical = recorded === false ? 'NIEOBECNY' : recorded === true ? 'OBECNY · obecnie poza ligą' : 'POZA LIGĄ';
+      const cls = recorded === false ? 'absent' : 'disabled-player';
+      return `<span class="attendance-chip ${cls}">${name}: ${historical}</span>`;
+    }
+    const present = recorded !== false;
+    if (isViewer) return `<span class="attendance-chip ${present ? 'present' : 'absent'}">${name}: ${present ? 'OBECNY' : 'NIEOBECNY'}</span>`;
+    return `<button class="attendance-chip ${present ? 'present' : 'absent'}" onclick="toggleSessionAttendance(${i})">${name}: ${present ? '✓ OBECNY' : '✕ NIEOBECNY'}</button>`;
+  }).join('');
+  box.innerHTML = `<div class="attendance-title">👥 OBECNOŚĆ NA ZJEŹDZIE #${s.id} · Kliknij zawodnika, aby zmienić obecność</div>${chips}`;
+}
+
+function reconcileSessionTableAssignments(sIdx) {
+  const session = state.sessions?.[sIdx];
+  if (!session) return 0;
+  let restored = 0;
+  session.slots.forEach(slot => {
+    const playable = slot.matches.filter(match => !match.winner &&
+      isPlayerPresentOnSession(sIdx, match.p1) && isPlayerPresentOnSession(sIdx, match.p2));
+    for (const tableNo of [1, 2]) {
+      const sameTable = playable.filter(match => Number(match.table) === tableNo);
+      while (sameTable.length > 1) {
+        const candidate = sameTable.find(match => !isMatchStarted(match) && match.plannedTable !== undefined &&
+          Number(match.plannedTable) !== Number(match.table) &&
+          !playable.some(other => other !== match && Number(other.table) === Number(match.plannedTable)));
+        if (!candidate) break;
+        candidate.table = Number(candidate.plannedTable);
+        sameTable.splice(sameTable.indexOf(candidate), 1);
+        restored++;
+      }
+    }
+  });
+  if (restored) {
+    state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${session.id}`, match: 'Przydział stołów', detail: `Przywrócono pierwotny stół dla ${restored} nierozpoczętych meczów po zmianie obecności.` });
+  }
+  return restored;
+}
+
+function toggleSessionAttendance(playerIndex) {
+  if (isViewer) return;
+  const sIdx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
+  const session = state.sessions[sIdx];
+  if (!session || !isPlayerActive(playerIndex)) return;
+  ensureSessionAttendance();
+  const currentlyPresent = isPlayerPresentOnSession(sIdx, playerIndex);
+  const present = getPresentPlayerIndices(sIdx);
+  if (currentlyPresent && present.length <= 2) return alert('Na zjeździe muszą pozostać co najmniej dwie obecne osoby.');
+  if (currentlyPresent) {
+    const activeGame = session.slots.some(slot => slot.matches.some(m => !m.locked && isMatchStarted(m) && (m.p1 === playerIndex || m.p2 === playerIndex)));
+    if (activeGame) return alert('Ten zawodnik ma rozpoczęty, niezakończony mecz. Najpierw zakończ go albo popraw jego status.');
+  }
+  const ok = confirm(`Czy na pewno oznaczyć ${state.players[playerIndex]} jako ${currentlyPresent ? 'NIEOBECNEGO' : 'OBECNEGO'} na zjeździe #${session.id}?`);
+  if (!ok) return;
+  session.attendance[playerIndex] = !currentlyPresent;
+  const restoredTables = !currentlyPresent ? reconcileSessionTableAssignments(sIdx) : 0;
+  state.auditLog.unshift({
+    when: new Date().toLocaleString('pl-PL'),
+    session: `Zjazd #${session.id}`,
+    match: state.players[playerIndex],
+    detail: currentlyPresent ? 'Oznaczono nieobecność na tym zjeździe.' : 'Oznaczono obecność na tym zjeździe.'
+  });
+  saveState(currentlyPresent ? `✕ ${state.players[playerIndex]} — nieobecny na zjeździe` : `✓ ${state.players[playerIndex]} — obecny na zjeździe`);
+  if (restoredTables) showToast(`↔️ Przywrócono pierwotny stół dla ${restoredTables} meczów`);
+  renderGameTab();
+  renderStandings();
+  renderDaySummary();
+  renderHistoryAndAudit();
+}
+
+function flattenSessionMatches(sIdx) {
+  const session = state.sessions[sIdx];
+  if (!session) return [];
+  const refs = [];
+  session.slots.forEach((slot, slIdx) => slot.matches.forEach((match, mIdx) => {
+    const playersAllowed = (match.winner || isPlayerPresentOnSession(sIdx, match.p1)) && (match.winner || isPlayerPresentOnSession(sIdx, match.p2));
+    if (!playersAllowed) return;
+    refs.push({ m: match, sIdx, slIdx, mIdx, slotNo: getGlobalSlotNumber(sIdx, slIdx), order: slIdx * 10 + (match.table || 1) });
+  }));
+  return refs;
+}
+
+function getBusyPlayerSet(refs) {
+  const busy = new Set();
+  refs.filter(ref => isMatchStarted(ref.m)).forEach(ref => { busy.add(ref.m.p1); busy.add(ref.m.p2); });
+  return busy;
+}
+
+function getWaitNames(ref, busyPlayers) {
+  const names = [];
+  if (busyPlayers.has(ref.m.p1)) names.push(state.players[ref.m.p1]);
+  if (busyPlayers.has(ref.m.p2)) names.push(state.players[ref.m.p2]);
+  return names;
+}
+
+function renderFocusMatchCard(ref, label, tableNo, status, extraClass = '', allowReassign = false) {
+  const tableName = tableNo === 1 ? state.t1Name : state.t2Name;
+  if (!ref) return `<div class="focus-match-card empty"><div class="focus-kicker">${label}</div><div>Brak dostępnej pary na ${escapeHtml(tableName)}.</div></div>`;
+  const name1 = escapeHtml(state.players[ref.m.p1] || `Gracz ${ref.m.p1 + 1}`);
+  const name2 = escapeHtml(state.players[ref.m.p2] || `Gracz ${ref.m.p2 + 1}`);
+  const current = label.includes('TERAZ');
+  const id = `match-${ref.sIdx}-${ref.slIdx}-${ref.mIdx}`;
+  const needsReassign = allowReassign && Number(ref.m.table) !== Number(tableNo) && !isMatchStarted(ref.m);
+  const oldTableName = Number(ref.m.table) === 1 ? state.t1Name : state.t2Name;
+  const moveButton = needsReassign
+    ? `<button class="btn-amber" style="margin-top:7px;padding:6px 8px;font-size:.72rem;" onclick="reassignMatchToTable(${ref.sIdx},${ref.slIdx},${ref.mIdx},${tableNo}); return false;">↔️ Przypisz do ${escapeHtml(tableName)}</button><div class="focus-status">Obecnie przypisany: ${escapeHtml(oldTableName)}. Pary i rozbijający pozostają bez zmian.</div>`
+    : '';
+  return `<div class="focus-match-card ${current ? 'current' : 'next'} ${extraClass}" onclick="focusMatch('${id}')" title="Przejdź do kafelka meczu">
+    <div class="focus-kicker">${label} · ${escapeHtml(tableName)}</div>
+    <div class="focus-pair">${name1} — ${name2}</div>
+    <div class="focus-status">${status}</div>${moveButton}
+  </div>`;
+}
+
+function canAssignMatchToTable(ref, tableNo) {
+  if (!ref || ![1, 2].includes(Number(tableNo))) return false;
+  if (Number(ref.m.table) === Number(tableNo)) return true;
+  const slot = state.sessions?.[ref.sIdx]?.slots?.[ref.slIdx];
+  if (!slot) return false;
+  // Match ukryty z powodu nieobecności albo już zakończony nie blokuje stołu w tym zjeździe.
+  return !slot.matches.some(other => other !== ref.m && Number(other.table) === Number(tableNo) &&
+    !other.winner && isPlayerPresentOnSession(ref.sIdx, other.p1) && isPlayerPresentOnSession(ref.sIdx, other.p2));
+}
+
+function reassignMatchToTable(sIdx, slIdx, mIdx, tableNo) {
+  if (isViewer) return;
+  const session = state.sessions?.[sIdx];
+  const slot = session?.slots?.[slIdx];
+  const match = slot?.matches?.[mIdx];
+  if (!match || match.locked) return alert('Nie znaleziono nierozpoczętego meczu do przypisania.');
+  if (isMatchStarted(match)) return alert('Nie można zmienić stołu meczu, który już się rozpoczął.');
+  if (![1, 2].includes(Number(tableNo))) return;
+  if (Number(match.table) === Number(tableNo)) return showToast('Mecz jest już przypisany do tego stołu.');
+  if (!canAssignMatchToTable({ m: match, sIdx, slIdx }, tableNo)) {
+    return alert('W tej samej kolejce drugi mecz jest już przypisany do tego stołu. Wybierz inną podpowiedź.');
+  }
+  const oldTable = Number(match.table) === 1 ? state.t1Name : state.t2Name;
+  const newTable = Number(tableNo) === 1 ? state.t1Name : state.t2Name;
+  if (!confirm(`Przypisać mecz ${state.players[match.p1]} — ${state.players[match.p2]} do ${newTable} zamiast ${oldTable}?\n\nPara, kolejność i rozbijający pozostaną bez zmian. Zmieni się tylko stół tego nierozpoczętego meczu.`)) return;
+  if (match.plannedTable === undefined || match.plannedTable === null) match.plannedTable = Number(match.table);
+  match.table = Number(tableNo);
+  state.auditLog.unshift({
+    when: new Date().toLocaleString('pl-PL'),
+    session: `Zjazd #${session.id}`,
+    match: `${state.players[match.p1]} vs ${state.players[match.p2]}`,
+    detail: `Zmieniono przypisanie stołu: ${oldTable} → ${newTable}; mecz nie był jeszcze rozpoczęty.`
+  });
+  saveState(`↔️ Przypisano mecz do ${newTable}`);
+  renderGameTab();
+  renderStandings();
+  renderFullSchedule();
+  renderHistoryAndAudit();
+  focusMatch(`match-${sIdx}-${slIdx}-${mIdx}`);
+}
+
+function renderMatchFocusPanel(sIdx) {
+  const box = document.getElementById('matchFocusPanel');
+  if (!box) return;
+  const refs = flattenSessionMatches(sIdx).filter(ref => !ref.m.locked);
+  const started = refs.filter(ref => isMatchStarted(ref.m));
+  const busy = getBusyPlayerSet(started);
+  const current = { 1: null, 2: null };
+  const currentNeedsReassign = { 1: false, 2: false };
+  const usedCurrentIds = new Set();
+
+  // Rozpoczęte mecze są nienaruszalne i zajmują swoich zawodników oraz stoły.
+  for (const tableNo of [1, 2]) {
+    const running = started.find(ref => Number(ref.m.table) === tableNo);
+    if (running) {
+      current[tableNo] = running;
+      usedCurrentIds.add(running.m.id || `${running.slIdx}:${running.mIdx}`);
+    }
+  }
+
+  // Dla wolnych stołów szukamy dwóch par, które nie mają wspólnych zawodników.
+  // Najpierw preferujemy pierwotne przypisanie stołu; zmianę stołu proponujemy jawnie.
+  const freeTables = [1, 2].filter(tableNo => !current[tableNo]);
+  const candidatesFor = tableNo => refs.filter(ref =>
+    !isMatchStarted(ref.m) &&
+    !usedCurrentIds.has(ref.m.id || `${ref.slIdx}:${ref.mIdx}`) &&
+    canAssignMatchToTable(ref, tableNo) &&
+    !busy.has(ref.m.p1) && !busy.has(ref.m.p2)
+  );
+  if (freeTables.length === 2) {
+    const t1Candidates = candidatesFor(1);
+    const t2Candidates = candidatesFor(2);
+    let best = null;
+    for (const a of t1Candidates) for (const b of t2Candidates) {
+      if (a.m === b.m) continue;
+      if ([a.m.p1, a.m.p2].some(p => p === b.m.p1 || p === b.m.p2)) continue;
+      const moves = (Number(a.m.table) === 1 ? 0 : 1) + (Number(b.m.table) === 2 ? 0 : 1);
+      const score = moves * 100000 + a.order + b.order;
+      if (!best || score < best.score) best = { a, b, score };
+    }
+    if (best) {
+      current[1] = best.a; current[2] = best.b;
+      currentNeedsReassign[1] = Number(best.a.m.table) !== 1;
+      currentNeedsReassign[2] = Number(best.b.m.table) !== 2;
+      usedCurrentIds.add(best.a.m.id || `${best.a.slIdx}:${best.a.mIdx}`);
+      usedCurrentIds.add(best.b.m.id || `${best.b.slIdx}:${best.b.mIdx}`);
+    } else {
+      // Jeśli nie ma dwóch różnych wolnych par, zajmij tylko jeden stół. Nie pokazuj konfliktu.
+      const options = [
+        ...t1Candidates.map(ref => ({ ref, tableNo: 1 })),
+        ...t2Candidates.map(ref => ({ ref, tableNo: 2 }))
+      ].sort((a, b) => {
+        const moveA = Number(a.ref.m.table) === a.tableNo ? 0 : 1;
+        const moveB = Number(b.ref.m.table) === b.tableNo ? 0 : 1;
+        return moveA - moveB || a.ref.order - b.ref.order;
+      });
+      if (options[0]) {
+        const { ref, tableNo } = options[0];
+        current[tableNo] = ref;
+        currentNeedsReassign[tableNo] = Number(ref.m.table) !== tableNo;
+        usedCurrentIds.add(ref.m.id || `${ref.slIdx}:${ref.mIdx}`);
+      }
+    }
+  } else if (freeTables.length === 1) {
+    const tableNo = freeTables[0];
+    const candidates = candidatesFor(tableNo).sort((a, b) => {
+      const moveA = Number(a.m.table) === tableNo ? 0 : 1;
+      const moveB = Number(b.m.table) === tableNo ? 0 : 1;
+      return moveA - moveB || a.order - b.order;
+    });
+    const ref = candidates[0] || null;
+    current[tableNo] = ref;
+    currentNeedsReassign[tableNo] = Boolean(ref && Number(ref.m.table) !== tableNo);
+    if (ref) usedCurrentIds.add(ref.m.id || `${ref.slIdx}:${ref.mIdx}`);
+  }
+
+  // Dwie następne podpowiedzi również nie mogą zawierać wspólnych zawodników.
+  const suggestions = { 1: null, 2: null };
+  const suggestionNeedsReassign = { 1: false, 2: false };
+  const suggestionCandidates = tableNo => refs.filter(ref =>
+    !isMatchStarted(ref.m) &&
+    !usedCurrentIds.has(ref.m.id || `${ref.slIdx}:${ref.mIdx}`) &&
+    canAssignMatchToTable(ref, tableNo)
+  );
+  let suggestionPair = null;
+  const s1 = suggestionCandidates(1), s2 = suggestionCandidates(2);
+  for (const a of s1) for (const b of s2) {
+    if (a.m === b.m) continue;
+    if ([a.m.p1, a.m.p2].some(p => p === b.m.p1 || p === b.m.p2)) continue;
+    const moves = (Number(a.m.table) === 1 ? 0 : 1) + (Number(b.m.table) === 2 ? 0 : 1);
+    const score = moves * 100000 + a.order + b.order;
+    if (!suggestionPair || score < suggestionPair.score) suggestionPair = { a, b, score };
+  }
+  if (suggestionPair) {
+    suggestions[1] = suggestionPair.a; suggestions[2] = suggestionPair.b;
+  } else {
+    for (const tableNo of [1, 2]) {
+      const usedOther = suggestions[tableNo === 1 ? 2 : 1];
+      const option = suggestionCandidates(tableNo).find(ref => !usedOther ||
+        (ref.m.p1 !== usedOther.m.p1 && ref.m.p1 !== usedOther.m.p2 && ref.m.p2 !== usedOther.m.p1 && ref.m.p2 !== usedOther.m.p2));
+      suggestions[tableNo] = option || null;
+    }
+  }
+  [1, 2].forEach(tableNo => {
+    const ref = suggestions[tableNo];
+    suggestionNeedsReassign[tableNo] = Boolean(ref && Number(ref.m.table) !== tableNo);
+  });
+
+  function currentStatus(ref, tableNo) {
+    if (!ref) return 'Stół wolny — brak teraz pary bez kolizji zawodników.';
+    if (isMatchStarted(ref.m)) return ref.m.timerRunning ? '🔴 GRA W TOKU · stoper działa' : '🔴 GRA W TOKU · stoper zatrzymany';
+    if (currentNeedsReassign[tableNo]) return '🟢 Para gotowa. Wymaga przypisania do tego stołu.';
+    return '🟢 Para gotowa do rozpoczęcia';
+  }
+  function nextStatus(ref, tableNo) {
+    if (!ref) return 'Nie ma kolejnego nierozstrzygniętego spotkania.';
+    const blocked = new Set(busy);
+    [1, 2].forEach(t => { if (current[t]) { blocked.add(current[t].m.p1); blocked.add(current[t].m.p2); } });
+    const wait = getWaitNames(ref, blocked);
+    let status = wait.length ? `⏳ Po zwolnieniu zawodników: ${wait.join(', ')}` : '🟢 Kolejna zaplanowana para';
+    if (suggestionNeedsReassign[tableNo]) status += ' · wymaga przypisania do tego stołu';
+    return status;
+  }
+
+  const columns = [1, 2].map(tableNo => {
+    const nowRef = current[tableNo];
+    const nextRef = suggestions[tableNo];
+    const currentWait = nowRef && !isMatchStarted(nowRef.m) ? getWaitNames(nowRef, busy).length > 0 : false;
+    const nowCard = renderFocusMatchCard(nowRef, 'TERAZ / AKTUALNY MECZ', tableNo, currentStatus(nowRef, tableNo), currentWait ? 'waiting' : '', currentNeedsReassign[tableNo]);
+    const showNext = uiPrefs.showNextHints;
+    const nextCard = showNext ? renderFocusMatchCard(nextRef, 'NASTĘPNY MECZ', tableNo, nextStatus(nextRef, tableNo), 'next', suggestionNeedsReassign[tableNo]) : '';
+    return `<div class="focus-table"><div class="focus-table-title">🎱 ${escapeHtml(tableNo === 1 ? state.t1Name : state.t2Name)}</div>${nowCard}${nextCard}</div>`;
+  }).join('');
+  box.innerHTML = `<div class="focus-grid ${uiPrefs.doubleTableView ? 'two-up' : ''}">${columns}</div>`;
+}
+
+function focusMatch(id) {
+  const el = document.getElementById(id);
+  if (!el) return false;
+  window._matchHighlightTimers = window._matchHighlightTimers || new Map();
+  const previousTimer = window._matchHighlightTimers.get(id);
+  if (previousTimer) clearTimeout(previousTimer);
+  el.classList.remove('saved-match-highlight');
+  // Wymusza ponowne uruchomienie animacji także przy kolejnym kliknięciu tego samego meczu.
+  void el.offsetWidth;
+  el.classList.add('saved-match-highlight');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const timer = setTimeout(() => {
+    const current = document.getElementById(id);
+    if (current) current.classList.remove('saved-match-highlight');
+    window._matchHighlightTimers.delete(id);
+  }, 9000);
+  window._matchHighlightTimers.set(id, timer);
+  return true;
+}
+
+function scrollGameTop() {
+  const top = document.getElementById('gameTopAnchor') || document.getElementById('tab-game');
+  if (top) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function findLastCompletedMatchRef() {
+  const saved = state.lastCompletedMatch;
+  if (!saved || !saved.matchId || !Array.isArray(state.sessions)) return null;
+  for (let sIdx = 0; sIdx < state.sessions.length; sIdx++) {
+    const session = state.sessions[sIdx];
+    for (let slIdx = 0; slIdx < (session.slots || []).length; slIdx++) {
+      const slot = session.slots[slIdx];
+      for (let mIdx = 0; mIdx < (slot.matches || []).length; mIdx++) {
+        const match = slot.matches[mIdx];
+        if (String(match.id) === String(saved.matchId)) return { session, match, sIdx, slIdx, mIdx };
+      }
+    }
+  }
+  return null;
+}
+
+function renderLastCompletedMatchPanel() {
+  const panel = document.getElementById('lastCompletedMatchPanel');
+  if (!panel) return;
+  const ref = findLastCompletedMatchRef();
+  if (!ref || !ref.match.winner || !ref.match.locked) {
+    panel.hidden = true;
+    panel.innerHTML = '';
+    return;
+  }
+  const m = ref.match;
+  const p1 = escapeHtml(state.players[m.p1] || `Gracz ${m.p1 + 1}`);
+  const p2 = escapeHtml(state.players[m.p2] || `Gracz ${m.p2 + 1}`);
+  const winner = escapeHtml(state.players[m.winner === 'p1' ? m.p1 : m.p2] || '—');
+  const table = escapeHtml(Number(m.table) === 2 ? state.t2Name : state.t1Name);
+  const points = Number(m.awardedPts ?? (m.blackLoss ? getBlackWinPts() : state.winPoints)) || 0;
+  panel.innerHTML = `<div><div class="last-completed-kicker">✓ OSTATNIO ZAPISANY MECZ</div><div class="last-completed-main">${p1} – ${p2}</div><div class="last-completed-meta">Zjazd #${ref.session.id} · ${table} · Zwycięzca: ${winner} (+${points} pkt)</div></div><div style="display:flex;flex-wrap:wrap;gap:7px;"><button class="btn-green" onclick="goToLastCompletedMatch()">Pokaż zapisany mecz ↓</button><button class="btn-gray" onclick="scrollGameTop()">↑ Wróć do góry</button></div>`;
+  panel.hidden = false;
+}
+
+function goToLastCompletedMatch() {
+  const ref = findLastCompletedMatchRef();
+  if (!ref) return showToast('Nie znaleziono ostatnio zapisanego meczu.');
+  const select = document.getElementById('sessionSelect');
+  if (select && Number(select.value) !== ref.sIdx) {
+    select.value = String(ref.sIdx);
+    renderGameTab();
+  }
+  setTimeout(() => focusMatch(`match-${ref.sIdx}-${ref.slIdx}-${ref.mIdx}`), 80);
+}
+
+function renderAttendanceHistory() {
+  const box = document.getElementById('attendanceHistoryBox');
+  if (!box) return;
+  ensureSessionAttendance();
+  const headers = [...Array(state.playerCount).keys()].map(i => `<th>${escapeHtml(state.players[i])}</th>`).join('');
+  const rows = state.sessions.map((session, sIdx) => {
+    const cells = [...Array(state.playerCount).keys()].map(i => {
+      const recorded = getRecordedSessionAttendance(sIdx, i);
+      // Historia konkretnego zjazdu ma pierwszeństwo przed statusem ligi obecnie.
+      const status = recorded === false ? 'Nieobecny' : recorded === true ? 'Obecny' : !isPlayerActive(i) ? 'Poza ligą' : 'Domyślnie obecny*';
+      const color = status === 'Nieobecny' ? '#fca5a5' : status === 'Obecny' ? '#6ee7b7' : 'var(--muted)';
+      return `<td style="color:${color};">${status}</td>`;
+    }).join('');
+    return `<tr><td>#${session.id}<br><span style="color:var(--muted);">${session.date || ''}</span></td>${cells}</tr>`;
+  }).join('');
+  box.innerHTML = `<table><thead><tr><th>Zjazd</th>${headers}</tr></thead><tbody>${rows}</tbody></table><div style="font-size:0.72rem;color:var(--muted);margin-top:6px;">* Brak osobnego wpisu obecności oznacza status domyślny. Jeżeli starsza kopia zawiera zmianę obecności w dzienniku, historia odtwarza ją z tego wpisu. Aktualne wyłączenie zawodnika z ligi nie nadpisuje jego dawnej obecności.</div>`;
+}
+
 function renderGameTab() {
   const sIdx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
   const s = state.sessions[sIdx];
   if (!s) return;
+  ensureSessionAttendance();
   document.getElementById('sessionDate').value = s.date;
   document.getElementById('sessionDate').disabled = isViewer;
-  const box = document.getElementById('slotsContainer'); box.innerHTML = '';
+  const box = document.getElementById('slotsContainer');
+  box.innerHTML = '';
+  box.classList.toggle('two-table-view', Boolean(uiPrefs.doubleTableView));
+  syncUiPrefsButtons();
+  renderSessionAttendance(sIdx);
+  renderMatchFocusPanel(sIdx);
+  renderLastCompletedMatchPanel();
 
   s.slots.forEach((sl, slIdx) => {
-    // Ukrywamy wszystkie kafelki meczu, w którym występuje wyłączony zawodnik.
+    // Wyniki już zakończone pozostają widoczne; nierozpoczęte mecze nieobecnych są ukrywane.
     const visibleMatches = sl.matches.map((m, mIdx) => ({ m, mIdx }))
-      .filter(({ m }) => isPlayerActive(m.p1) && isPlayerActive(m.p2));
+      .filter(({ m }) => m.winner || (isPlayerPresentOnSession(sIdx, m.p1) && isPlayerPresentOnSession(sIdx, m.p2)));
     if (!visibleMatches.length) return;
     const playingNow = new Set(visibleMatches.flatMap(({ m }) => [m.p1, m.p2]));
-    const restNames = getActivePlayerIndices().filter(p => !playingNow.has(p)).map(p => state.players[p]);
-    let html = `<div class="slot-box"><div class="slot-head"><span>Kolejka #${sl.slotNo}</span>
-      <span class="rest-pill">${restNames.length ? '⏸️ Pauza: ' + restNames.join(', ') : '🔥 Wszyscy aktywni grają'}</span></div><div class="tables-grid">`;
+    const restNames = getPresentPlayerIndices(sIdx).filter(p => !playingNow.has(p)).map(p => state.players[p]);
+    let html = `<div class="slot-box"><div class="slot-head"><span>Kolejka #${getGlobalSlotNumber(sIdx, slIdx)}</span>
+      <span class="rest-pill">${restNames.length ? '⏸️ Pauza: ' + restNames.join(', ') : '🔥 Wszyscy obecni grają'}</span></div><div class="tables-grid">`;
 
-    visibleMatches.forEach(({ m, mIdx }) => {
+    let orderedMatches = visibleMatches.slice().sort((a, b) => (a.m.table || 1) - (b.m.table || 1));
+    if (uiPrefs.doubleTableView) {
+      const byTable = { 1: orderedMatches.filter(x => x.m.table === 1), 2: orderedMatches.filter(x => x.m.table === 2) };
+      const rows = Math.max(1, byTable[1].length, byTable[2].length);
+      orderedMatches = [];
+      for (let row = 0; row < rows; row++) {
+        orderedMatches.push(byTable[1][row] || { emptyTable: 1 });
+        orderedMatches.push(byTable[2][row] || { emptyTable: 2 });
+      }
+    }
+
+    orderedMatches.forEach(ref => {
+      if (ref.emptyTable) {
+        const tLabel = ref.emptyTable === 1 ? state.t1Name : state.t2Name;
+        html += `<div class="table-placeholder"><strong>🎱 ${escapeHtml(tLabel)}</strong><span style="margin-top:5px;">Brak meczu w tej kolejce</span></div>`;
+        return;
+      }
+      const { m, mIdx } = ref;
       const tLabel = m.table === 1 ? state.t1Name : state.t2Name;
-      const p1Name = state.players[m.p1] || `Gracz ${m.p1+1}`;
-      const p2Name = state.players[m.p2] || `Gracz ${m.p2+1}`;
-      const brName = state.players[m.breaker] || p1Name;
+      const p1Name = escapeHtml(state.players[m.p1] || `Gracz ${m.p1+1}`);
+      const p2Name = escapeHtml(state.players[m.p2] || `Gracz ${m.p2+1}`);
+      const brName = escapeHtml(state.players[m.breaker] || p1Name);
       const key = `${sIdx}-${slIdx}-${mIdx}`;
       const dis = (m.locked || isViewer) ? 'disabled' : '';
       const w1 = m.w1 || 0, w2 = m.w2 || 0;
@@ -894,17 +1780,18 @@ function renderGameTab() {
       const winPtsAwarded = (typeof m.awardedPts === 'number')
         ? m.awardedPts
         : (m.blackLoss ? getBlackWinPts() : Number(state.winPoints));
-
       const p1Pts = m.winner === 'p1' ? `+${winPtsAwarded} pkt 🏆` : (m.blackLoss === 'p1' ? '🎱8 przegrana (0)' : '0 pkt');
       const p2Pts = m.winner === 'p2' ? `+${winPtsAwarded} pkt 🏆` : (m.blackLoss === 'p2' ? '🎱8 przegrana (0)' : '0 pkt');
+      const started = isMatchStarted(m);
+      const tileClass = `match-tile ${m.locked ? 'locked' : ''} ${started ? 'in-progress' : ''}`;
+      const statusLabel = m.locked ? '<span class="status-pill status-done">🔒 ZAKOŃCZONY</span>'
+        : started ? `<span class="status-pill" style="background:rgba(239,68,68,.18);color:#fecaca;border:1px solid #ef4444;">🔴 ${m.timerRunning ? 'GRA W TOKU' : 'GRA – PAUZA'}</span>`
+        : '<span class="status-pill status-open">● DO ROZEGRANIA</span>';
 
-      html += `<div class="match-tile ${m.locked ? 'locked' : ''}">
+      html += `<div class="${tileClass}" id="match-${sIdx}-${slIdx}-${mIdx}">
         <div class="tile-top">
-          <span class="table-badge">🎱 ${tLabel}${m.extraMatch ? ' <span style="color:#fcd34d;">(dodatkowy 1:1)</span>' : ''}${m.carriedFrom ? ` <span style="background:rgba(245,158,11,0.25); color:#fde68a; padding:1px 6px; border-radius:6px; font-size:0.7rem; margin-left:4px;">↪️ Zaległy (Zjazd #${m.carriedFrom})</span>` : ''}</span>
-          ${m.locked
-            ? `<span class="status-pill status-done">🔒 ZAKOŃCZONY</span>
-               ${!isViewer ? `<button class="btn-gray" style="padding:3px 7px; font-size:0.72rem;" onclick="unlockMatch(${sIdx},${slIdx},${mIdx})">🔓 Odblokuj</button>` : ''}`
-            : `<span class="status-pill status-open">● DO ROZEGRANIA</span>`}
+          <span class="table-badge">🎱 ${escapeHtml(tLabel)}${m.extraMatch ? ' <span style="color:#fcd34d;">(dodatkowy 1:1)</span>' : ''}${m.movedForwardFrom ? ` <span style="background:rgba(16,185,129,0.20); color:#6ee7b7; padding:1px 6px; border-radius:6px; font-size:0.7rem; margin-left:4px;">⬅️ Przeniesiony ze zjazdu #${m.movedForwardFrom}</span>` : (m.carriedFrom ? ` <span style="background:rgba(245,158,11,0.25); color:#fde68a; padding:1px 6px; border-radius:6px; font-size:0.7rem; margin-left:4px;">↪️ Zaległy (Zjazd #${m.carriedFrom})</span>` : '')}</span>
+          ${m.locked ? `${statusLabel} ${!isViewer ? `<button class="btn-gray" style="padding:3px 7px; font-size:0.72rem;" onclick="unlockMatch(${sIdx},${slIdx},${mIdx})">🔓 Odblokuj</button>` : ''}` : statusLabel}
         </div>
         <div class="break-line">
           <span>🎯 Rozbija: <strong>${brName}</strong></span>
@@ -912,45 +1799,55 @@ function renderGameTab() {
         </div>
         <div class="timer-strip">
           <span>⏱️ <span class="timer-val" id="mtimer-${key}">${fmtSec(getLiveMatchElapsed(m))}</span></span>
-          ${!isViewer ? `<button class="btn-gray" style="padding:3px 7px; font-size:0.72rem;" ${dis} onclick="toggleMatchTimer(${sIdx},${slIdx},${mIdx})">${m.timerRunning ? '⏸ Pauza' : '▶ Start'}</button>` : ''}
+          ${!isViewer ? `<button class="btn-gray" style="padding:4px 8px; font-size:0.74rem;" ${dis} onclick="toggleMatchTimer(${sIdx},${slIdx},${mIdx})">${m.timerRunning ? '⏸ Pauza' : (started ? '▶ Wznów' : '▶ Start meczu')}</button>` : ''}
         </div>
         <div class="pick-row">
           <button class="pick-btn ${m.winner === 'p1' ? 'winner-picked' : ''}" ${dis} onclick="pickWinner(${sIdx},${slIdx},${mIdx},'p1',null)">
-            <span class="player-name">${p1Name}</span><span style="font-size:0.72rem;">${m.winner ? p1Pts : 'Wygrana'}</span>
+            <span class="player-name">${p1Name}</span><span style="font-size:0.78rem;font-weight:800;">${m.winner ? p1Pts : 'Wygrana'}</span>
           </button>
           <button class="pick-btn ${m.winner === 'p2' ? 'winner-picked' : ''}" ${dis} onclick="pickWinner(${sIdx},${slIdx},${mIdx},'p2',null)">
-            <span class="player-name">${p2Name}</span><span style="font-size:0.72rem;">${m.winner ? p2Pts : 'Wygrana'}</span>
+            <span class="player-name">${p2Name}</span><span style="font-size:0.78rem;font-weight:800;">${m.winner ? p2Pts : 'Wygrana'}</span>
           </button>
         </div>
-        <div style="font-size:0.68rem; color:var(--muted); margin-top:5px; margin-bottom:5px;">Prawidłowe wbicie czarnej bili: kliknij „Wygrana” przy zwycięzcy. Czerwony przycisk „🎱8 FAUL” służy tylko do zapisania przegranej za błędne wbicie 8.</div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px;">
-          <div style="background:rgba(0,0,0,0.22); padding:5px; border-radius:6px; text-align:center;">
-            ${w1 > 0 ? `<div style="font-size:0.76rem; margin-bottom:4px;">${dots1}</div>` : ''}
-            <div style="display:flex; gap:4px; justify-content:center;">
-              <button class="btn-gray" style="padding:3px 6px; font-size:0.7rem;" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},1,1)">+⚪</button>
-              ${w1 > 0 ? `<button class="btn-gray" style="padding:3px 6px; font-size:0.7rem;" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},1,-1)">-⚪</button>` : ''}
-              <button class="btn-red" style="padding:3px 6px; font-size:0.7rem;" ${dis} title="Ten zawodnik błędnie wbił czarną bilę i przegrywa" onclick="recordBlackBallError(${sIdx},${slIdx},${mIdx},'p1')">🎱8 FAUL</button>
+        <div style="font-size:0.68rem; color:var(--muted); margin-top:5px; margin-bottom:5px;">Prawidłowe wbicie czarnej bili: kliknij „Wygrana” przy zwycięzcy. Czerwony przycisk „🎱8 FAUL” służy do zapisania przegranej za błędne wbicie 8.</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:7px;">
+          <div class="ball-panel">
+            <div class="ball-player-label">${p1Name}</div>
+            <div class="ball-dots">${dots1 || '—'}</div>
+            <div class="ball-buttons">
+              <button class="btn-gray ball-action" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},1,1)">+ ⚪</button>
+              ${w1 > 0 ? `<button class="btn-gray ball-action" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},1,-1)">− ⚪</button>` : ''}
+              <button class="btn-red ball-action" ${dis} title="Ten zawodnik błędnie wbił czarną bilę i przegrywa" onclick="recordBlackBallError(${sIdx},${slIdx},${mIdx},'p1')">🎱8 FAUL</button>
             </div>
           </div>
-          <div style="background:rgba(0,0,0,0.22); padding:5px; border-radius:6px; text-align:center;">
-            ${w2 > 0 ? `<div style="font-size:0.76rem; margin-bottom:4px;">${dots2}</div>` : ''}
-            <div style="display:flex; gap:4px; justify-content:center;">
-              <button class="btn-gray" style="padding:3px 6px; font-size:0.7rem;" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},2,1)">+⚪</button>
-              ${w2 > 0 ? `<button class="btn-gray" style="padding:3px 6px; font-size:0.7rem;" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},2,-1)">-⚪</button>` : ''}
-              <button class="btn-red" style="padding:3px 6px; font-size:0.7rem;" ${dis} title="Ten zawodnik błędnie wbił czarną bilę i przegrywa" onclick="recordBlackBallError(${sIdx},${slIdx},${mIdx},'p2')">🎱8 FAUL</button>
+          <div class="ball-panel">
+            <div class="ball-player-label">${p2Name}</div>
+            <div class="ball-dots">${dots2 || '—'}</div>
+            <div class="ball-buttons">
+              <button class="btn-gray ball-action" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},2,1)">+ ⚪</button>
+              ${w2 > 0 ? `<button class="btn-gray ball-action" ${dis} onclick="addWhiteBall(${sIdx},${slIdx},${mIdx},2,-1)">− ⚪</button>` : ''}
+              <button class="btn-red ball-action" ${dis} title="Ten zawodnik błędnie wbił czarną bilę i przegrywa" onclick="recordBlackBallError(${sIdx},${slIdx},${mIdx},'p2')">🎱8 FAUL</button>
             </div>
           </div>
         </div>
+        <div class="tile-bottom-nav"><button class="btn-gray" onclick="scrollGameTop()">⬆️ Wróć do góry</button></div>
       </div>`;
     });
     box.innerHTML += html + `</div></div>`;
   });
   renderQuickMatchControls();
+  renderHeaderForecast();
 }
 function addWhiteBall(sIdx, slIdx, mIdx, playerNum, delta) {
   if (isViewer) return;
-  const m = state.sessions[sIdx].slots[slIdx].matches[mIdx];
-  if (m.locked) return;
+  const m = state.sessions?.[sIdx]?.slots?.[slIdx]?.matches?.[mIdx];
+  if (!m || m.locked) return;
+  if (delta > 0 && !isMatchStarted(m)) {
+    const conflict = getActiveMatchConflict(sIdx, m);
+    if (conflict) return alert(conflict.type === 'table'
+      ? 'Nie można rozpocząć meczu: ten stół jest nadal zajęty przez inne spotkanie.'
+      : 'Nie można rozpocząć meczu: jeden z zawodników nadal gra na drugim stole.');
+  }
 
   const currentCount = playerNum === 1 ? (m.w1 || 0) : (m.w2 || 0);
   if (delta < 0 && currentCount <= 0) return;
@@ -966,6 +1863,7 @@ function addWhiteBall(sIdx, slIdx, mIdx, playerNum, delta) {
 
   if (playerNum === 1) m.w1 = nextCount;
   else m.w2 = nextCount;
+  if (delta > 0) m.started = true;
 
   saveState(delta > 0 ? '⚪ Dodano białą bilę' : '⚪ Cofnięto białą bilę');
   renderGameTab();
@@ -1008,10 +1906,17 @@ function pickWinner(sIdx, slIdx, mIdx, outcome, blackLossPlayer) {
     m.timerStartedAt = null;
   }
 
+  m.started = true;
   m.winner = outcome;
   m.blackLoss = blackLossPlayer || null;
   m.awardedPts = awardedPts;
   m.locked = true;
+  if (!m.id) m.id = uid();
+  state.lastCompletedMatch = {
+    matchId: m.id,
+    sessionId: session.id,
+    savedAt: new Date().toISOString()
+  };
 
   const extra = blackLossPlayer
     ? ` [przegrana czarną bilą: ${state.players[blackLossPlayer === 'p1' ? m.p1 : m.p2]}]`
@@ -1027,6 +1932,12 @@ function pickWinner(sIdx, slIdx, mIdx, outcome, blackLossPlayer) {
   });
   saveState('✓ Wynik zapisany i zablokowany');
   renderGameTab();
+  renderStandings();
+  renderFullSchedule();
+  renderHistoryAndAudit();
+  renderDaySummary();
+  // Po zapisaniu od razu pokaż konkretny kafelek; pozostaje wyraźnie podświetlony przez 9 sekund.
+  setTimeout(() => focusMatch(`match-${sIdx}-${slIdx}-${mIdx}`), 120);
 }
 
 function recordBlackBallError(sIdx, slIdx, mIdx, losingSide) {
@@ -1050,17 +1961,149 @@ function recordBlackBallError(sIdx, slIdx, mIdx, losingSide) {
 
 function addFullRoundToCurrentSession() {
   if (isViewer) return;
-  const sIdx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
-  const s = state.sessions[sIdx];
-  const active = getActivePlayerIndices();
-  if (active.length < 2) return alert('Do rozegrania rundy potrzeba co najmniej 2 aktywnych zawodników.');
-  runDrawWithOverlay('Losowanie kolejnej rundy każdy z każdym...', () => {
-    const newSlots = buildSlotsForCycle(state.playerCount, makeCyclePairs(active), getCurrentUsage(), active);
-    newSlots.forEach(sl => { sl.slotNo = s.slots.length + 1; s.slots.push(sl); });
-    state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${s.id}`, match: 'Zjazd', detail: `Dodano rundę (+${newSlots.length} kolejek)` });
-    saveState('➕ Dodano rundę');
-    renderGameTab();
+  const currentIdx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
+  const currentSession = state.sessions?.[currentIdx];
+  const sourceIdx = currentIdx + 1;
+  const sourceSession = state.sessions?.[sourceIdx];
+  if (!currentSession) return alert('Nie znaleziono bieżącego zjazdu.');
+  if (!sourceSession) return alert('Nie ma kolejnego zjazdu, z którego można przenieść mecze.');
+
+  ensureSessionAttendance();
+  const present = getPresentPlayerIndices(currentIdx).filter(player => getPlayerJoinSessionIndex(state, player) <= currentIdx);
+  if (present.length < 2) return alert('Na bieżącym zjeździe musi być obecnych co najmniej dwóch zawodników.');
+
+  // Jedno kliknięcie = jedna istniejąca runda każdy z każdym dla osób obecnych dziś.
+  // Mecze są pobierane z następnego zjazdu, nigdy nie są generowane od zera.
+  const expectedPairs = makeCyclePairs(present);
+  const pairKey = (a, b) => [Math.min(Number(a), Number(b)), Math.max(Number(a), Number(b))].join(':');
+  const sourceByPair = new Map();
+  sourceSession.slots.forEach((slot, slotIdx) => {
+    (slot.matches || []).forEach((match, matchIdx) => {
+      const p1 = Number(match.p1), p2 = Number(match.p2);
+      if (!Number.isInteger(p1) || !Number.isInteger(p2) || p1 === p2 ||
+          !present.includes(p1) || !present.includes(p2) ||
+          match.winner || match.locked || isMatchStarted(match) || match.timerRunning ||
+          Number(match.elapsedSec) > 0 || Number(match.w1) > 0 || Number(match.w2) > 0 ||
+          match.extraMatch) return;
+      const key = pairKey(p1, p2);
+      if (!sourceByPair.has(key)) sourceByPair.set(key, { match, slot, slotIdx, matchIdx });
+    });
   });
+
+  const selected = [];
+  const missingPairs = [];
+  expectedPairs.forEach(([p1, p2]) => {
+    const found = sourceByPair.get(pairKey(p1, p2));
+    if (found) selected.push({ ...found, p1, p2 });
+    else missingPairs.push(`${state.players[p1]} – ${state.players[p2]}`);
+  });
+
+  if (!selected.length) {
+    return alert(`W zjeździe #${sourceSession.id} nie znaleziono żadnych nierozpoczętych meczów, które można przenieść dla obecnych dziś zawodników. Niczego nie zmieniono.`);
+  }
+  if (missingPairs.length) {
+    return alert(
+      `Nie można przenieść pełnej rundy ze zjazdu #${sourceSession.id}, ponieważ brakuje nierozpoczętych spotkań dla par:\n\n` +
+      missingPairs.join('\n') +
+      `\n\nPrzeniesiono by tylko ${selected.length} z ${expectedPairs.length} meczów, dlatego niczego nie zmieniono. Najpierw sprawdź terminarz lub przelicz go.`
+    );
+  }
+
+  const pairSummary = selected.map(item => `${state.players[item.p1]} – ${state.players[item.p2]}`).join('\n');
+  const ok = confirm(
+    `PRZENIESIENIE JEDNEJ RUNDY\n\n` +
+    `Zjazd źródłowy: #${sourceSession.id}\n` +
+    `Zjazd docelowy: #${currentSession.id}\n` +
+    `Liczba przenoszonych meczów: ${selected.length}\n\n` +
+    `${pairSummary}\n\n` +
+    `Te same mecze zostaną USUNIĘTE z kolejnego zjazdu i przeniesione do bieżącego. ` +
+    `Nie zostaną utworzone nowe pary. Zostaną zachowane identyfikatory, zawodnicy i rozbijający; ` +
+    `stoły zostaną dopasowane do nowej kolejki.\n\nKontynuować?`
+  );
+  if (!ok) return;
+
+  // Obciążenie stołów i rozbić liczymy z całego terminarza, ale odejmujemy
+  // mecze przenoszone, aby nie policzyć ich podwójnie podczas ponownego przydziału stołu.
+  const usage = getCurrentUsage();
+  selected.forEach(({ match }) => {
+    const p1 = Number(match.p1), p2 = Number(match.p2), table = Number(match.table);
+    if (table === 1) { usage.t1[p1] = Math.max(0, usage.t1[p1] - 1); usage.t1[p2] = Math.max(0, usage.t1[p2] - 1); }
+    else if (table === 2) { usage.t2[p1] = Math.max(0, usage.t2[p1] - 1); usage.t2[p2] = Math.max(0, usage.t2[p2] - 1); }
+    const breaker = Number(match.breaker);
+    if (breaker === p1 || breaker === p2) {
+      const opponent = breaker === p1 ? p2 : p1;
+      usage.breaks[breaker] = Math.max(0, usage.breaks[breaker] - 1);
+      usage.pairBreaks[breaker][opponent] = Math.max(0, usage.pairBreaks[breaker][opponent] - 1);
+    }
+  });
+
+  const selectedSet = new Set(selected.map(item => item.match));
+  const items = selected.map(item => ({
+    p1: item.p1,
+    p2: item.p2,
+    // Zachowujemy wcześniej wylosowanego rozbijającego; nie losujemy go ponownie.
+    breaker: (Number(item.match.breaker) === item.p1 || Number(item.match.breaker) === item.p2)
+      ? Number(item.match.breaker) : pickFairBreaker(item.p1, item.p2, usage),
+    _sourceMatch: item.match
+  }));
+
+  const newSlots = [];
+  packMatchesIntoSlots(items).forEach(group => {
+    const assigned = assignTwoTables(group, usage);
+    const matches = assigned.map(assignedMatch => {
+      const sourceItem = group.find(item =>
+        (item.p1 === assignedMatch.p1 && item.p2 === assignedMatch.p2) ||
+        (item.p1 === assignedMatch.p2 && item.p2 === assignedMatch.p1)
+      );
+      const sourceMatch = sourceItem._sourceMatch;
+      const oldTable = Number(sourceMatch.table);
+      return {
+        ...sourceMatch,
+        // Id i wynik cząstkowy zostają; zmieniamy wyłącznie stół w nowym układzie.
+        table: Number(assignedMatch.table),
+        plannedTable: undefined,
+        breaker: Number(sourceItem.breaker),
+        carriedFrom: sourceMatch.carriedFrom ?? sourceSession.id,
+        movedForwardFrom: sourceSession.id,
+        lastMovedFromSession: sourceSession.id,
+        moveHistory: appendMatchMoveHistory(sourceMatch, sourceSession.id, currentSession.id),
+        movedForwardFromTable: sourceMatch.movedForwardFromTable ?? oldTable,
+        started: false,
+        timerRunning: false,
+        timerStartedAt: null
+      };
+    });
+    const playing = new Set(matches.flatMap(match => [match.p1, match.p2]));
+    newSlots.push({
+      slotNo: currentSession.slots.length + newSlots.length + 1,
+      matches,
+      resting: present.filter(player => !playing.has(player))
+    });
+  });
+
+  // Przenieś istniejące obiekty meczów: usuń je ze źródła i dopisz do bieżącego zjazdu.
+  sourceSession.slots.forEach(slot => {
+    slot.matches = (slot.matches || []).filter(match => !selectedSet.has(match));
+  });
+  sourceSession.slots = sourceSession.slots.filter(slot => slot.matches.length > 0);
+  sourceSession.slots.forEach((slot, index) => { slot.slotNo = index + 1; });
+  currentSession.slots.push(...newSlots);
+  currentSession.slots.forEach((slot, index) => { slot.slotNo = index + 1; });
+
+  state.auditLog.unshift({
+    when: new Date().toLocaleString('pl-PL'),
+    session: `Zjazd #${sourceSession.id} → #${currentSession.id}`,
+    match: `${selected.length} przeniesionych meczów`,
+    detail: `Przeniesiono jedną rundę z następnego zjazdu. Nie utworzono nowych par. Zachowano identyfikatory i rozbijających; stoły dopasowano do bieżącej kolejki.`
+  });
+  saveState(`➡️ Przeniesiono ${selected.length} meczów ze zjazdu #${sourceSession.id}`);
+  renderGameTab();
+  renderStandings();
+  renderFullSchedule();
+  populateSummarySelect();
+  renderDaySummary();
+  renderHistoryAndAudit();
+  checkScheduleIntegrity(false);
 }
 
 function carryUnfinishedToNextSession() {
@@ -1068,32 +2111,163 @@ function carryUnfinishedToNextSession() {
   const sIdx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
   const s = state.sessions[sIdx], nextS = state.sessions[sIdx + 1];
   if (!nextS) return alert('Brak kolejnego zjazdu w sezonie.');
+  ensureSessionAttendance();
+  const nextIdx = sIdx + 1;
   const unfinished = [];
+  const stay = [];
   s.slots.forEach(sl => {
-    sl.matches = sl.matches.filter(m => {
-      if (!m.winner && isPlayerActive(m.p1) && isPlayerActive(m.p2)) { unfinished.push({ ...m, id: uid(), locked: false, elapsedSec: getLiveMatchElapsed(m), timerRunning: false, timerStartedAt: null, carriedFrom: m.carriedFrom || s.id }); return false; }
-      return true;
+    sl.matches.forEach(m => {
+      if (!m.winner && !m.locked && isPlayerPresentOnSession(nextIdx, m.p1) && isPlayerPresentOnSession(nextIdx, m.p2)) {
+        unfinished.push({ source: m, sourceSessionId: s.id });
+      } else {
+        stay.push({ slot: sl, match: m });
+      }
     });
   });
-  s.slots = s.slots.filter(sl => sl.matches.length > 0);
-  s.slots.forEach((sl, i) => sl.slotNo = i + 1);
-  if (!unfinished.length) return showToast('Brak nierozegranych meczów');
+  if (!unfinished.length) return showToast('Brak meczów możliwych do przeniesienia — sprawdź obecność na następnym zjeździe.');
+  if (!confirm(`Przenieść ${unfinished.length} nierozstrzygniętych meczów ze zjazdu #${s.id} na #${nextS.id}?\n\nWyniki, białe bile, rozbijający i dotychczasowy czas zostaną zachowane. Mecze graczy nieobecnych na następnym zjeździe pozostaną na swoim miejscu.`)) return;
 
-  const added = [], rem = [...unfinished];
-  while (rem.length > 0) {
-    const first = rem.shift(); first.table = 1;
-    const busy = new Set([first.p1, first.p2]);
-    const idx2 = rem.findIndex(x => !busy.has(x.p1) && !busy.has(x.p2));
-    const ms = [first];
-    if (idx2 !== -1) { const sec = rem.splice(idx2, 1)[0]; sec.table = 2; ms.push(sec); }
-    const pl = new Set(ms.flatMap(x => [x.p1, x.p2]));
-    added.push({ slotNo: 1, matches: ms, resting: getActivePlayerIndices().filter(p => !pl.has(p)) });
+  const movingSet = new Set(unfinished.map(x => x.source));
+  s.slots.forEach(slot => { slot.matches = slot.matches.filter(m => !movingSet.has(m)); });
+  s.slots = s.slots.filter(slot => slot.matches.length > 0);
+  s.slots.forEach((slot, i) => { slot.slotNo = i + 1; });
+
+  const usage = getCurrentUsage();
+  const items = unfinished.map(({ source, sourceSessionId }) => ({
+    p1: source.p1, p2: source.p2, breaker: source.breaker, _source: source, _sourceSessionId: sourceSessionId
+  }));
+  const addedSlots = [];
+  packMatchesIntoSlots(items).forEach(group => {
+    const assigned = assignTwoTables(group, usage);
+    const matches = assigned.map(assignedMatch => {
+      const item = group.find(x => x.p1 === assignedMatch.p1 && x.p2 === assignedMatch.p2) ||
+        group.find(x => x.p1 === assignedMatch.p2 && x.p2 === assignedMatch.p1);
+      const source = item?._source || {};
+      const elapsed = getLiveMatchElapsed(source);
+      return {
+        ...source,
+        id: source.id || uid(),
+        table: assignedMatch.table,
+        plannedTable: undefined,
+        p1: assignedMatch.p1, p2: assignedMatch.p2,
+        breaker: assignedMatch.breaker,
+        winner: null, locked: false,
+        started: Boolean(source.started || source.timerRunning || elapsed > 0 || source.w1 || source.w2),
+        elapsedSec: elapsed,
+        timerRunning: false, timerStartedAt: null,
+        blackLoss: null, awardedPts: null,
+        carriedFrom: source.carriedFrom ?? item?._sourceSessionId,
+        movedForwardFrom: item?._sourceSessionId,
+        lastMovedFromSession: item?._sourceSessionId,
+        moveHistory: appendMatchMoveHistory(source, item?._sourceSessionId, nextS.id)
+      };
+    });
+    const playing = new Set(matches.flatMap(m => [m.p1, m.p2]));
+    addedSlots.push({ slotNo: nextS.slots.length + addedSlots.length + 1, matches,
+      resting: getPresentPlayerIndices(nextIdx).filter(p => !playing.has(p)) });
+  });
+  nextS.slots.push(...addedSlots);
+  nextS.slots.forEach((slot, i) => { slot.slotNo = i + 1; });
+  state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${s.id} → #${nextS.id}`, match: `${unfinished.length} mecz(y)`, detail: `Przeniesiono ${unfinished.length} nierozstrzygniętych meczów. Zachowano wyniki cząstkowe, rozbijających i czas.` });
+  saveState(`➡️ Przeniesiono ${unfinished.length} meczów na zjazd #${nextS.id}`);
+  renderGameTab(); renderStandings(); renderFullSchedule(); renderHistoryAndAudit();
+}
+
+function carryAllUnfinishedToLastSession() {
+  if (isViewer) return;
+  const lastIdx = state.sessions.length - 1;
+  const selectedIdx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
+  if (lastIdx < 1) return alert('Sezon musi mieć co najmniej dwa zjazdy.');
+  if (selectedIdx !== lastIdx) return alert(`Wybierz ostatni zjazd sezonu (#${state.sessions[lastIdx].id}), aby zebrać na nim zaległe mecze.`);
+  ensureSessionAttendance();
+  const lastSession = state.sessions[lastIdx];
+  const presentLast = getPresentPlayerIndices(lastIdx);
+  if (presentLast.length < 2) return alert('Na ostatnim zjeździe muszą być obecni co najmniej dwaj zawodnicy. Ustaw najpierw obecność.');
+
+  const candidates = [];
+  const cannotMove = [];
+  for (let sIdx = 0; sIdx < lastIdx; sIdx++) {
+    const session = state.sessions[sIdx];
+    session.slots.forEach(slot => slot.matches.forEach(match => {
+      if (match.winner || match.locked) return;
+      const p1Ready = isPlayerPresentOnSession(lastIdx, match.p1);
+      const p2Ready = isPlayerPresentOnSession(lastIdx, match.p2);
+      if (p1Ready && p2Ready) candidates.push({ source: match, sourceSession: session });
+      else cannotMove.push({ match, sourceSession: session });
+    }));
   }
-  nextS.slots = [...added, ...nextS.slots];
-  nextS.slots.forEach((sl, i) => sl.slotNo = i + 1);
-  state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${s.id} → #${nextS.id}`, match: `${unfinished.length} mecz(y)`, detail: `Przeniesiono na Zjazd #${nextS.id}` });
-  saveState(`➡️ Przeniesiono ${unfinished.length} mecz(y)`);
-  renderGameTab();
+  if (!candidates.length) {
+    return showToast(cannotMove.length ? `Brak zaległych meczów z udziałem zawodników obecnych na ostatnim zjeździe (${cannotMove.length} czeka).` : 'Nie ma zaległych meczów do przeniesienia.');
+  }
+  const examples = candidates.slice(0, 6).map(x => `${state.players[x.source.p1]} – ${state.players[x.source.p2]} (zjazd #${x.sourceSession.id})`).join('\n');
+  const omittedNote = cannotMove.length ? `\n\n${cannotMove.length} meczów nie przeniosę, ponieważ przynajmniej jeden z zawodników jest oznaczony jako nieobecny na ostatnim zjeździe.` : '';
+  const ok = confirm(
+    `ZEBRANIE ZALEGŁYCH MECZÓW NA OSTATNIM ZJEŹDZIE\n\n` +
+    `Znaleziono ${candidates.length} nierozstrzygniętych meczów z wcześniejszych zjazdów.\n` +
+    `Zostaną przeniesione na zjazd #${lastSession.id}:\n${examples}` +
+    (candidates.length > 6 ? `\n… oraz ${candidates.length - 6} kolejnych.` : '') +
+    `${omittedNote}\n\n` +
+    `Mecze zostaną PRZENIESIONE, a nie skopiowane. Zakończone mecze i obecny terminarz ostatniego zjazdu pozostaną bez zmian. Wyniki cząstkowe, białe bile, rozbijający i czas zostaną zachowane.\n\nKontynuować?`
+  );
+  if (!ok) return;
+
+  const movingSet = new Set(candidates.map(x => x.source));
+  for (let sIdx = 0; sIdx < lastIdx; sIdx++) {
+    const session = state.sessions[sIdx];
+    session.slots.forEach(slot => { slot.matches = slot.matches.filter(match => !movingSet.has(match)); });
+    session.slots = session.slots.filter(slot => slot.matches.length > 0);
+    session.slots.forEach((slot, i) => { slot.slotNo = i + 1; });
+  }
+
+  const usage = getCurrentUsage();
+  const items = candidates.map(({ source, sourceSession }) => ({
+    p1: source.p1, p2: source.p2, breaker: source.breaker, _source: source, _sourceSessionId: sourceSession.id
+  }));
+  const newSlots = [];
+  packMatchesIntoSlots(items).forEach(group => {
+    const assigned = assignTwoTables(group, usage);
+    const matches = assigned.map(assignedMatch => {
+      const item = group.find(x => x.p1 === assignedMatch.p1 && x.p2 === assignedMatch.p2) ||
+        group.find(x => x.p1 === assignedMatch.p2 && x.p2 === assignedMatch.p1);
+      const source = item?._source || {};
+      const elapsed = getLiveMatchElapsed(source);
+      return {
+        ...source,
+        id: source.id || uid(),
+        table: assignedMatch.table,
+        plannedTable: undefined,
+        p1: assignedMatch.p1, p2: assignedMatch.p2,
+        breaker: assignedMatch.breaker,
+        winner: null, locked: false,
+        started: Boolean(source.started || source.timerRunning || elapsed > 0 || source.w1 || source.w2),
+        elapsedSec: elapsed,
+        timerRunning: false, timerStartedAt: null,
+        blackLoss: null, awardedPts: null,
+        carriedFrom: source.carriedFrom ?? item?._sourceSessionId,
+        movedForwardFrom: item?._sourceSessionId,
+        lastMovedFromSession: item?._sourceSessionId,
+        moveHistory: appendMatchMoveHistory(source, item?._sourceSessionId, lastSession.id)
+      };
+    });
+    const playing = new Set(matches.flatMap(m => [m.p1, m.p2]));
+    newSlots.push({ slotNo: lastSession.slots.length + newSlots.length + 1, matches,
+      resting: presentLast.filter(p => !playing.has(p)) });
+  });
+  lastSession.slots.push(...newSlots);
+  lastSession.slots.forEach((slot, i) => { slot.slotNo = i + 1; });
+
+  state.auditLog.unshift({
+    when: new Date().toLocaleString('pl-PL'),
+    session: `Zjazdy 1–${lastSession.id} → #${lastSession.id}`,
+    match: `${candidates.length} zaległych meczów`,
+    detail: `Przeniesiono ${candidates.length} nierozstrzygniętych spotkań na ostatni zjazd. Zachowano identyfikatory, pary, rozbijających i wyniki cząstkowe.${cannotMove.length ? ` Pozostawiono ${cannotMove.length} meczów z udziałem osób nieobecnych na ostatnim zjeździe.` : ''}`
+  });
+  saveState(`🏁 Przeniesiono ${candidates.length} zaległych meczów na ostatni zjazd`);
+  renderGameTab(); renderStandings(); renderFullSchedule(); renderDaySummary(); renderHistoryAndAudit();
+  const finalMessage = cannotMove.length
+    ? `Przeniesiono ${candidates.length} meczów. ${cannotMove.length} pozostawiono, bo zawodnicy nie są obecni na ostatnim zjeździe.`
+    : `Przeniesiono ${candidates.length} zaległych meczów na ostatni zjazd.`;
+  alert(finalMessage);
 }
 
 function computeStandings() {
@@ -1108,16 +2282,38 @@ function computeStandings() {
   const rows = [...Array(n).keys()].map(i => ({
     id: i, name: state.players[i] || `Gracz ${i+1}`,
     played: 0, w: 0, l: 0, pts: 0,
-    breaks: 0, t1: 0, t2: 0, whiteBalls: 0, blackLosses: 0, blackWins: 0, blackWinPtsTotal: 0,
+    breaksDone: 0, breaksPlanned: 0, breaksRemaining: 0,
+    t1Done: 0, t1Planned: 0, t1Remaining: 0, t2Done: 0, t2Planned: 0, t2Remaining: 0,
+    whiteBalls: 0, blackLosses: 0, blackWins: 0, blackWinPtsTotal: 0,
     estTotalSec: 0, untimedCount: 0
   }));
+  // matrix = liczba spotkań zaplanowanych dla pary; bezpośredni = wyniki zakończonych spotkań.
   const matrix = Array.from({ length: n }, () => Array(n).fill(0));
+  const direct = Array.from({ length: n }, () => Array.from({ length: n }, () => ({ played: 0, wins: 0, losses: 0 })));
 
   state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
-    if (m.p1 >= n || m.p2 >= n) return;
+    if (!Number.isInteger(m.p1) || !Number.isInteger(m.p2) || m.p1 < 0 || m.p2 < 0 || m.p1 >= n || m.p2 >= n || m.p1 === m.p2) return;
     matrix[m.p1][m.p2]++; matrix[m.p2][m.p1]++;
-    if (m.table === 1) { rows[m.p1].t1++; rows[m.p2].t1++; } else { rows[m.p1].t2++; rows[m.p2].t2++; }
-    if (m.breaker !== undefined && m.breaker < n) rows[m.breaker].breaks++;
+    if (m.winner === 'p1' || m.winner === 'p2') {
+      const a = direct[m.p1][m.p2];
+      const b = direct[m.p2][m.p1];
+      a.played++; b.played++;
+      if (m.winner === 'p1') { a.wins++; b.losses++; }
+      else { b.wins++; a.losses++; }
+    }
+    const completed = m.winner === 'p1' || m.winner === 'p2';
+    if (Number(m.table) === 1) {
+      rows[m.p1].t1Planned++; rows[m.p2].t1Planned++;
+      if (completed) { rows[m.p1].t1Done++; rows[m.p2].t1Done++; }
+    } else if (Number(m.table) === 2) {
+      rows[m.p1].t2Planned++; rows[m.p2].t2Planned++;
+      if (completed) { rows[m.p1].t2Done++; rows[m.p2].t2Done++; }
+    }
+    const breakerIndex = Number(m.breaker);
+    if (Number.isInteger(breakerIndex) && breakerIndex >= 0 && breakerIndex < n && (breakerIndex === m.p1 || breakerIndex === m.p2)) {
+      rows[breakerIndex].breaksPlanned++;
+      if (completed) rows[breakerIndex].breaksDone++;
+    }
 
     rows[m.p1].whiteBalls += (m.w1 || 0);
     rows[m.p2].whiteBalls += (m.w2 || 0);
@@ -1138,12 +2334,175 @@ function computeStandings() {
       else if (m.winner === 'p2') { rows[m.p2].w++; rows[m.p2].pts += earnedPts; rows[m.p1].l++; }
     }
   })));
+  rows.forEach(row => {
+    row.breaksRemaining = Math.max(0, row.breaksPlanned - row.breaksDone);
+    row.t1Remaining = Math.max(0, row.t1Planned - row.t1Done);
+    row.t2Remaining = Math.max(0, row.t2Planned - row.t2Done);
+  });
   rows.sort((a, b) => b.pts - a.pts || b.w - a.w || a.name.localeCompare(b.name));
-  return { rows, matrix, fallbackAvgSec };
+  return { rows, matrix, direct, fallbackAvgSec };
+}
+
+function getOpenMatchesForForecast(sessionIndex = null) {
+  const pending = [];
+  state.sessions.forEach((session, sIdx) => {
+    if (sessionIndex !== null && sIdx !== sessionIndex) return;
+    (session.slots || []).forEach(slot => (slot.matches || []).forEach(match => {
+      if (match.winner || match.locked) return;
+      if (!Number.isInteger(match.p1) || !Number.isInteger(match.p2) || match.p1 < 0 || match.p2 < 0 || match.p1 >= state.playerCount || match.p2 >= state.playerCount || match.p1 === match.p2) return;
+      if (sessionIndex !== null) {
+        if (!isPlayerPresentOnSession(sIdx, match.p1) || !isPlayerPresentOnSession(sIdx, match.p2)) return;
+      } else if (!isPlayerActive(match.p1) || !isPlayerActive(match.p2)) {
+        return;
+      }
+      pending.push(match);
+    }));
+  });
+  return pending;
+}
+
+function getForecastRemainingCounts(pendingMatches) {
+  const remaining = Array(state.playerCount).fill(0);
+  pendingMatches.forEach(match => {
+    if (Number.isInteger(match.p1) && remaining[match.p1] !== undefined) remaining[match.p1]++;
+    if (Number.isInteger(match.p2) && remaining[match.p2] !== undefined) remaining[match.p2]++;
+  });
+  return remaining;
+}
+
+function getMaximumPossibleWinPoints() {
+  const regular = Number(state.winPoints) || 2;
+  const black = Number(getBlackWinPts()) || 1;
+  return Math.max(regular, black);
+}
+
+function getGuaranteedWinnerStatus(stats, pendingMatches, maxAward) {
+  const completedMatches = Math.floor(stats.reduce((sum, player) => sum + (player.played || 0), 0) / 2);
+  if (!completedMatches) {
+    return { kind: 'waiting', main: 'Oczekiwanie na pierwsze zakończone mecze.', detail: 'Zwycięzca zostanie wskazany po zapisaniu wyników.' };
+  }
+
+  const maxPts = Math.max(...stats.map(player => Number(player.pts) || 0));
+  const leaders = stats.filter(player => (Number(player.pts) || 0) === maxPts);
+  if (leaders.length > 1) {
+    return {
+      kind: 'tied',
+      main: `Remis: ${leaders.map(player => player.name).join(' / ')} — ${maxPts} pkt`,
+      detail: 'Nie ma jeszcze jednego lidera punktowego.'
+    };
+  }
+
+  const leader = leaders[0];
+  const remaining = getForecastRemainingCounts(pendingMatches);
+  const rivals = stats.filter(player => player.id !== leader.id);
+  const rivalCeilings = rivals.map(player => ({
+    player,
+    points: (Number(player.pts) || 0) + (remaining[player.id] || 0) * maxAward
+  }));
+  const highestRival = rivalCeilings.sort((a, b) => b.points - a.points)[0];
+  const secured = rivalCeilings.every(item => item.points < leader.pts);
+
+  if (secured) {
+    return {
+      kind: 'confirmed',
+      main: `🏆 ${leader.name} — ${leader.pts} pkt`,
+      detail: 'Zwycięstwo pewne przy obecnym terminarzu. Żaden rywal nie może już zdobyć tylu punktów.'
+    };
+  }
+
+  return {
+    kind: 'pending',
+    main: `${leader.name} prowadzi — ${leader.pts} pkt`,
+    detail: highestRival
+      ? `Rywal ${highestRival.player.name} może jeszcze zdobyć maks. ${highestRival.points} pkt.`
+      : 'Ostateczny wynik nie jest jeszcze rozstrzygnięty.'
+  };
+}
+
+function buildProjectedRanking(rows, pendingMatches) {
+  const remaining = getForecastRemainingCounts(pendingMatches);
+  const totalPlayed = rows.reduce((sum, player) => sum + (player.played || 0), 0);
+  const totalPoints = rows.reduce((sum, player) => sum + (player.pts || 0), 0);
+  const baseline = totalPlayed > 0 ? totalPoints / totalPlayed : getMaximumPossibleWinPoints() / 2;
+
+  return rows.map(player => {
+    const left = remaining[player.id] || 0;
+    // Jedna średnia ligowa jako wygładzenie ogranicza skoki prognozy przy małej liczbie gier.
+    const pace = player.played > 0 ? (player.pts + baseline) / (player.played + 1) : baseline;
+    // Prognozowany dorobek również pokazujemy jako całkowitą liczbę punktów.
+    // Zaokrąglenie stosujemy przed sortowaniem, aby kolejność odpowiadała widocznym wartościom.
+    return { ...player, remaining: left, projectedPts: Math.round(player.pts + pace * left) };
+  }).sort((a, b) => b.projectedPts - a.projectedPts || b.pts - a.pts || b.w - a.w || a.name.localeCompare(b.name, 'pl'));
+}
+
+function buildDayForecastStats(sessionIndex) {
+  const session = state.sessions[sessionIndex];
+  const stats = [...Array(state.playerCount).keys()].map(i => ({
+    id: i, name: state.players[i] || `Gracz ${i + 1}`, played: 0, w: 0, l: 0, pts: 0
+  }));
+  if (!session) return { stats, pending: [] };
+
+  const visibleMatches = (session.slots || []).flatMap(slot => slot.matches || []).filter(match =>
+    match.winner || (isPlayerPresentOnSession(sessionIndex, match.p1) && isPlayerPresentOnSession(sessionIndex, match.p2))
+  );
+  visibleMatches.forEach(match => {
+    if (!Number.isInteger(match.p1) || !Number.isInteger(match.p2) || !stats[match.p1] || !stats[match.p2]) return;
+    if (match.winner !== 'p1' && match.winner !== 'p2') return;
+    stats[match.p1].played++;
+    stats[match.p2].played++;
+    const earned = (typeof match.awardedPts === 'number') ? match.awardedPts : (match.blackLoss ? getBlackWinPts() : (Number(state.winPoints) || 2));
+    if (match.winner === 'p1') {
+      stats[match.p1].w++; stats[match.p1].pts += earned; stats[match.p2].l++;
+    } else {
+      stats[match.p2].w++; stats[match.p2].pts += earned; stats[match.p1].l++;
+    }
+  });
+  const pending = visibleMatches.filter(match => !match.winner && !match.locked);
+  return { stats, pending };
+}
+
+function formatForecastPoints(value) {
+  return Math.round(Number(value) || 0).toLocaleString('pl-PL', { maximumFractionDigits: 0 });
+}
+
+function renderHeaderForecast() {
+  const box = document.getElementById('headerForecastBox');
+  if (!box) return;
+  const currentSessionIndex = Math.max(0, Math.min(state.sessions.length - 1,
+    parseInt(document.getElementById('sessionSelect')?.value || '0', 10) || 0));
+  const currentSession = state.sessions[currentSessionIndex];
+  const { rows } = computeStandings();
+  const seasonPending = getOpenMatchesForForecast(null);
+  const maxAward = getMaximumPossibleWinPoints();
+  const seasonStatus = getGuaranteedWinnerStatus(rows, seasonPending, maxAward);
+  const { stats: dayStats, pending: dayPending } = buildDayForecastStats(currentSessionIndex);
+  const dayStatus = getGuaranteedWinnerStatus(dayStats, dayPending, maxAward);
+  const projected = buildProjectedRanking(rows, seasonPending);
+
+  const statusCard = (label, status) => `
+    <div class="forecast-status-card ${status.kind === 'confirmed' ? 'confirmed' : (status.kind === 'tied' ? 'tied' : '')}">
+      <div class="forecast-kicker">${label}</div>
+      <div class="forecast-main">${escapeHtml(status.main)}</div>
+      <div class="forecast-detail">${escapeHtml(status.detail)}</div>
+    </div>`;
+
+  box.innerHTML = `
+    <div class="forecast-status-row">
+      ${statusCard(`🏅 Zwycięzca dnia · zjazd #${currentSession?.id ?? '—'}`, dayStatus)}
+      ${statusCard('🏆 Zwycięzca całego sezonu', seasonStatus)}
+    </div>
+    <div class="forecast-ranking">
+      <span class="forecast-ranking-title">📊 Szacowane miejsca końcowe:</span>
+      ${projected.map((player, index) => `
+        <span class="forecast-place"><b>${index + 1}.</b> ${escapeHtml(player.name)} <strong>~${formatForecastPoints(player.projectedPts)} pkt</strong> <small>(teraz ${player.pts})</small>${isPlayerActive(player.id) ? '' : '<small>wyłączony</small>'}</span>
+      `).join('')}
+    </div>
+    <div class="forecast-note">Prognoza miejsc opiera się na dotychczasowej średniej punktów na mecz. „Zwycięzca” pojawia się dopiero wtedy, gdy żaden rywal nie może go dogonić nawet przy wygraniu wszystkich swoich pozostałych meczów — przy obecnym terminarzu i punktacji.</div>
+  `;
 }
 
 function renderStandings() {
-  const { rows, matrix, fallbackAvgSec } = computeStandings();
+  const { rows, matrix, direct, fallbackAvgSec } = computeStandings();
   document.querySelector('#standingsTable tbody').innerHTML = rows.map((r, i) => `
     <tr>
       <td class="num bold">${i+1}</td>
@@ -1154,29 +2513,47 @@ function renderStandings() {
       <td class="num bold" style="color:var(--accent);">${r.pts}</td>
       <td class="num">${r.whiteBalls}</td>
       <td class="num"><span style="color:#fca5a5;">${r.blackLosses}</span> / <span style="color:#6ee7b7;">${r.blackWins}</span> <span style="font-size:0.75rem; color:var(--muted);">(${r.blackWinPtsTotal}p)</span></td>
-      <td class="num">${r.breaks}</td>
-      <td class="num">${r.t1}/${r.t2}</td>
+      <td class="num" title="Wykonano ${r.breaksDone}; przydzielono ${r.breaksPlanned}; pozostało ${r.breaksRemaining}">
+        <strong>${r.breaksDone} wykonane</strong><br><small style="color:var(--muted);">pozostało: ${r.breaksRemaining}</small>
+      </td>
+      <td class="num" title="Stół 1: ${r.t1Done} zakończonych z ${r.t1Planned} przydzielonych; pozostało ${r.t1Remaining}">
+        <strong>${r.t1Done} rozegrane</strong><br><small style="color:var(--muted);">pozostało: ${r.t1Remaining}</small>
+      </td>
+      <td class="num" title="Stół 2: ${r.t2Done} zakończonych z ${r.t2Planned} przydzielonych; pozostało ${r.t2Remaining}">
+        <strong>${r.t2Done} rozegrane</strong><br><small style="color:var(--muted);">pozostało: ${r.t2Remaining}</small>
+      </td>
       <td class="num">${r.estTotalSec ? fmtSec(r.estTotalSec) : '—'}${r.untimedCount && fallbackAvgSec ? ' *' : ''}</td>
     </tr>`).join('');
 
   const n = state.playerCount;
-  let mHtml = `<table><thead><tr><th>Gracz</th>${[...Array(n).keys()].map(j => `<th class="num">${state.players[j]}${isPlayerActive(j) ? '' : ' (wyłączony)'}</th>`).join('')}</tr></thead><tbody>`;
+  let mHtml = `<table><thead><tr><th>Wyniki zawodnika ↓ / Rywal →</th>${[...Array(n).keys()].map(j => `<th class="num">${escapeHtml(state.players[j] || `Gracz ${j+1}`)}${isPlayerActive(j) ? '' : ' (wyłączony)'}</th>`).join('')}</tr></thead><tbody>`;
   for (let i = 0; i < n; i++) {
-    mHtml += `<tr><td class="bold">${state.players[i]}</td>${[...Array(n).keys()].map(j => `<td class="num">${i===j ? '—' : matrix[i][j]}</td>`).join('')}</tr>`;
+    mHtml += `<tr><td class="bold">${escapeHtml(state.players[i] || `Gracz ${i+1}`)}${isPlayerActive(i) ? '' : ' (wyłączony)'}</td>${[...Array(n).keys()].map(j => {
+      if (i === j) return `<td class="num">—</td>`;
+      const d = direct[i][j];
+      const planned = matrix[i][j];
+      return `<td class="num" style="min-width:118px; line-height:1.55;">
+        <strong>Rozegrane: ${d.played}</strong><br>
+        <span style="color:#6ee7b7;">W: ${d.wins}</span> <span style="color:#fca5a5;">P: ${d.losses}</span><br>
+        <span style="font-size:0.7rem; color:var(--muted);">Zaplanowane: ${planned}</span>
+      </td>`;
+    }).join('')}</tr>`;
   }
   document.getElementById('matrixBox').innerHTML = mHtml + `</tbody></table>`;
+  renderHeaderForecast();
 }
 
 function renderFullSchedule() {
-  document.getElementById('fullScheduleBox').innerHTML = state.sessions.map(s => {
-    const visibleSlots = s.slots.map(sl => ({
+  document.getElementById('fullScheduleBox').innerHTML = state.sessions.map((s, sIdx) => {
+    const visibleSlots = (s.slots || []).map((sl, slotIdx) => ({
       slot: sl,
-      matches: sl.matches.filter(m => m.winner || (isPlayerActive(m.p1) && isPlayerActive(m.p2)))
+      globalNo: getGlobalSlotNumber(sIdx, slotIdx),
+      matches: (sl.matches || []).filter(m => m.winner || (isPlayerActive(m.p1) && isPlayerActive(m.p2)))
     })).filter(x => x.matches.length > 0);
     const done = visibleSlots.reduce((a, x) => a + x.matches.filter(m => m.winner).length, 0);
     const tot = visibleSlots.reduce((a, x) => a + x.matches.length, 0);
     return `<div class="slot-box"><div class="slot-head"><span>Zjazd #${s.id} — ${s.date}</span><span class="rest-pill">${done}/${tot} rozegranych</span></div>` +
-      visibleSlots.map(({ slot, matches }) => `<div style="font-size:0.8rem; margin-bottom:4px;"><strong>Kolejka #${slot.slotNo}:</strong> ` +
+      visibleSlots.map(({ slot, matches, globalNo }) => `<div style="font-size:0.8rem; margin-bottom:4px;"><strong>Kolejka #${globalNo}:</strong> ` +
         matches.map(m => `[${m.table===1?state.t1Name:state.t2Name}] ${state.players[m.p1]} vs ${state.players[m.p2]} (🎯${state.players[m.breaker]})${m.winner ? ' ✓' : ''}`).join(' • ') + `</div>`).join('') + `</div>`;
   }).join('');
 }
@@ -1184,7 +2561,7 @@ function renderDaySummary() {
   const idx = parseInt(document.getElementById('summarySessionSelect').value || '0', 10), s = state.sessions[idx];
   if (!s) return;
   const n = state.playerCount, winP = Number(state.winPoints) || 2;
-  const visibleMatches = s.slots.flatMap(sl => sl.matches).filter(m => m.winner || (isPlayerActive(m.p1) && isPlayerActive(m.p2)));
+  const visibleMatches = s.slots.flatMap(sl => sl.matches).filter(m => m.winner || (isPlayerPresentOnSession(idx, m.p1) && isPlayerPresentOnSession(idx, m.p2)));
 
   let dayTimedSum = 0, dayTimedCnt = 0;
   visibleMatches.forEach(m => { if (m.winner && (m.elapsedSec||0) > 0) { dayTimedSum += m.elapsedSec; dayTimedCnt++; } });
@@ -1235,7 +2612,692 @@ function runDrawWithOverlay(label, callback) {
   }, 2500);
 }
 
+function getPairKey(p1, p2) {
+  return [Math.min(Number(p1), Number(p2)), Math.max(Number(p1), Number(p2))].join(':');
+}
+
+// Każdy mecz przeniesiony zachowuje informację o zjeździe, z którego pochodzi.
+// Dzięki temu przeliczenie nie odtwarza go ponownie w pierwotnym terminie.
+// Pełna historia przeniesień pozwala poprawnie rozliczyć także ruch w obie strony,
+// np. zjazd 2 → 1 → 3. Starsze kopie bez moveHistory są obsługiwane przez stare pola.
+function getMatchMoveEdges(match, currentSessionId) {
+  if (Array.isArray(match?.moveHistory) && match.moveHistory.length) {
+    return match.moveHistory.map(edge => ({ from: Number(edge?.from), to: Number(edge?.to) }))
+      .filter(edge => Number.isFinite(edge.from) && Number.isFinite(edge.to) && edge.from !== edge.to);
+  }
+  const sourceId = match?.lastMovedFromSession ?? match?.movedForwardFrom ?? match?.carriedFrom;
+  if (sourceId === undefined || sourceId === null || sourceId === '' || currentSessionId === undefined || currentSessionId === null || Number(sourceId) === Number(currentSessionId)) return [];
+  return [{ from: Number(sourceId), to: Number(currentSessionId) }];
+}
+
+function appendMatchMoveHistory(match, fromSessionId, toSessionId) {
+  const edges = getMatchMoveEdges(match, fromSessionId).map(edge => ({ ...edge }));
+  edges.push({ from: Number(fromSessionId), to: Number(toSessionId) });
+  return edges;
+}
+
+function getMovedOutMatchCounts(sourceState = state) {
+  const counts = new Map();
+  (sourceState.sessions || []).forEach(session => (session.slots || []).forEach(slot => (slot.matches || []).forEach(match => {
+    if (match.extraMatch) return;
+    const p1 = Number(match.p1), p2 = Number(match.p2);
+    if (!Number.isInteger(p1) || !Number.isInteger(p2) || p1 < 0 || p2 < 0 || p1 >= sourceState.playerCount || p2 >= sourceState.playerCount || p1 === p2) return;
+    const pair = getPairKey(p1, p2);
+    getMatchMoveEdges(match, session.id).forEach(edge => {
+      const key = `${Number(edge.from)}|${pair}`;
+      counts.set(key, (counts.get(key) || 0) + 1);
+    });
+  })));
+  return counts;
+}
+
+function getMovedInMatchCounts(sourceState = state) {
+  const counts = new Map();
+  (sourceState.sessions || []).forEach(session => (session.slots || []).forEach(slot => (slot.matches || []).forEach(match => {
+    if (match.extraMatch) return;
+    const p1 = Number(match.p1), p2 = Number(match.p2);
+    if (!Number.isInteger(p1) || !Number.isInteger(p2) || p1 < 0 || p2 < 0 || p1 >= sourceState.playerCount || p2 >= sourceState.playerCount || p1 === p2) return;
+    const pair = getPairKey(p1, p2);
+    getMatchMoveEdges(match, session.id).forEach(edge => {
+      const key = `${Number(edge.to)}|${pair}`;
+      counts.set(key, (counts.get(key) || 0) + 1);
+    });
+  })));
+  return counts;
+}
+
+function getScheduleIntegrityIssues() {
+  const issues = [];
+  const targetCycles = Math.max(1, parseInt(state.cyclesPerSession, 10) || 1);
+  const active = getActivePlayerIndices();
+  const activeSet = new Set(active);
+  const joinAt = [...Array(state.playerCount).keys()].map(i => getPlayerJoinSessionIndex(state, i));
+  // Kontrola liczby spotkań jest sezonowa, a nie osobna dla każdego zjazdu.
+  // Dzięki temu przeniesienie rundy z późniejszego zjazdu na wcześniejszy
+  // (np. 3 mecze danej pary na zjeździe #1 i 1 na #2 zamiast 2+2)
+  // nie jest błędnie zgłaszane jako nadmiar, o ile łączna liczba pozostaje prawidłowa.
+  const pairTotals = new Map();
+  const pairSessionCounts = new Map();
+
+  state.sessions.forEach((session, sIdx) => {
+    const startedPlayers = new Map();
+    const startedTables = new Map();
+
+    (session.slots || []).forEach((slot, slotIdx) => {
+      const globalSlotNo = getGlobalSlotNumber(sIdx, slotIdx);
+      const used = new Map();
+      const usedTables = new Map();
+      (slot.matches || []).forEach(match => {
+        const p1 = Number(match.p1), p2 = Number(match.p2);
+        if (!Number.isInteger(p1) || !Number.isInteger(p2) || p1 === p2 || p1 < 0 || p2 < 0 || p1 >= state.playerCount || p2 >= state.playerCount) {
+          issues.push(`Zjazd #${session.id}, kolejka #${globalSlotNo}: nieprawidłowe indeksy zawodników.`);
+          return;
+        }
+        [p1, p2].forEach(player => {
+          if (used.has(player)) issues.push(`Zjazd #${session.id}, kolejka #${globalSlotNo}: ${state.players[player]} ma dwa mecze równocześnie.`);
+          used.set(player, true);
+        });
+
+        const tableNo = Number(match.table);
+        if (![1, 2].includes(tableNo)) issues.push(`Zjazd #${session.id}, kolejka #${globalSlotNo}: mecz ${state.players[p1]} — ${state.players[p2]} ma nieprawidłowy numer stołu.`);
+        const breaker = Number(match.breaker);
+        if (breaker !== p1 && breaker !== p2) issues.push(`Zjazd #${session.id}, kolejka #${globalSlotNo}: nieprawidłowo przypisany rozbijający w meczu ${state.players[p1]} — ${state.players[p2]}.`);
+
+        const playableHere = !match.winner && !match.locked && isPlayerPresentOnSession(sIdx, p1) && isPlayerPresentOnSession(sIdx, p2);
+        if (playableHere && usedTables.has(tableNo)) issues.push(`Zjazd #${session.id}, kolejka #${globalSlotNo}: dwa dostępne mecze są przypisane do tego samego stołu.`);
+        if (playableHere && [1, 2].includes(tableNo)) usedTables.set(tableNo, true);
+
+        if (isMatchStarted(match)) {
+          if (startedTables.has(tableNo)) issues.push(`Zjazd #${session.id}: rozpoczęto równocześnie dwa mecze na ${tableNo === 1 ? state.t1Name : state.t2Name}.`);
+          startedTables.set(tableNo, true);
+          [p1, p2].forEach(player => {
+            if (startedPlayers.has(player)) issues.push(`Zjazd #${session.id}: ${state.players[player]} ma dwa rozpoczęte, niezakończone mecze.`);
+            startedPlayers.set(player, true);
+          });
+        }
+
+        // Każdy rzeczywiście zaplanowany mecz pary liczymy do limitu sezonowego,
+        // niezależnie od etykiety extraMatch/przeniesiony. W przeciwnym razie
+        // omyłkowo dodana kopia tej samej pary znikałaby z kontroli.
+        const key = getPairKey(p1, p2);
+        pairTotals.set(key, (pairTotals.get(key) || 0) + 1);
+        if (!pairSessionCounts.has(key)) pairSessionCounts.set(key, new Map());
+        const perSession = pairSessionCounts.get(key);
+        perSession.set(Number(session.id), (perSession.get(Number(session.id)) || 0) + 1);
+      });
+    });
+  });
+
+  // Liczymy należną pulę meczów dla każdej pary przez cały sezon.
+  // Różne rozłożenie między zjazdami jest dozwolone (np. 3+1 po przeniesieniu rundy),
+  // ale suma musi odpowiadać liczbie zjazdów, w których obaj gracze byli już w lidze.
+  for (let a = 0; a < state.playerCount; a++) {
+    for (let b = a + 1; b < state.playerCount; b++) {
+      const firstEligibleSession = Math.max(joinAt[a], joinAt[b]);
+      if (firstEligibleSession >= state.sessions.length) continue;
+      const eligibleSessions = state.sessions.length - firstEligibleSession;
+      const expectedTotal = eligibleSessions * targetCycles;
+      const key = getPairKey(a, b);
+      const actualTotal = pairTotals.get(key) || 0;
+      const perSession = pairSessionCounts.get(key) || new Map();
+      const distribution = state.sessions
+        .map(session => perSession.get(Number(session.id)) || 0)
+        .filter(count => count > 0);
+      const distributionText = distribution.length ? ` (rozkład między zjazdami: ${distribution.join(' + ')})` : '';
+
+      // Dla aktywnych graczy raportujemy braki i nadmiary. Dla wyłączonych
+      // zachowujemy historyczne mecze i zgłaszamy wyłącznie nadmiary.
+      if (activeSet.has(a) && activeSet.has(b) && actualTotal < expectedTotal) {
+        issues.push(`Para ${state.players[a]} — ${state.players[b]} ma ${actualTotal}/${expectedTotal} podstawowych meczów w całym sezonie (brakuje ${expectedTotal - actualTotal}).${distributionText}`);
+      } else if (actualTotal > expectedTotal) {
+        issues.push(`Para ${state.players[a]} — ${state.players[b]} ma ${actualTotal} podstawowych meczów w całym sezonie, a powinna mieć ${expectedTotal}.${distributionText}`);
+      }
+    }
+  }
+
+  return [...new Set(issues)];
+}
+
+function getPlayerJoinSessionIndex(sourceState, playerIndex) {
+  const saved = sourceState.playerJoinFromSession;
+  const savedValue = Array.isArray(saved) ? Number(saved[playerIndex]) : NaN;
+  if (Number.isInteger(savedValue) && savedValue > 0) {
+    return Math.max(0, Math.min(sourceState.sessions.length - 1, savedValue));
+  }
+  // Old backups did not store this field. Recover the join point from the audit log.
+  const playerName = sourceState.players?.[playerIndex];
+  if (playerName) {
+    const entry = (sourceState.auditLog || []).find(item =>
+      String(item.match || '').trim() === `Nowy zawodnik: ${playerName}` &&
+      String(item.detail || '').includes('Dodano zawodnika w trakcie sezonu')
+    );
+    const match = String(entry?.session || '').match(/Zjazd\s*#(\d+)/i);
+    if (match) {
+      const idx = sourceState.sessions.findIndex(session => Number(session.id) === Number(match[1]));
+      if (idx >= 0) return idx;
+    }
+  }
+  return Number.isInteger(savedValue) && savedValue >= 0 ? Math.min(savedValue, Math.max(0, sourceState.sessions.length - 1)) : 0;
+}
+
+function ensurePlayerFixturesForPlayer(playerIndex, fromSessionIndex) {
+  if (!Number.isInteger(playerIndex) || !isPlayerActive(playerIndex) || !state.sessions.length) return 0;
+  const cycles = Math.max(1, parseInt(state.cyclesPerSession, 10) || 1);
+  const joinAt = getPlayerJoinSessionIndex(state, playerIndex);
+  const startAt = Math.max(0, joinAt, Number(fromSessionIndex) || 0);
+  const movedOut = getMovedOutMatchCounts(state);
+  const movedInCounts = getMovedInMatchCounts(state);
+  const usage = getCurrentUsage();
+  let added = 0;
+
+  for (let sIdx = startAt; sIdx < state.sessions.length; sIdx++) {
+    const session = state.sessions[sIdx];
+    const opponents = getActivePlayerIndices().filter(i => i !== playerIndex && getPlayerJoinSessionIndex(state, i) <= sIdx);
+    for (const opponent of opponents) {
+      const pairKey = getPairKey(playerIndex, opponent);
+      // Liczymy także mecze przeniesione DO tego zjazdu. Ich brak w liczniku
+      // powodował, że ponowne włączenie zawodnika mogło dopisać duplikat.
+      const pairFixtures = (session.slots || []).reduce((all, slot) => all.concat((slot.matches || []).filter(match =>
+        getPairKey(match.p1, match.p2) === pairKey
+      )), []);
+      const movedIn = movedInCounts.get(`${Number(session.id)}|${pairKey}`) || 0;
+      const alreadyMovedOut = movedOut.get(`${Number(session.id)}|${pairKey}`) || 0;
+      const sessionQuota = Math.max(0, cycles + movedIn - alreadyMovedOut);
+      const missing = Math.max(0, sessionQuota - pairFixtures.length);
+
+      for (let i = 0; i < missing; i++) {
+        const item = { p1: playerIndex, p2: opponent, breaker: pickFairBreaker(playerIndex, opponent, usage) };
+        const match = assignTwoTables([item], usage)[0];
+        const resting = getPresentPlayerIndices(sIdx).filter(p => p !== playerIndex && p !== opponent);
+        session.slots.push({ slotNo: session.slots.length + 1, matches: [match], resting });
+        added++;
+      }
+    }
+  }
+  return added;
+}
+
+function isFixedForScheduleRecalc(match) {
+  // Chronimy wyłącznie mecze zakończone/zablokowane oraz faktycznie rozpoczęte.
+  // Etykieta extraMatch i historia przeniesienia nie mogą blokować naprawy:
+  // nierozpoczęty duplikat tej samej pary musi dać się usunąć albo przeliczyć.
+  return Boolean(match && (match.winner || match.locked || isMatchStarted(match) || match.timerRunning ||
+    Number(match.elapsedSec) > 0 || Number(match.w1) > 0 || Number(match.w2) > 0));
+}
+
+function buildSafeScheduleRecalculation(sourceState) {
+  const next = JSON.parse(JSON.stringify(sourceState));
+  const n = next.playerCount;
+  const targetCycles = Math.max(1, parseInt(next.cyclesPerSession, 10) || 1);
+  const active = Array.from({ length: n }, (_, i) => i)
+    .filter(i => !Array.isArray(next.activePlayers) || next.activePlayers[i] !== false);
+  const joinAt = Array.from({ length: n }, (_, i) => getPlayerJoinSessionIndex(next, i));
+  const stats = {
+    fixedFinished: 0, fixedStarted: 0, fixedManual: 0, manualRepacked: 0,
+    duplicateRemoved: 0, missingAdded: 0, existingRepacked: 0,
+    tablesChanged: 0, breakersChanged: 0, fixedOverTarget: [],
+    processedSessions: next.sessions.length
+  };
+
+  // Ustal pary, które już mają jakiekolwiek spotkanie w historii. Dzięki temu
+  // chwilowo wyłączeni zawodnicy zachowują swój terminarz i też mają poprawiane
+  // stoły; nie tworzymy natomiast nowych par dla dwóch osób wyłączonych od początku.
+  const pairsWithFixtures = new Set();
+  for (const session of next.sessions) for (const slot of (session.slots || [])) for (const match of (slot.matches || [])) {
+    const p1 = Number(match.p1), p2 = Number(match.p2);
+    if (Number.isInteger(p1) && Number.isInteger(p2) && p1 >= 0 && p2 >= 0 && p1 < n && p2 < n && p1 !== p2) {
+      pairsWithFixtures.add(getPairKey(p1, p2));
+    }
+  }
+
+  const sessionPlans = [];
+  const anchorRecords = [];
+  const movedOutBySessionPair = getMovedOutMatchCounts(next);
+  const movedInBySessionPair = getMovedInMatchCounts(next);
+  const fixedCountsBySessionPair = new Map();
+  const quotaBySessionPair = new Map();
+
+  // Count fixed/unstarted records for every pair/session before changing anything.
+  for (let sIdx = 0; sIdx < next.sessions.length; sIdx++) {
+    const session = next.sessions[sIdx];
+    for (const slot of (session.slots || [])) for (const match of (slot.matches || [])) {
+      const p1 = Number(match.p1), p2 = Number(match.p2);
+      if (!Number.isInteger(p1) || !Number.isInteger(p2) || p1 < 0 || p2 < 0 || p1 >= n || p2 >= n || p1 === p2) continue;
+      if (sIdx < Math.max(joinAt[p1], joinAt[p2])) continue;
+      const key = `${Number(session.id)}|${getPairKey(p1, p2)}`;
+      if (isFixedForScheduleRecalc(match)) fixedCountsBySessionPair.set(key, (fixedCountsBySessionPair.get(key) || 0) + 1);
+    }
+  }
+
+  // Reconcile quotas globally per pair. If a pair has more immutable finished
+  // games in one session than its normal quota, move that quota allowance away
+  // from another session. This lets the repair remove an unstarted duplicate
+  // elsewhere in the season while keeping every finished result untouched.
+  for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) {
+    const pairKey = getPairKey(a, b);
+    const pairExistsInLeague = (active.includes(a) && active.includes(b)) || pairsWithFixtures.has(pairKey);
+    if (!pairExistsInLeague) continue;
+    const firstEligible = Math.max(joinAt[a], joinAt[b]);
+    if (firstEligible >= next.sessions.length) continue;
+    const entries = [];
+    let expectedTotal = 0, fixedTotal = 0;
+    for (let sIdx = firstEligible; sIdx < next.sessions.length; sIdx++) {
+      const session = next.sessions[sIdx];
+      const key = `${Number(session.id)}|${pairKey}`;
+      const baseQuota = Math.max(0, targetCycles + (movedInBySessionPair.get(key) || 0) - (movedOutBySessionPair.get(key) || 0));
+      const fixedCount = fixedCountsBySessionPair.get(key) || 0;
+      expectedTotal += baseQuota;
+      fixedTotal += fixedCount;
+      entries.push({ key, sIdx, fixedCount, quota: Math.max(baseQuota, fixedCount) });
+    }
+    if (fixedTotal > expectedTotal) {
+      entries.forEach(entry => quotaBySessionPair.set(entry.key, entry.fixedCount));
+      stats.fixedOverTarget.push(`${next.players[a]} – ${next.players[b]}: ${fixedTotal} meczów już rozegranych/rozpoczętych przy limicie sezonowym ${expectedTotal}. Zachowano wszystkie; pozostałych nierozpoczętych kopii tej pary nie planuj.`);
+      continue;
+    }
+    let quotaExcess = entries.reduce((sum, entry) => sum + entry.quota, 0) - expectedTotal;
+    // Reduce spare quota from the latest sessions first. Fixed matches are never reduced.
+    for (const entry of [...entries].sort((x, y) => y.sIdx - x.sIdx)) {
+      if (quotaExcess <= 0) break;
+      const reducible = Math.max(0, entry.quota - entry.fixedCount);
+      const reduction = Math.min(reducible, quotaExcess);
+      entry.quota -= reduction;
+      quotaExcess -= reduction;
+    }
+    entries.forEach(entry => quotaBySessionPair.set(entry.key, entry.quota));
+    if (quotaExcess > 0) stats.fixedOverTarget.push(`${next.players[a]} – ${next.players[b]}: nie można rozłożyć limitu sezonowego ${expectedTotal} bez naruszenia zakończonych/rozpoczętych meczów.`);
+  }
+
+  // Pass 1: only completed/started matches are fixed. Every unstarted match,
+  // including extraMatch and moved matches, participates in pair quota repair.
+  next.sessions.forEach((session, sIdx) => {
+    if (!Array.isArray(session.slots)) session.slots = [];
+    const anchorSlots = session.slots.map(slot => ({ ...slot, matches: [] }));
+    const movableByPair = new Map();
+    const fixedByPair = new Map();
+
+    for (let slotIdx = 0; slotIdx < session.slots.length; slotIdx++) {
+      const slot = session.slots[slotIdx];
+      const matches = Array.isArray(slot.matches) ? slot.matches : [];
+      for (const match of matches) {
+        const p1 = Number(match.p1), p2 = Number(match.p2);
+        const valid = Number.isInteger(p1) && Number.isInteger(p2) && p1 >= 0 && p2 >= 0 && p1 < n && p2 < n && p1 !== p2;
+        if (!valid) {
+          anchorSlots[slotIdx].matches.push(match);
+          anchorRecords.push({ sIdx, match, valid: false });
+          continue;
+        }
+        const pairKey = getPairKey(p1, p2);
+        const pairExistsInLeague = active.includes(p1) && active.includes(p2) || pairsWithFixtures.has(pairKey);
+        const eligibleByJoinDate = sIdx >= Math.max(joinAt[p1], joinAt[p2]);
+        const eligible = eligibleByJoinDate && pairExistsInLeague;
+        const fixed = isFixedForScheduleRecalc(match);
+
+        if (eligible && !fixed) {
+          if (!movableByPair.has(pairKey)) movableByPair.set(pairKey, []);
+          movableByPair.get(pairKey).push(match);
+        } else {
+          anchorSlots[slotIdx].matches.push(match);
+          anchorRecords.push({ sIdx, match, valid: true });
+          if (eligible && fixed) fixedByPair.set(pairKey, (fixedByPair.get(pairKey) || 0) + 1);
+          if (match.extraMatch || match.carriedFrom || match.movedForwardFrom || match.lastMovedFromSession ||
+              (Array.isArray(match.moveHistory) && match.moveHistory.length)) stats.fixedManual++;
+          if (match.winner || match.locked) stats.fixedFinished++;
+          else if (isMatchStarted(match)) stats.fixedStarted++;
+        }
+      }
+    }
+
+    const pending = [];
+    const expectedPairs = [];
+    for (let a = 0; a < n; a++) {
+      for (let b = a + 1; b < n; b++) {
+        const pairKey = getPairKey(a, b);
+        const pairExistsInLeague = (active.includes(a) && active.includes(b)) || pairsWithFixtures.has(pairKey);
+        if (!pairExistsInLeague || sIdx < Math.max(joinAt[a], joinAt[b])) continue;
+        expectedPairs.push({ a, b, key: pairKey });
+      }
+    }
+
+    for (const pair of expectedPairs) {
+      // Przeniesienie przesuwa limit między zjazdami, ale nie zmienia sumy sezonu.
+      const quotaKey = `${Number(session.id)}|${pair.key}`;
+      const fixedCount = fixedByPair.get(pair.key) || 0;
+      const sessionQuota = quotaBySessionPair.has(quotaKey)
+        ? quotaBySessionPair.get(quotaKey)
+        : Math.max(0, targetCycles + (movedInBySessionPair.get(quotaKey) || 0) - (movedOutBySessionPair.get(quotaKey) || 0));
+      const allowedMovable = Math.max(0, sessionQuota - fixedCount);
+      const existingMovable = [...(movableByPair.get(pair.key) || [])];
+
+      // Zachowaj najpierw zwykłe mecze, następnie prawidłowo przeniesione.
+      // Jawnie oznaczone extraMatch są pierwszymi kandydatami do odrzucenia,
+      // gdy są nadmiarowe dla tej samej pary i zjazdu.
+      existingMovable.sort((x, y) => {
+        const score = match => (match.extraMatch ? 100 : 0) +
+          (getMatchMoveEdges(match, session.id).length ? 0 : 10);
+        return score(x) - score(y);
+      });
+      const keep = existingMovable.slice(0, allowedMovable);
+      stats.duplicateRemoved += Math.max(0, existingMovable.length - keep.length);
+      keep.forEach(match => {
+        pending.push({ match, isNew: false, p1: pair.a, p2: pair.b });
+        if (match.extraMatch || match.carriedFrom || match.movedForwardFrom || match.lastMovedFromSession ||
+            (Array.isArray(match.moveHistory) && match.moveHistory.length)) stats.manualRepacked++;
+      });
+
+      const missing = Math.max(0, sessionQuota - fixedCount - keep.length);
+      for (let i = 0; i < missing; i++) {
+        const created = {
+          id: uid(), p1: pair.a, p2: pair.b, table: 1, breaker: pair.a,
+          winner: null, locked: false, started: false, timerRunning: false,
+          timerStartedAt: null, elapsedSec: 0, w1: 0, w2: 0,
+          blackLoss: null, awardedPts: null
+        };
+        pending.push({ match: created, isNew: true, p1: pair.a, p2: pair.b });
+        stats.missingAdded++;
+      }
+    }
+
+    // Zachowaj nietypowe/niekwalifikujące się rekordy bez ingerencji.
+    for (const [key, list] of movableByPair.entries()) {
+      if (expectedPairs.some(pair => pair.key === key)) continue;
+      list.forEach(match => {
+        const originalSlotIndex = session.slots.findIndex(slot => slot.matches?.includes(match));
+        if (originalSlotIndex >= 0) anchorSlots[originalSlotIndex].matches.push(match);
+      });
+    }
+
+    const preservedSlots = anchorSlots.filter(slot => slot.matches.length > 0);
+    preservedSlots.forEach((slot, index) => { slot.slotNo = index + 1; });
+    sessionPlans.push({ session, sIdx, anchorSlots: preservedSlots, pending, nextSlotNo: preservedSlots.length + 1 });
+  });
+
+  // Finished/started matches are immutable anchors. First determine the exact
+  // table split per pair across the whole season: for 20 meetings, 10 on each
+  // table. This guarantees 50/50 per player when every pair has 20 fixtures.
+  const fixedPairTables = new Map();
+  const fixedPairBreakers = new Map();
+  for (const record of anchorRecords) {
+    const match = record.match;
+    if (!record.valid) continue;
+    const p1 = Number(match.p1), p2 = Number(match.p2), table = Number(match.table);
+    const pairKey = getPairKey(p1, p2);
+    if (!fixedPairTables.has(pairKey)) fixedPairTables.set(pairKey, { t1: 0, t2: 0 });
+    if (table === 1) fixedPairTables.get(pairKey).t1++;
+    else if (table === 2) fixedPairTables.get(pairKey).t2++;
+    if (!fixedPairBreakers.has(pairKey)) fixedPairBreakers.set(pairKey, { [p1]: 0, [p2]: 0 });
+    const breaker = Number(match.breaker);
+    if (breaker === p1 || breaker === p2) fixedPairBreakers.get(pairKey)[breaker]++;
+  }
+
+  // Gather unfinished fixtures in stable season order. The safe recalculation
+  // must be idempotent: a second click on an already-correct schedule must not
+  // randomly change tables or breakers.
+  const pendingByPair = new Map();
+  for (const plan of sessionPlans) for (const item of plan.pending) {
+    const pairKey = getPairKey(item.p1, item.p2);
+    if (!pendingByPair.has(pairKey)) pendingByPair.set(pairKey, []);
+    pendingByPair.get(pairKey).push(item);
+  }
+  const assignedTableByMatch = new Map();
+  const assignedBreakerByMatch = new Map();
+
+  for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) {
+    const pairKey = getPairKey(a, b);
+    const pendingItems = [...(pendingByPair.get(pairKey) || [])];
+    if (!pendingItems.length) continue;
+    const firstEligible = Math.max(joinAt[a], joinAt[b]);
+    const totalExpected = Math.max(0, (next.sessions.length - firstEligible) * targetCycles);
+    const fixedTables = fixedPairTables.get(pairKey) || { t1: 0, t2: 0 };
+    const fixedBreaks = fixedPairBreakers.get(pairKey) || { [a]: 0, [b]: 0 };
+
+    // Preserve as many current table assignments as possible. Only move the
+    // minimum number required to reach the pair's season-wide 50/50 split.
+    const nominalT1 = Math.round(totalExpected / 2);
+    const targetT1 = Math.max(fixedTables.t1, Math.min(totalExpected - fixedTables.t2, nominalT1));
+    const needPendingT1 = Math.max(0, Math.min(pendingItems.length, targetT1 - fixedTables.t1));
+    const currentT1 = pendingItems.filter(item => Number(item.match.table) === 1);
+    const currentT2 = pendingItems.filter(item => Number(item.match.table) !== 1);
+    const keepT1 = currentT1.slice(0, needPendingT1);
+    const fillT1 = currentT2.slice(0, Math.max(0, needPendingT1 - keepT1.length));
+    const selectedT1 = new Set([...keepT1, ...fillT1].map(item => item.match));
+    pendingItems.forEach(item => assignedTableByMatch.set(item.match, selectedT1.has(item.match) ? 1 : 2));
+
+    if (fixedTables.t1 > nominalT1 || fixedTables.t2 > totalExpected - nominalT1) {
+      stats.fixedOverTarget.push(`${next.players[a]} – ${next.players[b]}: zakończone/rozpoczęte mecze uniemożliwiają idealny podział stołów ${nominalT1}/${totalExpected - nominalT1}; zachowano wszystkie stałe mecze.`);
+    }
+
+    // Balance breakers per pair while retaining every already-correct choice.
+    // In a 20-match pair series each player should normally break 10 times.
+    const nominalBreakA = Math.round(totalExpected / 2);
+    const fixedA = fixedBreaks[a] || 0;
+    const fixedB = fixedBreaks[b] || 0;
+    const targetBreakA = Math.max(fixedA, Math.min(totalExpected - fixedB, nominalBreakA));
+    const needPendingA = Math.max(0, Math.min(pendingItems.length, targetBreakA - fixedA));
+    const currentA = pendingItems.filter(item => Number(item.match.breaker) === a);
+    const currentB = pendingItems.filter(item => Number(item.match.breaker) === b);
+    const keepA = currentA.slice(0, needPendingA);
+    const fillA = currentB.slice(0, Math.max(0, needPendingA - keepA.length));
+    const selectedA = new Set([...keepA, ...fillA].map(item => item.match));
+    pendingItems.forEach(item => assignedBreakerByMatch.set(item.match, selectedA.has(item.match) ? a : b));
+
+    if (fixedA > nominalBreakA || fixedB > totalExpected - nominalBreakA) {
+      stats.fixedOverTarget.push(`${next.players[a]} – ${next.players[b]}: zakończone/rozpoczęte rozbicia uniemożliwiają idealny podział; zachowano wszystkie stałe mecze.`);
+    }
+  }
+
+  // Pair one table-1 fixture with one table-2 fixture only when the players are
+  // disjoint. A simple augmenting-path matcher maximizes two-table rounds while
+  // guaranteeing that nobody is scheduled at both tables in the same slot.
+  function pairAssignedTables(table1Matches, table2Matches, sessionIndex) {
+    // Keep deterministic order (pair order + existing schedule order). This
+    // makes safe recalculation repeatable and prevents needless reshuffling.
+    const t1 = [...table1Matches], t2 = [...table2Matches];
+    const t1ToT2 = Array(t1.length).fill(-1);
+    function compatible(i, j) {
+      const a = t1[i], b = t2[j];
+      return Number(a.p1) !== Number(b.p1) && Number(a.p1) !== Number(b.p2) &&
+        Number(a.p2) !== Number(b.p1) && Number(a.p2) !== Number(b.p2);
+    }
+    function augment(t2Index, seen) {
+      for (let i = 0; i < t1.length; i++) {
+        if (seen[i] || !compatible(i, t2Index)) continue;
+        seen[i] = true;
+        if (t1ToT2[i] === -1 || augment(t1ToT2[i], seen)) {
+          t1ToT2[i] = t2Index;
+          return true;
+        }
+      }
+      return false;
+    }
+    for (let j = 0; j < t2.length; j++) augment(j, Array(t1.length).fill(false));
+    const pairedT2 = new Set(t1ToT2.filter(index => index >= 0));
+    const groups = [];
+    for (let i = 0; i < t1.length; i++) {
+      const j = t1ToT2[i];
+      groups.push(j >= 0 ? [t1[i], t2[j]] : [t1[i]]);
+    }
+    for (let j = 0; j < t2.length; j++) if (!pairedT2.has(j)) groups.push([t2[j]]);
+    return groups.map((matches, index) => {
+      const playing = new Set(matches.flatMap(match => [Number(match.p1), Number(match.p2)]));
+      return {
+        slotNo: index + 1,
+        matches,
+        resting: getPresentPlayerIndices(sessionIndex).filter(player => !playing.has(player))
+      };
+    });
+  }
+
+  // Assign fair breakers and apply the precomputed table allocation per session.
+  for (const plan of sessionPlans) {
+    const table1Matches = [], table2Matches = [];
+    for (const item of plan.pending) {
+      const match = item.match;
+      const previousTable = Number(match.table);
+      const table = assignedTableByMatch.get(match) || 1;
+      const previousBreaker = Number(match.breaker);
+      const breaker = assignedBreakerByMatch.get(match) ??
+        ((previousBreaker === item.p1 || previousBreaker === item.p2) ? previousBreaker : item.p1);
+      match.table = table;
+      match.breaker = breaker;
+      if (!item.isNew) {
+        stats.existingRepacked++;
+        if (previousTable !== table) stats.tablesChanged++;
+        if (previousBreaker !== breaker) stats.breakersChanged++;
+      }
+      if (match.extraMatch || match.carriedFrom || match.movedForwardFrom || match.lastMovedFromSession ||
+          (Array.isArray(match.moveHistory) && match.moveHistory.length)) stats.manualRepacked++;
+      (table === 1 ? table1Matches : table2Matches).push(match);
+    }
+    const newSlots = pairAssignedTables(table1Matches, table2Matches, plan.sIdx);
+    plan.session.slots = [...plan.anchorSlots, ...newSlots];
+    plan.session.slots.forEach((slot, index) => { slot.slotNo = index + 1; });
+  }
+
+  return { state: next, stats };
+}
+
+
+function repairExcessSeasonMatches() {
+  // Jedna wspólna operacja: usuń nadmiarowe nierozpoczęte kopie tych samych par
+  // w dowolnym zjeździe, zachowaj rozegrane/rozpoczęte i uporządkuj stoły.
+  return recalculateScheduleSafely('seasonMatchRepairResult');
+}
+
+function recalculateScheduleSafely(resultTargetId = 'scheduleRecalcResult') {
+  if (isViewer) return;
+  if (!Array.isArray(state.sessions) || !state.sessions.length) return alert('Nie ma terminarza do przeliczenia.');
+  let plan;
+  try { plan = buildSafeScheduleRecalculation(state); }
+  catch (error) {
+    console.error('Błąd planowania przeliczenia terminarza:', error);
+    return alert('Nie udało się przygotować bezpiecznego przeliczenia. Żadne dane nie zostały zmienione.');
+  }
+
+  const st = plan.stats;
+  // The planned result is deterministic. If it is identical to the current
+  // schedule, do not write state, add an audit row, or replace the backup.
+  // This also prevents repeated clicks from becoming repeated "operations".
+  const planChanged = JSON.stringify(plan.state.sessions) !== JSON.stringify(state.sessions);
+  if (!planChanged) {
+    const noChangeMessage = st.fixedOverTarget.length
+      ? `Nie wprowadzono zmian. Terminarz jest stabilny, ale ${st.fixedOverTarget.length} nierozwiązywalnych ograniczeń dotyczy już rozegranych/rozpoczętych meczów.
+
+${st.fixedOverTarget.slice(0, 5).join('\n')}`
+      : 'Terminarz jest prawidłowy. Nie wprowadzono żadnych zmian — stoły, rozbijający i kolejność meczów pozostają bez zmian.';
+    const resultBox = document.getElementById(resultTargetId);
+    if (resultBox) resultBox.textContent = noChangeMessage.replace(/\n/g, ' · ');
+    if (resultTargetId !== 'scheduleRecalcResult') {
+      const sharedBox = document.getElementById('scheduleRecalcResult');
+      if (sharedBox) sharedBox.textContent = noChangeMessage.replace(/\n/g, ' · ');
+    }
+    alert(noChangeMessage);
+    return;
+  }
+
+  const countAllMatches = source => (source.sessions || []).reduce((sum, session) => sum +
+    (session.slots || []).reduce((slotSum, slot) => slotSum + (slot.matches || []).length, 0), 0);
+  const countTablesPerPlayer = source => {
+    const counts = Array.from({ length: source.playerCount }, () => [0, 0]);
+    (source.sessions || []).forEach(session => (session.slots || []).forEach(slot => (slot.matches || []).forEach(match => {
+      const p1 = Number(match.p1), p2 = Number(match.p2), table = Number(match.table);
+      if (![1, 2].includes(table) || !Number.isInteger(p1) || !Number.isInteger(p2) || p1 < 0 || p2 < 0 || p1 >= source.playerCount || p2 >= source.playerCount) return;
+      counts[p1][table - 1]++; counts[p2][table - 1]++;
+    })));
+    return counts.map((row, i) => `${source.players[i]}: ${row[0]} / ${row[1]}`).join('\n');
+  };
+  const beforeMatchCount = countAllMatches(state);
+  const afterMatchCount = countAllMatches(plan.state);
+  const tableSummary = countTablesPerPlayer(plan.state);
+  const summary =
+    `Mecze w całym sezonie przed przeliczeniem: ${beforeMatchCount}\n` +
+    `Mecze w całym sezonie po przeliczeniu: ${afterMatchCount}\n` +
+    `Przydział stołów po przeliczeniu (Stół 1 / Stół 2):\n${tableSummary}\n` +
+    `Zakończone/zablokowane mecze zachowane: ${st.fixedFinished}\n` +
+    `Rozpoczęte, ale niezakończone mecze zachowane: ${st.fixedStarted}\n` +
+    `Dodatkowe/przeniesione nierozpoczęte mecze uwzględnione w limicie pary: ${st.manualRepacked}\n` +
+    `Nierozpoczęte nadmiarowe kopie tych samych par do usunięcia: ${st.duplicateRemoved}\n` +
+    `Brakujące mecze do dopisania: ${st.missingAdded}\n` +
+    `Nierozpoczęte mecze sprawdzone: ${st.existingRepacked}\n` +
+    `Zmiany przypisania stołu: ${st.tablesChanged}\n` +
+    `Zmiany rozbijającego: ${st.breakersChanged}`;
+  const fixedWarning = st.fixedOverTarget.length
+    ? `\n\nUWAGA — następujących powtórzeń nie można automatycznie naprawić, bo dotyczą już rozegranych lub rozpoczętych meczów:\n${st.fixedOverTarget.slice(0, 5).join('\n')}${st.fixedOverTarget.length > 5 ? `\n… i ${st.fixedOverTarget.length - 5} kolejnych.` : ''}`
+    : '';
+  if (!confirm(`BEZPIECZNE PRZELICZENIE TERMINARZA\n\n${summary}${fixedWarning}\n\n` +
+    `Wszystkie zakończone i rozpoczęte mecze zachowają dokładnie parę, stół, rozbijającego, wynik, bile i czas. Każdy nierozpoczęty mecz dodatkowy lub przeniesiony zostanie wliczony do łącznego limitu swojej pary. Jeśli para ma za dużo spotkań, usunięta zostanie nierozpoczęta kopia tej samej pary — także gdy znajduje się w innym zjeździe albo ma etykietę extraMatch/przeniesiony. Prawidłowe stoły i rozbijający pozostaną bez zmian; zmienione zostaną tylko przypisania konieczne do naprawy bilansu.\n\nKontynuować?`)) return;
+
+  // Keep a local recovery copy before any mutation. If it cannot be saved, cancel.
+  try { localStorage.setItem('liga_bilardowa_backup_przed_przeliczeniem_v1', JSON.stringify(state)); }
+  catch (error) { return alert('Nie udało się zapisać lokalnej kopii bezpieczeństwa. Przeliczenie anulowano. Pobierz najpierw kopię JSON i spróbuj ponownie.'); }
+
+  // Verify immutable matches byte-for-byte before committing.
+  const getFixedSignatures = source => source.sessions.flatMap((session, sIdx) => session.slots.flatMap(slot => slot.matches
+    .filter(match => match.winner || match.locked || isMatchStarted(match))
+    .map(match => `${sIdx}:${JSON.stringify(match)}`))).sort();
+  const before = getFixedSignatures(state);
+  const after = getFixedSignatures(plan.state);
+  if (before.length !== after.length || before.some((value, i) => value !== after[i])) {
+    return alert('Kontrola bezpieczeństwa wykryła zmianę rozegranego lub rozpoczętego meczu. Przeliczenie anulowano — dane ligi pozostały bez zmian.');
+  }
+
+  state = plan.state;
+  state.auditLog = Array.isArray(state.auditLog) ? state.auditLog : [];
+  state.auditLog.unshift({
+    when: new Date().toLocaleString('pl-PL'), session: 'Cały sezon', match: 'Bezpieczne przeliczenie terminarza',
+    detail: `Zachowano ${st.fixedFinished} zakończonych/zablokowanych i ${st.fixedStarted} rozpoczętych meczów; usunięto ${st.duplicateRemoved} nierozpoczętych nadmiarowych kopii par; uwzględniono ${st.manualRepacked} nierozpoczętych meczów przeniesionych/dodatkowych w limicie par; dodano ${st.missingAdded} brakujących; zmieniono stół w ${st.tablesChanged} i rozbijającego w ${st.breakersChanged} nierozpoczętych meczach.`
+  });
+  state.lastScheduleRecalculation = new Date().toISOString();
+  saveState('✓ Bezpiecznie przeliczono terminarz');
+  syncConfigUI(); populateSessionSelect(); updateSessionClockDisplay(); renderGameTab();
+  renderStandings(); renderFullSchedule(); populateSummarySelect(); renderDaySummary(); renderHistoryAndAudit();
+  const issues = checkScheduleIntegrity(false);
+  const report = `Przeliczenie zakończone.\n\n${summary}\n\nKontrola po przeliczeniu: ${issues.length ? `${issues.length} uwag — sprawdź raport kontroli terminarza.` : 'nie wykryto błędów strukturalnych.'}${st.fixedOverTarget.length ? `\n\nPozostałe nadmiary w meczach już rozegranych/rozpoczętych: ${st.fixedOverTarget.length}.` : ''}\n\nKopia przed przeliczeniem jest zapisana lokalnie na tym urządzeniu.`;
+  const compactReport = report.replace(/\n/g, ' · ');
+  ['scheduleRecalcResult', 'seasonMatchRepairResult'].forEach(id => {
+    const resultBox = document.getElementById(id);
+    if (resultBox && (id === resultTargetId || id === 'scheduleRecalcResult')) resultBox.textContent = compactReport;
+  });
+  alert(report);
+}
+
+function restorePreRecalcBackup() {
+  if (isViewer) return;
+  const backupKey = 'liga_bilardowa_backup_przed_przeliczeniem_v1';
+  const raw = localStorage.getItem(backupKey);
+  if (!raw) return alert('Nie znaleziono lokalnej kopii sprzed przeliczenia na tym urządzeniu.');
+  if (!confirm('Przywrócić kopię ligi sprzed ostatniego przeliczenia?\n\nObecny stan zostanie zastąpiony kopią.')) return;
+  try {
+    state = normalizeImportedState(JSON.parse(raw));
+    ensureActivePlayers();
+    ensureSessionAttendance();
+    saveState('↩️ Przywrócono kopię sprzed przeliczenia');
+    syncConfigUI(); populateSessionSelect(); updateSessionClockDisplay(); renderGameTab();
+    renderStandings(); renderFullSchedule(); populateSummarySelect(); renderDaySummary(); renderHistoryAndAudit();
+    checkScheduleIntegrity(false);
+    showToast('↩️ Przywrócono kopię sprzed przeliczenia');
+  } catch (error) {
+    console.error('Nie udało się przywrócić kopii:', error);
+    alert('Kopia bezpieczeństwa jest uszkodzona lub niezgodna z formatem ligi. Aktualny stan nie został zmieniony.');
+  }
+}
+
+function checkScheduleIntegrity(showAlert = true) {
+  const issues = getScheduleIntegrityIssues();
+  const box = document.getElementById('scheduleIntegrityResult');
+  if (box) {
+    box.innerHTML = issues.length
+      ? `<span style="color:#fca5a5;font-weight:800;">Wykryto ${issues.length} uwag:</span><ul style="margin:6px 0 0 18px;">${issues.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul><div style="margin-top:6px;">Nic nie zostało automatycznie zmienione.</div>`
+      : '<span style="color:#6ee7b7;font-weight:800;">✓ Nie wykryto konfliktów w kolejkach ani błędnej łącznej liczby spotkań w sezonie. Przeniesione rundy są uwzględniane prawidłowo.</span>';
+  }
+  if (showAlert) {
+    alert(issues.length ? `Kontrola terminarza wykryła ${issues.length} uwag. Szczegóły znajdziesz w Ustawieniach → Kontrola spójności terminarza. Niczego nie zmieniono.` : 'Kontrola zakończona: nie wykryto konfliktów w kolejkach ani błędnej łącznej liczby spotkań w sezonie. Przeniesione rundy są uwzględniane prawidłowo.');
+  }
+  return issues;
+}
+
 function renderHistoryAndAudit() {
+  renderAttendanceHistory();
   const rows = [];
   state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
     if (!m.winner) return;
@@ -1251,6 +3313,7 @@ function clearHistoryAndStartFresh() {
   if (isViewer) return;
   if (!confirm('Wyczyścić całą historię, wszystkie wyniki, białe/czarne bile i wylosować sezon całkowicie od nowa?')) return;
   state.auditLog = [];
+  state.lastCompletedMatch = null;
   state.version = 1;
   state.clockRunning = false;
   state.clockStartedAt = null;
@@ -1258,6 +3321,7 @@ function clearHistoryAndStartFresh() {
   state.activePlayers = [...Array(state.playerCount)].map(() => true);
   runDrawWithOverlay('Trwa losowanie nowego sezonu od zera...', () => {
     state.sessions = createSeasonData();
+    ensureSessionAttendance();
     saveState('🆕 Rozpoczęto nową ligę od zera');
     populateSessionSelect();
     updateSessionClockDisplay();
@@ -1276,8 +3340,8 @@ function renderPlayerManagement() {
     const name = escapeHtml(state.players[i] || `Gracz ${i + 1}`);
     const status = active ? '<span style="color:#6ee7b7;">● AKTYWNY</span>' : '<span style="color:#fbbf24;">● WYŁĄCZONY</span>';
     const button = active
-      ? `<button class="btn-red" style="padding:5px 9px;" onclick="togglePlayerActive(${i})">⏸ Wyłącz z gry</button>`
-      : `<button class="btn-green" style="padding:5px 9px;" onclick="togglePlayerActive(${i})">▶ Włącz do gry</button>`;
+      ? `<button class="btn-red" style="padding:5px 9px;" onclick="togglePlayerActive(${i})">⏸ Wyłącz od tego zjazdu</button>`
+      : `<button class="btn-green" style="padding:5px 9px;" onclick="togglePlayerActive(${i})">▶ Włącz od tego zjazdu</button>`;
     return `<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:7px 0; border-bottom:1px solid var(--border);"><div><strong>${name}</strong> <span style="font-size:0.75rem; margin-left:6px;">${status}</span></div>${button}</div>`;
   }).join('');
 }
@@ -1285,36 +3349,128 @@ function renderPlayerManagement() {
 function togglePlayerActive(index) {
   if (isViewer) return;
   ensureActivePlayers();
+  ensureSessionAttendance();
   if (index < 0 || index >= state.playerCount) return;
   const currentlyActive = isPlayerActive(index);
   if (currentlyActive && getActivePlayerIndices().length <= 2) {
     return alert('W lidze muszą pozostać co najmniej 2 aktywne osoby.');
   }
   const playerName = state.players[index];
-  const action = currentlyActive ? 'wyłączyć' : 'ponownie włączyć';
-  if (!confirm(`Czy na pewno chcesz ${action} zawodnika: ${playerName}?
+  if (currentlyActive) {
+    const unfinishedStarted = state.sessions.some(session => (session.slots || []).some(slot => (slot.matches || []).some(match =>
+      !match.winner && isMatchStarted(match) && (Number(match.p1) === index || Number(match.p2) === index)
+    )));
+    if (unfinishedStarted) {
+      return alert(`Nie można teraz wyłączyć zawodnika ${playerName}. Ma rozpoczęty, niezakończony mecz. Najpierw zakończ go albo przenieś jako zaległy na kolejny zjazd — inaczej jego ukryty mecz nadal blokowałby stół i drugiego zawodnika.`);
+    }
+  }
 
-${currentlyActive ? 'Jego kafelki meczów zostaną ukryte. Zapisane wyniki pozostaną w tabeli i historii.' : 'Jego zachowane, nierozstrzygnięte mecze ponownie będą widoczne.'}`)) return;
+  const selectedIdx = Math.max(0, Math.min(state.sessions.length - 1,
+    parseInt(document.getElementById('sessionSelect')?.value || '0', 10) || 0));
+  const selectedSession = state.sessions[selectedIdx];
+  const selectedSessionId = selectedSession?.id ?? (selectedIdx + 1);
+  const action = currentlyActive ? 'wyłączyć' : 'ponownie włączyć';
+  const ok = confirm(`Czy na pewno chcesz ${action} zawodnika: ${playerName}?\n\n${currentlyActive
+    ? `Zawodnik zostanie oznaczony jako nieobecny na aktualnie wybranym zjeździe #${selectedSessionId}. Jego wyniki i terminarz pozostaną zachowane.`
+    : `Zawodnik zostanie ponownie włączony od aktualnie wybranego zjazdu #${selectedSessionId}. Wcześniejsze zjazdy bez zapisu obecności zostaną oznaczone jako nieobecne, chyba że ma w nich zapisany rozegrany/rozpoczęty mecz.`}`);
+  if (!ok) return;
+
+  let addedMatches = 0;
+  const hasParticipationInSession = (session) => (session?.slots || []).some(slot => (slot.matches || []).some(match =>
+    (Number(match.p1) === index || Number(match.p2) === index) &&
+    (Boolean(match.winner) || isMatchStarted(match) || Number(match.elapsedSec) > 0)
+  ));
+
+  if (currentlyActive) {
+    // Zapamiętaj, od którego zjazdu zawodnik jest wyłączony. Dzięki temu
+    // późniejsze ponowne włączenie nie zmienia wcześniejszych zjazdów.
+    if (!Array.isArray(state.playerDisabledFromSession)) state.playerDisabledFromSession = Array(state.playerCount).fill(null);
+    while (state.playerDisabledFromSession.length < state.playerCount) state.playerDisabledFromSession.push(null);
+    state.playerDisabledFromSession[index] = selectedIdx;
+
+    // Wyłączenie z tego miejsca oznacza nieobecność na wybranym zjeździe,
+    // chyba że zawodnik ma już zapisany rozegrany/rozpoczęty mecz.
+    if (selectedSession) {
+      const hadPlayed = hasParticipationInSession(selectedSession);
+      selectedSession.attendance[index] = hadPlayed ? true : false;
+      if (!hadPlayed) {
+        state.auditLog.unshift({
+          when: new Date().toLocaleString('pl-PL'),
+          session: `Zjazd #${selectedSessionId}`,
+          match: playerName,
+          detail: 'Oznaczono nieobecność na tym zjeździe (wyłączenie zawodnika z poziomu zarządzania).'
+        });
+      }
+    }
+  } else {
+    const currentIdx = selectedIdx;
+    const hasAnyExistingFixture = state.sessions.some(session => (session.slots || []).some(slot => (slot.matches || []).some(match =>
+      Number(match.p1) === index || Number(match.p2) === index
+    )));
+
+    if (!Array.isArray(state.playerDisabledFromSession)) state.playerDisabledFromSession = Array(state.playerCount).fill(null);
+    while (state.playerDisabledFromSession.length < state.playerCount) state.playerDisabledFromSession.push(null);
+    const storedDisabledFrom = Number(state.playerDisabledFromSession[index]);
+    // Dla starych zapisów, które nie miały pola playerDisabledFromSession,
+    // przyjmij bezpiecznie poprzedni zjazd jako początek przerwy.
+    const disabledFrom = Number.isInteger(storedDisabledFrom) && storedDisabledFrom >= 0 && storedDisabledFrom < currentIdx
+      ? storedDisabledFrom
+      : Math.max(0, currentIdx - 1);
+
+    // Oznaczamy tylko okres, w którym zawodnik był wyłączony. Wcześniejsze
+    // zjazdy pozostają bez zmian, a zapisane fakty obecności mają pierwszeństwo.
+    state.sessions.forEach((session, sIdx) => {
+      if (sIdx < disabledFrom || sIdx >= currentIdx) return;
+      const recorded = getRecordedSessionAttendance(sIdx, index);
+      if (typeof recorded === 'boolean') {
+        session.attendance[index] = recorded;
+      } else {
+        const wasThere = hasParticipationInSession(session);
+        session.attendance[index] = wasThere;
+        if (!wasThere) {
+          state.auditLog.unshift({
+            when: new Date().toLocaleString('pl-PL'),
+            session: `Zjazd #${session.id}`,
+            match: playerName,
+            detail: 'Oznaczono nieobecność na tym zjeździe (zawodnik był wyłączony do późniejszego zjazdu).'
+          });
+        }
+      }
+    });
+
+    // Zjazd, od którego zawodnik wraca, zapisujemy jawnie jako obecny.
+    if (selectedSession && selectedSession.attendance[index] !== true) {
+      selectedSession.attendance[index] = true;
+      state.auditLog.unshift({
+        when: new Date().toLocaleString('pl-PL'),
+        session: `Zjazd #${selectedSessionId}`,
+        match: playerName,
+        detail: 'Oznaczono obecność na tym zjeździe (ponowne włączenie zawodnika od tego zjazdu).'
+      });
+    }
+    state.playerDisabledFromSession[index] = null;
+
+    if (!hasAnyExistingFixture) {
+      if (!Array.isArray(state.playerJoinFromSession)) state.playerJoinFromSession = Array(state.playerCount).fill(0);
+      while (state.playerJoinFromSession.length < state.playerCount) state.playerJoinFromSession.push(0);
+      state.playerJoinFromSession[index] = currentIdx;
+    }
+  }
 
   state.activePlayers[index] = !currentlyActive;
-  if (currentlyActive) {
-    // Zatrzymaj stoper ukrywanego, nierozstrzygniętego meczu; czas pozostaje zachowany.
-    state.sessions.forEach(session => session.slots.forEach(slot => slot.matches.forEach(m => {
-      if ((m.p1 === index || m.p2 === index) && !m.locked && m.timerRunning) {
-        m.elapsedSec = getLiveMatchElapsed(m);
-        m.timerRunning = false;
-        m.timerStartedAt = null;
-      }
-    })));
+  if (!currentlyActive) {
+    addedMatches = ensurePlayerFixturesForPlayer(index, selectedIdx);
   }
 
   state.auditLog.unshift({
     when: new Date().toLocaleString('pl-PL'),
     session: 'Uczestnicy ligi',
     match: playerName,
-    detail: currentlyActive ? 'Wyłączono zawodnika z dalszej gry; jego wyniki zachowano.' : 'Ponownie włączono zawodnika do gry.'
+    detail: currentlyActive
+      ? `Wyłączono zawodnika z dalszej gry; zapisano nieobecność na zjeździe #${selectedSessionId}. Wyniki i terminarz zachowano.`
+      : `Ponownie włączono zawodnika od zjazdu #${selectedSessionId}.${addedMatches ? ` Dopisano ${addedMatches} brakujących meczów od bieżącego zjazdu.` : ' Istniejący terminarz został zachowany.'}`
   });
-  saveState(currentlyActive ? `⏸ Wyłączono: ${playerName}` : `▶ Włączono: ${playerName}`);
+  saveState(currentlyActive ? `⏸ Wyłączono: ${playerName} · nieobecny na zjeździe #${selectedSessionId}` : `▶ Włączono: ${playerName} od zjazdu #${selectedSessionId}${addedMatches ? ` (+${addedMatches} meczów)` : ''}`);
   renderPlayerManagement();
   renderGameTab();
   renderStandings();
@@ -1323,13 +3479,13 @@ ${currentlyActive ? 'Jego kafelki meczów zostaną ukryte. Zapisane wyniki pozos
   renderDaySummary();
   renderHistoryAndAudit();
 }
-
 function renderQuickMatchControls() {
   const p1Sel = document.getElementById('quickPlayer1');
   const p2Sel = document.getElementById('quickPlayer2');
   const btn = document.getElementById('addQuickMatchBtn');
   if (!p1Sel || !p2Sel) return;
-  const active = getActivePlayerIndices();
+  const sIdx = parseInt(document.getElementById('sessionSelect').value || '0', 10);
+  const active = getPresentPlayerIndices(sIdx);
   const old1 = p1Sel.value, old2 = p2Sel.value;
   const tableSel = document.getElementById('quickTable');
   if (tableSel) {
@@ -1354,8 +3510,8 @@ function addQuickMatch() {
   const p1 = parseInt(document.getElementById('quickPlayer1').value, 10);
   const p2 = parseInt(document.getElementById('quickPlayer2').value, 10);
   const table = parseInt(document.getElementById('quickTable').value, 10) === 2 ? 2 : 1;
-  if (!Number.isInteger(p1) || !Number.isInteger(p2) || p1 === p2 || !isPlayerActive(p1) || !isPlayerActive(p2)) {
-    return alert('Wybierz dwóch różnych, aktywnych zawodników.');
+  if (!Number.isInteger(p1) || !Number.isInteger(p2) || p1 === p2 || !isPlayerPresentOnSession(sIdx, p1) || !isPlayerPresentOnSession(sIdx, p2)) {
+    return alert('Wybierz dwóch różnych zawodników obecnych na bieżącym zjeździe.');
   }
 
   const p1Name = state.players[p1] || `Gracz ${p1 + 1}`;
@@ -1376,8 +3532,8 @@ function addQuickMatch() {
   if (table === 1) { usage.t1[p1]++; usage.t1[p2]++; }
   else { usage.t2[p1]++; usage.t2[p2]++; }
   recordBreak(item, usage);
-  const match = { id: uid(), table, p1, p2, breaker: item.breaker, winner: null, locked: false, elapsedSec: 0, timerRunning: false, timerStartedAt: null, w1: 0, w2: 0, blackLoss: null, awardedPts: null, extraMatch: true };
-  const resting = getActivePlayerIndices().filter(i => i !== p1 && i !== p2);
+  const match = { id: uid(), table, p1, p2, breaker: item.breaker, winner: null, locked: false, started: false, elapsedSec: 0, timerRunning: false, timerStartedAt: null, w1: 0, w2: 0, blackLoss: null, awardedPts: null, extraMatch: true };
+  const resting = getPresentPlayerIndices(sIdx).filter(i => i !== p1 && i !== p2);
   session.slots.push({ slotNo: session.slots.length + 1, matches: [match], resting });
 
   state.auditLog.unshift({ when: new Date().toLocaleString('pl-PL'), session: `Zjazd #${session.id}`, match: `${state.players[p1]} vs ${state.players[p2]}`, detail: `Dodano dodatkowy mecz 1 na 1 na ${table === 1 ? state.t1Name : state.t2Name}.` });
@@ -1415,7 +3571,7 @@ function renderPlayerInputs() {
 }
 
 function saveMeta() {
-  state.leagueName = document.getElementById('cfgLeagueName').value.trim() || 'Liga Bilardowa';
+  state.leagueName = document.getElementById('cfgLeagueName').value.trim() || 'Liga Bilardowa — Sezon 2026/2027';
   state.t1Name = document.getElementById('cfgT1').value.trim() || 'Stół 1';
   state.t2Name = document.getElementById('cfgT2').value.trim() || 'Stół 2';
   state.winPoints = Number(document.getElementById('cfgPoints').value) || 2;
@@ -1455,13 +3611,16 @@ function addPlayerDuringSeason() {
   const cycles = Math.max(1, parseInt(state.cyclesPerSession, 10) || 1);
   const firstSessionId = state.sessions[selectedSession].id;
   const lastSessionId = state.sessions[state.sessions.length - 1].id;
-  const sessionsToUpdate = state.sessions.length - selectedSession;
-  const plannedMatches = (opponentsAtJoin.length * cycles * sessionsToUpdate);
+  const plannedMatches = state.sessions.slice(selectedSession).reduce((sum, session, offset) => {
+    const sessionIndex = selectedSession + offset;
+    const eligibleOpponents = opponentsAtJoin.filter(opponent => getPlayerJoinSessionIndex(state, opponent) <= sessionIndex);
+    return sum + eligibleOpponents.length * cycles;
+  }, 0);
 
   const ok = confirm(
     `Dodać zawodnika: ${newName}?\n\n` +
     `Zostanie dopisany jako zawodnik nr ${newPlayerIndex + 1}.\n` +
-    `Otrzyma ${opponentsAtJoin.length * cycles} nowych meczów na każdy zjazd, ` +
+    `Otrzyma mecze z uczestnikami, którzy są już w lidze na danym zjeździe, ` +
     `od zjazdu #${firstSessionId} do #${lastSessionId} ` +
     `(${plannedMatches} meczów łącznie).\n\n` +
     `Dotychczasowe mecze i wyniki pozostaną bez zmian.`
@@ -1471,6 +3630,13 @@ function addPlayerDuringSeason() {
   state.players = [...state.players.slice(0, oldCount), newName];
   state.playerCount = oldCount + 1;
   state.activePlayers = [...Array(oldCount).keys()].map(i => isPlayerActive(i)).concat(true);
+  if (!Array.isArray(state.playerJoinFromSession)) state.playerJoinFromSession = Array(oldCount).fill(0);
+  while (state.playerJoinFromSession.length < oldCount) state.playerJoinFromSession.push(0);
+  state.playerJoinFromSession[newPlayerIndex] = selectedSession;
+  ensureSessionAttendance();
+  state.sessions.forEach((session, idx) => {
+    if (idx < selectedSession) session.attendance[newPlayerIndex] = false;
+  });
 
   // Używamy istniejącego obciążenia stołów i rozbić, aby nowy terminarz
   // był możliwie wyrównany względem już zaplanowanych spotkań.
@@ -1479,8 +3645,9 @@ function addPlayerDuringSeason() {
 
   for (let sIdx = selectedSession; sIdx < state.sessions.length; sIdx++) {
     const session = state.sessions[sIdx];
+    const eligibleOpponents = opponentsAtJoin.filter(opponentIndex => getPlayerJoinSessionIndex(state, opponentIndex) <= sIdx);
     for (let cycle = 0; cycle < cycles; cycle++) {
-      const opponents = shuffle(opponentsAtJoin);
+      const opponents = shuffle(eligibleOpponents);
       opponents.forEach(opponentIndex => {
         const p1 = opponentIndex;
         const p2 = newPlayerIndex;
@@ -1538,6 +3705,7 @@ function regenerateSeason() {
   saveMeta();
   runDrawWithOverlay('Trwa losowanie stołów i rozbić...', () => {
     state.sessions = createSeasonData();
+    ensureSessionAttendance();
     saveState('🎲 Wylosowano nowy terminarz');
     populateSessionSelect();
     renderGameTab();
@@ -1550,11 +3718,13 @@ function regenerateSeason() {
 function clearScoresOnly() {
   if (!confirm('Wyzerować wszystkie wyniki, białe i czarne bile oraz historię zmian?')) return;
   state.sessions.forEach(s => s.slots.forEach(sl => sl.matches.forEach(m => {
-    m.winner = null; m.locked = false; m.elapsedSec = 0; m.timerRunning = false; m.timerStartedAt = null; m.w1 = 0; m.w2 = 0; m.blackLoss = null; m.awardedPts = null;
+    m.winner = null; m.locked = false; m.started = false; m.elapsedSec = 0; m.timerRunning = false; m.timerStartedAt = null; m.w1 = 0; m.w2 = 0; m.blackLoss = null; m.awardedPts = null;
   })));
   state.auditLog = [];
+  state.lastCompletedMatch = null;
   saveState('🗑️ Wyzerowano wyniki i historię');
   renderGameTab();
+  renderStandings();
 }
 
 function saveFileJSON() {
@@ -1570,9 +3740,14 @@ function loadFileJSON(ev) {
   const r = new FileReader();
   r.onload = e => {
     try {
-      state = JSON.parse(e.target.result);
-      saveState('📂 Wczytano');
-      syncConfigUI(); populateSessionSelect(); updateSessionClockDisplay(); renderGameTab();
+      const imported = JSON.parse(e.target.result);
+      state = normalizeImportedState(imported);
+      ensureActivePlayers();
+      ensureSessionAttendance();
+      saveState('📂 Wczytano bez zmiany rozlosowanych meczów');
+      syncConfigUI(); populateSessionSelect(); updateSessionClockDisplay(); renderGameTab(); renderStandings(); renderFullSchedule(); renderHistoryAndAudit();
+      const integrityIssues = checkScheduleIntegrity(false);
+      if (integrityIssues.length) alert(`JSON wczytany. Wykryto ${integrityIssues.length} uwag w terminarzu. Szczegóły znajdziesz w Ustawieniach → Kontrola spójności terminarza. Żaden mecz ani wynik nie został zmieniony.`);
     } catch { alert('Błędny plik'); }
   };
   r.readAsText(f);
@@ -1581,20 +3756,21 @@ function loadFileJSON(ev) {
 
 function exportCSV() {
   const { rows } = computeStandings();
-  let csv = '\uFEFFPoz;Zawodnik;M;W;P;Pkt;Biale;Czarna8_Wbita;Czarna8_OdRywala;Rozbicia;Stol1;Stol2;CzasSek\n' +
-    rows.map((r, i) => `${i + 1};"${r.name}${isPlayerActive(r.id) ? '' : ' (wyłączony)'}";${r.played};${r.w};${r.l};${r.pts};${r.whiteBalls};${r.blackLosses};${r.blackWins};${r.breaks};${r.t1};${r.t2};${r.estTotalSec}`).join('\n');
+  let csv = '\uFEFFPoz;Zawodnik;M;W;P;Pkt;Biale;Czarna8_Wbita;Czarna8_OdRywala;Rozbicia_Wykonane;Rozbicia_Plan;Rozbicia_Pozostalo;Stol1_Rozegrane;Stol1_Plan;Stol2_Rozegrane;Stol2_Plan;CzasSek\n' +
+    rows.map((r, i) => `${i + 1};"${r.name}${isPlayerActive(r.id) ? '' : ' (wyłączony)'}";${r.played};${r.w};${r.l};${r.pts};${r.whiteBalls};${r.blackLosses};${r.blackWins};${r.breaksDone};${r.breaksPlanned};${r.breaksRemaining};${r.t1Done};${r.t1Planned};${r.t2Done};${r.t2Planned};${r.estTotalSec}`).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
   a.download = 'tabela_liga.csv';
   a.click();
 }
 
-function showToast(msg) {
+function showToast(msg, duration = 2800) {
   const el = document.getElementById('toast');
+  if (!el) return;
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(window._tt);
-  window._tt = setTimeout(() => el.classList.remove('show'), 1800);
+  window._tt = setTimeout(() => el.classList.remove('show'), Math.max(1000, Number(duration) || 2800));
 }
 
 (async function init() {
@@ -1608,12 +3784,12 @@ function showToast(msg) {
   const hash = location.hash;
   if (hash.startsWith('#data=')) {
     try {
-      state = JSON.parse(decodeURIComponent(escape(atob(hash.slice(6)))));
+      state = normalizeImportedState(JSON.parse(decodeURIComponent(escape(atob(hash.slice(6))))));
       isViewer = true;
     } catch {}
   } else {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) { try { state = { ...state, ...JSON.parse(raw) }; } catch {} }
+    if (raw) { try { state = normalizeImportedState(JSON.parse(raw)); } catch {} }
     if (!isAdminDevice && location.protocol.startsWith('http')) {
       isViewer = true;
     }
@@ -1624,9 +3800,16 @@ function showToast(msg) {
     document.getElementById('roleBadge').textContent = '👁️ Tryb: Gracz (Tylko podgląd)';
     document.getElementById('roleToggleBtn').textContent = '👑 Tryb Administratora';
   }
+  updateLiveModeBadge();
 
+  if (!state.leagueName || state.leagueName === 'Liga Bilardowa — 2 Stoły' || state.leagueName === 'Liga Bilardowa — 2 Stoły — Sezon 2026/2027' || state.leagueName === 'Liga Bilardowa') {
+    state.leagueName = 'Liga Bilardowa — Sezon 2026/2027';
+  }
   ensureActivePlayers();
-  if (!state.sessions || !state.sessions.length) { state.sessions = createSeasonData(); saveState(null); }
+  if (!Array.isArray(state.playerJoinFromSession)) state.playerJoinFromSession = Array(state.playerCount).fill(0);
+  ensureSessionAttendance();
+  if (!state.sessions || !state.sessions.length) { state.sessions = createSeasonData(); ensureSessionAttendance(); saveState(null); }
+  loadUiPrefs();
   syncConfigUI();
   populateSessionSelect();
   updateSessionClockDisplay();
@@ -1636,11 +3819,16 @@ function showToast(msg) {
     const loaded = await loadFromGitHubPublic();
     if (loaded && isViewer) showToast('🔄 Pobrano najnowsze wyniki');
   }
+  if (!isViewer) {
+    const integrityIssues = checkScheduleIntegrity(false);
+    if (integrityIssues.length) showToast(`⚠️ Kontrola terminarza: ${integrityIssues.length} uwag — sprawdź Ustawienia`);
+  }
 })();
 
 setInterval(async () => {
   if (isViewer && location.protocol.startsWith('http')) {
-    await loadFromGitHubPublic();
+    try { await loadFromGitHubPublic(); }
+    catch (error) { console.warn('Automatyczne odświeżenie ligi nie powiodło się:', error); }
   }
 }, 15000);
 </script>
