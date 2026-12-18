@@ -862,8 +862,8 @@
         null,
         null,
         null,
-        true,
-        true
+        false,
+        false
       ]
     },
     {
@@ -6351,6 +6351,18 @@
   ],
   "auditLog": [
     {
+      "when": "18.12.2026, 12:32:57",
+      "session": "Zjazd #1",
+      "match": "Konrad",
+      "detail": "Oznaczono nieobecność na tym zjeździe."
+    },
+    {
+      "when": "18.12.2026, 12:32:55",
+      "session": "Zjazd #1",
+      "match": "Rafał",
+      "detail": "Oznaczono nieobecność na tym zjeździe."
+    },
+    {
       "when": "18.12.2026, 12:32:34",
       "session": "Cały sezon",
       "match": "Bezpieczne przeliczenie terminarza",
@@ -6531,9 +6543,9 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "12:32:34",
+  "lastSaved": "12:32:57",
   "lastCompletedMatch": null,
-  "version": 78,
+  "version": 80,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721,
