@@ -925,7 +925,9 @@
               "w2": 0,
               "blackLoss": null,
               "awardedPts": null,
-              "started": false
+              "started": true,
+              "timerRunning": true,
+              "timerStartedAt": 1797962765195
             },
             {
               "id": "65t6uyk",
@@ -6551,9 +6553,9 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "19:05:49",
+  "lastSaved": "19:06:05",
   "lastCompletedMatch": null,
-  "version": 82,
+  "version": 83,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721,
