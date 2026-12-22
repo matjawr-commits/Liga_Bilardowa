@@ -935,16 +935,16 @@
               "p1": 1,
               "p2": 2,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p2",
+              "locked": true,
+              "elapsedSec": 807,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null,
+              "awardedPts": 2,
               "started": true,
-              "timerRunning": true,
-              "timerStartedAt": 1797962749405
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -6355,6 +6355,12 @@
   ],
   "auditLog": [
     {
+      "when": "22.12.2026, 19:19:16",
+      "session": "Zjazd #2",
+      "match": "Marek vs Grzegorz",
+      "detail": "Zapisano: Grzegorz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 13:27"
+    },
+    {
       "when": "22.12.2026, 19:04:04",
       "session": "Zjazd #2",
       "match": "Rafał",
@@ -6553,9 +6559,13 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "19:14:15",
-  "lastCompletedMatch": null,
-  "version": 84,
+  "lastSaved": "19:19:16",
+  "lastCompletedMatch": {
+    "matchId": "65t6uyk",
+    "sessionId": 2,
+    "savedAt": "2026-12-22T18:19:16.560Z"
+  },
+  "version": 85,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721,
