@@ -1330,7 +1330,9 @@
               "w2": 0,
               "blackLoss": null,
               "awardedPts": null,
-              "started": false
+              "started": true,
+              "timerRunning": true,
+              "timerStartedAt": 1797972000964
             }
           ],
           "resting": [
@@ -6900,13 +6902,13 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "21:37:58",
+  "lastSaved": "21:40:00",
   "lastCompletedMatch": {
     "matchId": "b7pff3l",
     "sessionId": 2,
     "savedAt": "2026-12-22T20:37:58.722Z"
   },
-  "version": 136,
+  "version": 137,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721,
