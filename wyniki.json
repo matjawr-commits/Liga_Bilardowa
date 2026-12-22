@@ -978,16 +978,16 @@
               "p1": 2,
               "p2": 4,
               "breaker": 4,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p1",
+              "locked": true,
+              "elapsedSec": 1225,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null,
+              "awardedPts": 2,
               "started": true,
-              "timerRunning": true,
-              "timerStartedAt": 1797964026435
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -6359,6 +6359,12 @@
   ],
   "auditLog": [
     {
+      "when": "22.12.2026, 19:47:32",
+      "session": "Zjazd #2",
+      "match": "Grzegorz Styś vs Grzegorz Kielar",
+      "detail": "Zapisano: Grzegorz Styś (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 20:25"
+    },
+    {
       "when": "22.12.2026, 19:46:21",
       "session": "Zjazd #2",
       "match": "Rafi Murias vs Marek",
@@ -6581,13 +6587,13 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "19:46:21",
+  "lastSaved": "19:47:32",
   "lastCompletedMatch": {
-    "matchId": "ylgalj9",
+    "matchId": "xiy47x7",
     "sessionId": 2,
-    "savedAt": "2026-12-22T18:46:21.144Z"
+    "savedAt": "2026-12-22T18:47:32.291Z"
   },
-  "version": 94,
+  "version": 95,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721,
