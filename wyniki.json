@@ -896,16 +896,16 @@
               "p1": 4,
               "p2": 5,
               "breaker": 4,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 122,
+              "winner": "p1",
+              "locked": true,
+              "elapsedSec": 335,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null,
+              "awardedPts": 2,
               "started": true,
-              "timerRunning": true,
-              "timerStartedAt": 1797969172327
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -6578,6 +6578,12 @@
   ],
   "auditLog": [
     {
+      "when": "22.12.2026, 20:56:26",
+      "session": "Zjazd #2",
+      "match": "Grzegorz Kielar vs Konrad",
+      "detail": "Zapisano: Grzegorz Kielar (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 05:35"
+    },
+    {
       "when": "22.12.2026, 20:37:52",
       "session": "Zjazd #2",
       "match": "Mateusz vs Konrad",
@@ -6842,13 +6848,13 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "20:52:52",
+  "lastSaved": "20:56:26",
   "lastCompletedMatch": {
-    "matchId": "souypw5",
+    "matchId": "m7tad7m",
     "sessionId": 2,
-    "savedAt": "2026-12-22T19:37:52.279Z"
+    "savedAt": "2026-12-22T19:56:26.203Z"
   },
-  "version": 117,
+  "version": 118,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721,
