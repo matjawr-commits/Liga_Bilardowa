@@ -1023,16 +1023,16 @@
               "p1": 3,
               "p2": 5,
               "breaker": 3,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p1",
+              "locked": true,
+              "elapsedSec": 710,
               "w1": 0,
-              "w2": 2,
+              "w2": 3,
               "blackLoss": null,
-              "awardedPts": null,
+              "awardedPts": 2,
               "started": true,
-              "timerRunning": true,
-              "timerStartedAt": 1797967561799
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -6574,6 +6574,12 @@
   ],
   "auditLog": [
     {
+      "when": "22.12.2026, 20:37:52",
+      "session": "Zjazd #2",
+      "match": "Mateusz vs Konrad",
+      "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:3 | czas: 11:50"
+    },
+    {
       "when": "22.12.2026, 20:35:29",
       "session": "Zjazd #2",
       "match": "Rafi Murias vs Grzegorz Kielar",
@@ -6832,13 +6838,13 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "20:37:39",
+  "lastSaved": "20:37:52",
   "lastCompletedMatch": {
-    "matchId": "b5fnu6q",
+    "matchId": "souypw5",
     "sessionId": 2,
-    "savedAt": "2026-12-22T19:35:29.678Z"
+    "savedAt": "2026-12-22T19:37:52.279Z"
   },
-  "version": 109,
+  "version": 111,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721,
