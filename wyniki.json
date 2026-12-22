@@ -879,16 +879,16 @@
               "p1": 0,
               "p2": 1,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 151,
+              "winner": "p1",
+              "locked": true,
+              "elapsedSec": 1020,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null,
+              "awardedPts": 2,
               "started": true,
-              "timerRunning": true,
-              "timerStartedAt": 1797964311817
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "m7tad7m",
@@ -6359,6 +6359,12 @@
   ],
   "auditLog": [
     {
+      "when": "22.12.2026, 19:46:21",
+      "session": "Zjazd #2",
+      "match": "Rafi Murias vs Marek",
+      "detail": "Zapisano: Rafi Murias (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 17:00"
+    },
+    {
       "when": "22.12.2026, 19:23:11",
       "session": "Zjazd #2",
       "match": "Rafał",
@@ -6575,13 +6581,13 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "19:31:51",
+  "lastSaved": "19:46:21",
   "lastCompletedMatch": {
-    "matchId": "t9r0x9b",
+    "matchId": "ylgalj9",
     "sessionId": 2,
-    "savedAt": "2026-12-22T18:22:36.383Z"
+    "savedAt": "2026-12-22T18:46:21.144Z"
   },
-  "version": 93,
+  "version": 94,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721,
