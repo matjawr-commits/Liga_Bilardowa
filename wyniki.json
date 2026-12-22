@@ -1517,7 +1517,7 @@
         null,
         null,
         null,
-        false,
+        true,
         null
       ]
     },
@@ -6355,6 +6355,12 @@
   ],
   "auditLog": [
     {
+      "when": "22.12.2026, 19:23:11",
+      "session": "Zjazd #2",
+      "match": "Rafał",
+      "detail": "Oznaczono obecność na tym zjeździe."
+    },
+    {
       "when": "22.12.2026, 19:22:36",
       "session": "Zjazd #2",
       "match": "Rafi vs Mateusz",
@@ -6565,13 +6571,13 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "19:22:36",
+  "lastSaved": "19:23:11",
   "lastCompletedMatch": {
     "matchId": "t9r0x9b",
     "sessionId": 2,
     "savedAt": "2026-12-22T18:22:36.383Z"
   },
-  "version": 87,
+  "version": 88,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721,
