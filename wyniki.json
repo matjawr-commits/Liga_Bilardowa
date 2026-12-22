@@ -6,11 +6,11 @@
   "blackWinPoints": 1,
   "playerCount": 6,
   "players": [
-    "Rafi",
+    "Rafi Murias",
     "Marek",
-    "Grzegorz",
+    "Grzegorz Styś",
     "Mateusz",
-    "Rafał",
+    "Grzegorz Kielar",
     "Konrad"
   ],
   "activePlayers": [
@@ -6573,13 +6573,13 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "19:24:50",
+  "lastSaved": "19:26:23",
   "lastCompletedMatch": {
     "matchId": "t9r0x9b",
     "sessionId": 2,
     "savedAt": "2026-12-22T18:22:36.383Z"
   },
-  "version": 89,
+  "version": 90,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721,
