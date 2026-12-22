@@ -1178,16 +1178,16 @@
               "p1": 1,
               "p2": 3,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p1",
+              "locked": true,
+              "elapsedSec": 955,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null,
+              "awardedPts": 2,
               "started": true,
-              "timerRunning": true,
-              "timerStartedAt": 1797970923704
+              "timerRunning": false,
+              "timerStartedAt": null
             },
             {
               "id": "s470dln",
@@ -6588,6 +6588,12 @@
   ],
   "auditLog": [
     {
+      "when": "22.12.2026, 21:37:58",
+      "session": "Zjazd #2",
+      "match": "Marek vs Mateusz",
+      "detail": "Zapisano: Marek (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 15:55"
+    },
+    {
       "when": "22.12.2026, 21:33:38",
       "session": "Zjazd #2",
       "match": "Grzegorz Styś vs Grzegorz Kielar",
@@ -6894,13 +6900,13 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "21:35:14",
+  "lastSaved": "21:37:58",
   "lastCompletedMatch": {
-    "matchId": "71dx3l2",
+    "matchId": "b7pff3l",
     "sessionId": 2,
-    "savedAt": "2026-12-22T20:33:38.146Z"
+    "savedAt": "2026-12-22T20:37:58.722Z"
   },
-  "version": 135,
+  "version": 136,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721,
