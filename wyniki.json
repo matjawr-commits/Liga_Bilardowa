@@ -1234,16 +1234,16 @@
               "p1": 0,
               "p2": 2,
               "breaker": 2,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p2",
+              "locked": true,
+              "elapsedSec": 699,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null,
+              "awardedPts": 2,
               "started": true,
-              "timerRunning": true,
-              "timerStartedAt": 1797972483637
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -1267,7 +1267,9 @@
               "w2": 0,
               "blackLoss": null,
               "awardedPts": null,
-              "started": false
+              "started": true,
+              "timerRunning": true,
+              "timerStartedAt": 1797972831332
             },
             {
               "id": "1jqe5b5",
@@ -1325,16 +1327,16 @@
               "p1": 1,
               "p2": 5,
               "breaker": 1,
-              "winner": null,
-              "locked": false,
-              "elapsedSec": 0,
+              "winner": "p1",
+              "locked": true,
+              "elapsedSec": 736,
               "w1": 0,
               "w2": 0,
               "blackLoss": null,
-              "awardedPts": null,
+              "awardedPts": 2,
               "started": true,
-              "timerRunning": true,
-              "timerStartedAt": 1797972000964
+              "timerRunning": false,
+              "timerStartedAt": null
             }
           ],
           "resting": [
@@ -6592,6 +6594,18 @@
   ],
   "auditLog": [
     {
+      "when": "22.12.2026, 21:59:42",
+      "session": "Zjazd #2",
+      "match": "Rafi Murias vs Grzegorz Styś",
+      "detail": "Zapisano: Grzegorz Styś (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 11:39"
+    },
+    {
+      "when": "22.12.2026, 21:52:17",
+      "session": "Zjazd #2",
+      "match": "Marek vs Konrad",
+      "detail": "Zapisano: Marek (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 12:16"
+    },
+    {
       "when": "22.12.2026, 21:47:29",
       "session": "Zjazd #2",
       "match": "Rafi Murias vs Grzegorz Kielar",
@@ -6910,13 +6924,13 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "21:48:03",
+  "lastSaved": "21:59:42",
   "lastCompletedMatch": {
-    "matchId": "fi4xsne",
+    "matchId": "dxb706n",
     "sessionId": 2,
-    "savedAt": "2026-12-22T20:47:29.911Z"
+    "savedAt": "2026-12-22T20:59:42.965Z"
   },
-  "version": 139,
+  "version": 142,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721,
