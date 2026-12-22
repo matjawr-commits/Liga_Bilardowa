@@ -1051,13 +1051,13 @@
               "p1": 0,
               "p2": 5,
               "breaker": 5,
-              "winner": "p1",
-              "locked": true,
+              "winner": null,
+              "locked": false,
               "elapsedSec": 649,
               "w1": 0,
               "w2": 1,
               "blackLoss": null,
-              "awardedPts": 2,
+              "awardedPts": null,
               "started": true,
               "timerRunning": false,
               "timerStartedAt": null
@@ -6584,6 +6584,12 @@
   ],
   "auditLog": [
     {
+      "when": "22.12.2026, 21:21:13",
+      "session": "Zjazd #2",
+      "match": "Rafi Murias vs Konrad",
+      "detail": "Odblokowano mecz (poprzednio: p1)"
+    },
+    {
       "when": "22.12.2026, 21:20:58",
       "session": "Zjazd #2",
       "match": "Rafi Murias vs Konrad",
@@ -6872,13 +6878,9 @@
       "detail": "Zapisano: Mateusz (+2 pkt, rywal 0) | ⚪ 0:0 | czas: 00:01"
     }
   ],
-  "lastSaved": "21:20:58",
-  "lastCompletedMatch": {
-    "matchId": "uo5jkfp",
-    "sessionId": 2,
-    "savedAt": "2026-12-22T20:20:58.369Z"
-  },
-  "version": 129,
+  "lastSaved": "21:21:13",
+  "lastCompletedMatch": null,
+  "version": 130,
   "clockRunning": true,
   "clockRemainingSec": 10800,
   "clockStartedAt": 1797358913721,
